@@ -1,7 +1,7 @@
   █▀▀ █▀█ █▀▀ █▀▀ ⠀⠀█▀▀ █ ⠀⠀▄▀█ █⠀█ █▀▄ █▀▀  
   █▀⠀ █▀▄ ██▄ ██▄ ⠀⠀█▄▄ █▄▄ █▀█ █▄█ █▄▀ ██▄
 
-Man I updated it alot.
+**IF YOU DONT LIKE THE UI GO MAKE ONE YOURSELF**
 
 ---
 
