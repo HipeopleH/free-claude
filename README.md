@@ -10,10 +10,15 @@ Still apams api keys, but with new providers. oh and **ACE was scamming.**
 This is an independent project. It is not affiliated with, endorsed by, or
 sponsored by Anthropic, Doraverse, Capriole, or DeepAI.
 
+Some capriole models will be unavaliable, this includes fable 5.2 at the time of release.
+
 ## Run it
 
 1. Unzip or copy the whole folder anywhere.
 2. Run `freeclaude.exe`.
+3. Get an api key from Peak and enter it in settings -> solvers
+4. Turn on capriole proxy settings (reccommended)
+5. Accounts -> create accounts or link deepai
 
 Keep the folder together: the exe finds the bridges, generators, and Node
 runtime next to itself. All state is written to `data\` inside the folder, so
