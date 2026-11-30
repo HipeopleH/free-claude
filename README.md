@@ -1,118 +1,78 @@
   █▀▀ █▀█ █▀▀ █▀▀ ⠀⠀█▀▀ █ ⠀⠀▄▀█ █⠀█ █▀▄ █▀▀  
   █▀⠀ █▀▄ ██▄ ██▄ ⠀⠀█▄▄ █▄▄ █▀█ █▄█ █▄▀ ██▄
 
-**FREE CLAUDE** is an automated tool for spamming API trial keys to your local Free Claude Code installation with alt accounts.
-
+Man I updated it alot.
 
 ---
 
-**I AM CURRENTLY UPDATING AND ADDING NEW METHODS!** You can find these planned changes at the roadmap.md file!
+Still apams api keys, but with new providers. oh and **ACE was scamming.**
 
-## Features
+This is an independent project. It is not affiliated with, endorsed by, or
+sponsored by Anthropic, Doraverse, Capriole, or DeepAI.
 
-| Feature                       | Description                                                               |
-| ----------------------------- | ------------------------------------------------------------------------- |
-| **Browser automation**        | Uses Playwright and ChromeDriver for browser interaction.                 |
-| **Email management**          | Reads configured email information from `assets.txt`.                     |
-| **Gmail verification bridge** | Receives verification codes through a local HTTP server and Tampermonkey. |
-| **API key management**        | Saves API keys locally in `keys.txt`.                                     |
-| **Provider integration**      | Adds keys to the existing trial provider in Free Claude Code.    |
-| **AI generated readme**   | How do you right a readme without spelling errors i was last in spelling bee.      |
+## Run it
 
-## Requirements
+1. Unzip or copy the whole folder anywhere.
+2. Run `freeclaude.exe`.
 
-- Windows 10 or Windows 11
-- Python 3.10+
-- Google Chrome
-- Playwright and Chromium
-- ChromeDriver
-- Free Claude Code running locally
-- Tampermonkey browser extension
-- A Gmail account
-- A Nonecap API key
+Keep the folder together: the exe finds the bridges, generators, and Node
+runtime next to itself. All state is written to `data\` inside the folder, so
+moving the folder moves your settings and accounts with it.
 
-## Setup
+The first launch starts no lanes. Open the lane you want and press Start.
 
-### 1. Download the project
+## What is inside
 
-Clone the repository or download its source files.
+- `freeclaude.exe` — control center, dashboard, and the chat server
+- `doraverse-bridge\`, `capriole-bridge\`, `deepai-bridge-release\` — the lanes
+- `doraverse-gen\`, `capriole-gen\` — account creators
+- `node\node.exe` — bundled Node runtime
+- `chatui\` is compiled into the exe
 
-Open PowerShell in the project directory.
+## First-run setup
 
-### 2. Configure `assets.txt`
+- **Keys.** Open Settings and enter your solver keys (Peak, NSL, or Bright Data)
+  and, if you use them, your proxy credentials. They are stored in
+  `data\settings.json`.
+- **Accounts.** Import existing accounts or press Create. Account creation
+  runs the Python generators, so it needs Python 3 with Playwright installed on
+  this machine; the doctor in Setup links the installers and offers the
+  Playwright install. Everything else — the app, the lanes, chat, and tools —
+  works without Python.
+- **OpenCode is optional.** The chat app talks to the bridges directly. The
+  OpenCode provider config is only needed if you also use OpenCode.
 
-Create or open `assets.txt` in the project folder.
+## Chat
 
-This file stores the local configuration used by the program.
-- we reccomend creating a long email if yours is shorter then 9 charecters
-- enter your email in the assets.txt file
-- enter your Nonecap API key in assets.txt
-- you can generate infinite accounts but limited at 10 / ip / hour.
+The Chat button opens free-claude desktop in its own window: one conversation
+on top of the selected lane, a model picker (lane, family, fast or thinking),
+and tools with approvals.
 
-### 3. Set up Tampermonkey
+Tools include shell, file read/write/edit, search, web fetch, an AI-driven side
+browser, and image generation. Sensitive actions ask first; you can allow once,
+always allow, or ignore. Slash commands: `/btw`, `/clear`, `/new`, `/tools`,
+`/model`, `/stop`, `/help`.
 
-1. Install the Tampermonkey extension from the official browser extension store.
-2. Open the Tampermonkey dashboard.
-3. Select **Create a new script**.
-4. Paste the project's Gmail bridge userscript into the editor.
-5. Save the script.
-6. Open Gmail in Chrome.
-7. hit ctrl+shift+r if the script dosent load initially (it has a UI)
-8. keep this tab running in the background.
+## Lanes and ports
 
-The userscript communicates with the local verification bridge. Only install scripts you trust, and review their permissions before enabling them.
+| Lane | Port |
+| --- | --- |
+| Doraverse | 8790 |
+| DeepAI | 8788 |
+| Capriole | 8792 |
+| Chat | 8795 (8796–8798 if busy) |
 
-### 4. Configure NoneCap
+Status colours mean what they say: green is healthy, amber is stopped or
+warned, red is broken, blue is busy. A model that is unavailable or an account
+whose proxy died is a note, not a broken lane.
 
-How to get a nonecap trial key
+## Notes
 
-1. Open the official NoneCap at https://nonecap.com .
-2. Create an account with https://tempmailg.com as your email address.
-3. Complete the account setup.
-4. Generate an API key through your account dashboard.
-5. Enter it in assets.txt as nonecap= OR nonecapapi=
-
-
-### 5. Start Free Claude Code
-
-Make sure Free Claude Code is running locally and that its admin panel is accessible.
-- If it is not installed api-gen.py will guide you through install steps.
-
-Default address:
-
-```text
-http://localhost:8082/admin
-```
-
-### 6. Run the program
-
-```powershell
-python api-gen-headless.py
-```
-
-The program checks its dependencies, starts its local services, and opens the admin panel.
-
-## Local Files
-
-| File / Folder  | Description             |
-| -------------- | ----------------------- |
-| `api-gen.py`   | Main program            |
-| `assets.txt`   | Local configuration     |
-| `keys.txt`     | Locally stored API keys |
-| `accounts.txt` | Recent account history  |
-| `drivers/`     | Browser driver files    |
-
-## Ports
-
-| Port   | Purpose                         |
-| ------ | ------------------------------- |
-| `8080` | Local Gmail verification bridge |
-| `8082` | Free Claude Code admin panel    |
-
-
-## Credits
-
-- **NoneCap** — CAPTCHA service
-- **Playwright** — Browser automation
-- **Tampermonkey** — Browser userscript support
-- **Free Claude Code** — Local application integration
+- Windows shows a SmartScreen "unknown publisher" prompt because the exe is
+  unsigned. That is expected.
+- The release ships without any data: no accounts, no settings, no logs. They
+  are created on first run.
+- The free proxy list rotates, so Capriole chat accounts are pinned to stable
+  proxies where possible. Use your own proxies or Oxylabs if you want a fixed
+  exit per pair of accounts.
+- Licences for bundled components are in `THIRD-PARTY-NOTICES.md`.
