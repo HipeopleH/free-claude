@@ -1,0 +1,7 @@
+This project was made to be the first one that exists, not the best one. The UI is made by AI yes but if 
+thats for some reason a deciding factor then go make this yourself. Anyone is welcome to open a pull
+request or fork the repo. I get alot of "this is AI slop" but its just the frontend, and honestly, you guys 
+wouldnt want a handmade UI. If anyone wants to redesign my code then i would be more then happy to accept 
+peoples help, but "i have a bug and this is ai slop" are not good bug reports or suggestions.
+
+This project was made for fun. I can stop it if you all want me to.
