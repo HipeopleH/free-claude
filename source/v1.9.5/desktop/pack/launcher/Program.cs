@@ -21,13 +21,13 @@ internal static class Program
             var target = Path.Combine(root, "app", Version);
             var exe = Path.Combine(target, "freeclaude.exe");
 
-            if (!File.Exists(exe))
+            if (!IsCurrent(target, exe))
             {
                 using var mutex = new Mutex(false, @"Local\freeclaude-unpack");
                 mutex.WaitOne(TimeSpan.FromMinutes(10));
                 try
                 {
-                    if (!File.Exists(exe)) Install(target);
+                    if (!IsCurrent(target, exe)) Install(target);
                 }
                 finally
                 {
@@ -50,18 +50,43 @@ internal static class Program
         }
     }
 
+    private static long PayloadLength(string self, Stream stream, long total)
+    {
+        stream.Seek(-8, SeekOrigin.End);
+        var footer = new byte[8];
+        stream.ReadExactly(footer);
+        var length = BitConverter.ToInt64(footer);
+        if (length <= 0 || length > total - 8) throw new InvalidDataException("payload footer is invalid");
+        return length;
+    }
+
+    private static bool IsCurrent(string target, string exe)
+    {
+        // Same version can be rebuilt (for example a lane fix). The payload
+        // length marker lets a newer exe refresh an older 1.9.5 unpack instead
+        // of reusing stale files forever.
+        if (!File.Exists(exe)) return false;
+        try
+        {
+            var self = Environment.ProcessPath ?? throw new InvalidOperationException("no process path");
+            using var stream = File.OpenRead(self);
+            var length = PayloadLength(self, stream, stream.Length);
+            var marker = Path.Combine(target, ".payload");
+            return File.Exists(marker) && File.ReadAllText(marker).Trim() == length.ToString();
+        }
+        catch
+        {
+            return false;
+        }
+    }
+
     private static void Install(string target)
     {
         var self = Environment.ProcessPath ?? throw new InvalidOperationException("no process path");
         var total = new FileInfo(self).Length;
         using var stream = File.OpenRead(self);
 
-        stream.Seek(-8, SeekOrigin.End);
-        var footer = new byte[8];
-        stream.ReadExactly(footer);
-        var length = BitConverter.ToInt64(footer);
-        if (length <= 0 || length > total - 8) throw new InvalidDataException("payload footer is invalid");
-
+        var length = PayloadLength(self, stream, total);
         var start = total - 8 - length;
         var parent = Path.GetDirectoryName(target) ?? throw new InvalidOperationException("no target folder");
         Directory.CreateDirectory(parent);
@@ -76,6 +101,7 @@ internal static class Program
         if (Directory.Exists(staging)) Directory.Delete(staging, true);
         ZipFile.ExtractToDirectory(zip, staging);
         File.Delete(zip);
+        File.WriteAllText(Path.Combine(staging, ".payload"), length.ToString());
         if (Directory.Exists(target)) Directory.Delete(target, true);
         Directory.Move(staging, target);
         if (!File.Exists(Path.Combine(target, "freeclaude.exe")))

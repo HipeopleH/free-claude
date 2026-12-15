@@ -30,7 +30,7 @@ import tls from "node:tls";
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
-import { buildTurn } from "../bridge/src/render.mjs";
+import { buildTurn } from "./render.mjs";
 import {
   buildToolReminder,
   buildUserToolPreamble,

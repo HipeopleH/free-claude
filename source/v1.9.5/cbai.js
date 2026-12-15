@@ -296,13 +296,29 @@
 
     if (!res.ok || !res.body) {
       let detail = "";
+      let hint = "";
+      let code = "";
       try {
         const body = await res.json();
-        detail = body.error?.message || body.error || body.message || "";
+        const info = body.error;
+        detail = (typeof info === "string" ? info : info?.message) || body.message || "";
+        hint = (typeof info === "object" && info?.hint) || "";
+        code = (typeof info === "object" && info?.code) || "";
       } catch {
         detail = `HTTP ${res.status}`;
       }
-      throw Object.assign(new Error(detail || "CodeByAI request failed"), { cbai: true });
+      const authFailure = res.status === 401 || res.status === 403 || code === "auth";
+      throw Object.assign(new Error(detail || "CodeByAI request failed"), {
+        cbai: true,
+        status: res.status,
+        code: code || (authFailure ? "auth" : "request_failed"),
+        title: authFailure ? "CodeByAI rejected its saved key" : "",
+        hint:
+          hint ||
+          (authFailure
+            ? "Open the control center, CodeByAI, and press Create account to mint a fresh key, or switch to a GPTree model."
+            : ""),
+      });
     }
 
     const reader = res.body.getReader();

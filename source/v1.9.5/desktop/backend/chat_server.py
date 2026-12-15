@@ -84,8 +84,9 @@ _BLOCKED_TEXT = re.compile(
 _OPENER = urllib.request.build_opener(urllib.request.ProxyHandler({}))
 
 HINTS = {
-    "auth": "The lane will try another account on the next message. If they all "
-    "fail, open the control center and check that lane.",
+    "auth": "The lane rejected its saved account or API key. Open the control "
+    "center and check that lane (for CodeByAI, create a fresh account), or pick "
+    "a model on another lane.",
     "rate": "Rate limited. Give it a few seconds, then send again.",
     "request": "The request itself was rejected, not the account. Shorten the "
     "thread, change the model, or start a new chat.",
@@ -1668,21 +1669,36 @@ class ChatHandler(BaseHTTPRequestHandler):
             self.server.remember_tool(call["name"])
         return ("deny" if decision == "deny" else "once"), args, timed_out
 
+def _unwrap_error_text(raw: str) -> str:
+    """Pull a readable sentence out of a plain or nested JSON error body."""
+    text = str(raw or "").strip()
+    for _ in range(4):
+        try:
+            payload = json.loads(text)
+        except Exception:
+            break
+        if not isinstance(payload, dict):
+            break
+        detail = payload.get("error")
+        if isinstance(detail, dict):
+            nested = detail.get("message") or detail.get("code") or ""
+        elif isinstance(detail, str):
+            nested = detail
+        else:
+            nested = payload.get("message") or ""
+        nested = str(nested or "").strip()
+        if not nested or nested == text:
+            break
+        text = nested
+    return text[:400]
+
+
 def _read_error(error: urllib.error.HTTPError) -> str:
     try:
         raw = error.read().decode("utf-8", "replace")
     except Exception:
         return ""
-    try:
-        payload = json.loads(raw)
-    except Exception:
-        return raw.strip()[:400]
-    detail = payload.get("error")
-    if isinstance(detail, dict):
-        return str(detail.get("message") or detail.get("code") or "").strip()[:400]
-    if isinstance(detail, str):
-        return detail[:400]
-    return raw.strip()[:400]
+    return _unwrap_error_text(raw)
 
 
 def _code_for(status: int) -> str:

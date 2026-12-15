@@ -51,7 +51,7 @@ Grab the latest build from **[GitHub Releases](https://github.com/HipeopleH/free
 
 | File | Version | Size | SHA-256 |
 | --- | --- | --- | --- |
-| `freeclaude-1.9.5.exe` | 1.9.5 | 64,037,060 bytes (61.1 MB) | `B91601EB4AA89598C7E25C0A36908E768257170F060F223E580C7361509DF57D` |
+| `freeclaude-1.9.5.exe` | 1.9.5 | 64,299,174 bytes (61.3 MB) | `59818F841164165E76D4C732B992CA8B2931338914FD891FB9F8D94B1483CBA4` |
 
 Verify before running (PowerShell):
 

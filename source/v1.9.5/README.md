@@ -76,6 +76,8 @@ The **Create** tab is unrelated to account signup: it is the image/voice studio 
 
 - `desktop\gptree\config.json` ships with empty `mail.apiKey` and `captcha.apiKey` fields; paste your own keys there or leave them blank to use the built-in temp-mail flow.
 - `desktop\gptree\seed\proxies\http-*.txt` are public free proxy lists used as a fallback, not private data.
+- `desktop\gptree\render.mjs` and `desktop\infinall\render.mjs` are local copies of the plain-text turn renderer, because the old shared `desktop\bridge\` folder is not shipped by the 1.9.5 build. Keeping the helper beside each lane lets those bridges start from the packaged app.
+- The CodeByAI bridge remembers keys that upstream rejects as invalid/expired and returns a plain auth error (with a hint to create a fresh account) instead of repeating the raw upstream JSON.
 - Proxy passwords saved through the app are encrypted with Windows DPAPI and never stored in the source tree.
 - Requires Windows for the host (uses DPAPI, Edge/Chrome discovery and Win32 process handling).
 - freeclaude is an independent, unofficial project. Not affiliated with or endorsed by Anthropic, OpenAI, Infinall, GPTree, CodeByAI or any model provider. See the main README for the full disclaimer.

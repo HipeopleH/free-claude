@@ -1361,6 +1361,9 @@
     const routeCount = Number(info?.proxyCount || 0);
     const routeNote = String(info?.proxyNote || "");
     const accounts = Array.isArray(info?.list) ? info.list : [];
+    const keyed = Number(info?.keys || 0);
+    const validKeys = info?.validKeys === null || info?.validKeys === undefined ? keyed : Number(info.validKeys);
+    const keysRejected = keyed > 0 && validKeys === 0;
 
     const accountRows = accounts.length
       ? accounts
@@ -1386,10 +1389,11 @@
           <div class="lnch-lane-meta">
             <span class="lnch-tag ${up ? "" : "bad"}">${up ? `port ${esc(info?.port || "")}` : "lane stopped"}</span>
             <span class="lnch-tag">${esc(info?.accounts || 0)} account(s)</span>
-            <span class="lnch-tag">${esc(info?.keys || 0)} key(s)</span>
+            <span class="lnch-tag ${keysRejected ? "bad" : ""}">${esc(validKeys)}/${esc(keyed)} working key(s)</span>
           </div>
           ${info?.note ? `<p class="lnch-help" style="margin-top:10px">${esc(info.note)}</p>` : ""}
           ${info?.lastError ? `<p class="lnch-help bad" style="margin-top:10px">${esc(info.lastError)}</p>` : ""}
+          ${keysRejected ? `<p class="lnch-help warn" style="margin-top:10px">CodeByAI rejected every saved key (invalid or expired). Create a fresh account below, then pick a CodeByAI model again.</p>` : ""}
           <div class="lnch-actions-row" style="margin-top:12px">
             <button type="button" class="lnch-btn ${up ? "" : "primary"}" data-action="cbai-lane" data-lane-action="start" ${preview() ? "disabled" : ""}>${icon("play")}Start lane</button>
             <button type="button" class="lnch-btn" data-action="cbai-lane" data-lane-action="restart" ${preview() ? "disabled" : ""}>${icon("refresh")}Restart</button>

@@ -78,6 +78,27 @@ function appendRow(file, row) {
   appendFileSync(file, `${JSON.stringify(row)}\n`, "utf8");
 }
 
+// CodeByAI can expire or revoke a key without warning. Remember rejected keys
+// for a while so every chat turn does not re-probe all of them and surface a
+// raw upstream JSON body. A new signup adds a fresh key that is not in here.
+const deadKeys = new Map();
+const DEAD_KEY_TTL_MS = 30 * 60 * 1000;
+
+function isKeyDead(key) {
+  if (!key) return true;
+  const row = deadKeys.get(key);
+  if (!row) return false;
+  if (Date.now() - row.at > DEAD_KEY_TTL_MS) {
+    deadKeys.delete(key);
+    return false;
+  }
+  return true;
+}
+
+function markKeyDead(key, status, reason) {
+  if (key) deadKeys.set(key, { status, reason: String(reason || "").slice(0, 200), at: Date.now() });
+}
+
 function publicKeys() {
   return loadAccounts()
     .filter((row) => row.status === "ok")
@@ -88,6 +109,7 @@ function publicKeys() {
       hasKey: Boolean(row.apiKey),
       apiKey: row.apiKey ? `${row.apiKey.slice(0, 8)}...${row.apiKey.slice(-4)}` : null,
       created: row.ts,
+      invalid: Boolean(row.apiKey) && isKeyDead(row.apiKey),
     }));
 }
 
@@ -373,16 +395,66 @@ function keyRing() {
   return loadAccounts().filter((row) => row.status === "ok" && row.apiKey);
 }
 
+function upstreamErrorText(text, status) {
+  let detail = String(text || "").trim();
+  try {
+    let parsed = JSON.parse(detail);
+    for (let depth = 0; depth < 3 && parsed && typeof parsed === "object"; depth += 1) {
+      const nested = parsed.error ?? parsed.message;
+      if (nested && typeof nested === "object") {
+        parsed = nested;
+        continue;
+      }
+      if (typeof nested === "string" && nested.trim()) {
+        parsed = nested.trim();
+        if (!/^[{[]/.test(parsed)) break;
+        try {
+          parsed = JSON.parse(parsed);
+        } catch {
+          break;
+        }
+        continue;
+      }
+      break;
+    }
+    if (typeof parsed === "string" && parsed.trim()) detail = parsed.trim();
+    else if (parsed && typeof parsed === "object") {
+      detail = String(parsed.message || parsed.code || "").trim() || detail;
+    }
+  } catch {
+    /* plain text upstream error */
+  }
+  return (detail || `HTTP ${status}`).slice(0, 400);
+}
+
+function looksLikeDeadKey(status, message) {
+  if (status === 401) return true;
+  if (status !== 403) return false;
+  return /invalid key|api[-_ ]?key.*(?:invalid|expired)|unauthorized|invalid token|expired/i.test(message);
+}
+
 async function proxyChat(req, res, payload) {
-  const keys = keyRing();
-  if (!keys.length) {
+  const all = keyRing();
+  if (!all.length) {
     return sendJson(res, 503, {
-      error: { message: "No CodeByAI API key yet. Run a signup from the Accounts panel or `node bridge.mjs --signup 1`." },
+      error: { message: "No CodeByAI API key yet. Open the control center, CodeByAI, and press Create account." },
+    });
+  }
+  const keys = all.filter((account) => !isKeyDead(account.apiKey));
+  if (!keys.length) {
+    const example = deadKeys.values().next().value?.reason || "Invalid key! Your api-key is invalid or expired";
+    return sendJson(res, 401, {
+      error: {
+        code: "auth",
+        message: `All ${all.length} saved CodeByAI key(s) were rejected by CodeByAI: ${example}. Create a fresh account on the CodeByAI tab, or pick a model on another lane.`,
+        hint: "CodeByAI keys can expire or be revoked. Open the control center, CodeByAI, and press Create account to mint a new key.",
+      },
     });
   }
 
   const body = JSON.stringify(payload);
   let last = { status: 502, message: "no upstream attempt" };
+  let authRejected = 0;
 
   for (const account of keys) {
     let upstream;
@@ -401,8 +473,13 @@ async function proxyChat(req, res, payload) {
     }
 
     if (!upstream.ok) {
-      const detail = await upstream.text().catch(() => "");
-      last = { status: upstream.status, message: detail.slice(0, 300) || `HTTP ${upstream.status}` };
+      const raw = await upstream.text().catch(() => "");
+      const message = upstreamErrorText(raw, upstream.status);
+      last = { status: upstream.status, message };
+      if (looksLikeDeadKey(upstream.status, message)) {
+        markKeyDead(account.apiKey, upstream.status, message);
+        authRejected += 1;
+      }
       // Bad key or exhausted balance: try the next account, not the same one.
       if ([401, 402, 403, 429].includes(upstream.status)) continue;
       break;
@@ -422,6 +499,19 @@ async function proxyChat(req, res, payload) {
       res.destroy();
     }
     return;
+  }
+
+  // Every usable key was rejected for auth: say that once, plainly, instead
+  // of echoing the upstream JSON or making the user decode a 403.
+  const live = all.filter((account) => !isKeyDead(account.apiKey));
+  if (!live.length && authRejected > 0) {
+    return sendJson(res, 401, {
+      error: {
+        code: "auth",
+        message: `All ${all.length} saved CodeByAI key(s) were rejected by CodeByAI: ${last.message}. Create a fresh account on the CodeByAI tab, or pick a model on another lane.`,
+        hint: "CodeByAI keys can expire or be revoked. Open the control center, CodeByAI, and press Create account to mint a new key.",
+      },
+    });
   }
 
   return sendJson(res, last.status >= 400 ? last.status : 502, {
@@ -473,11 +563,15 @@ function createServer() {
 
     try {
       if (req.method === "GET" && path === "/health") {
+        const ring = keyRing();
+        const usable = ring.filter((row) => !isKeyDead(row.apiKey)).length;
         return sendJson(res, 200, {
           ok: true,
           signingUp,
           accounts: loadAccounts().filter((row) => row.status === "ok").length,
-          keys: keyRing().length,
+          keys: ring.length,
+          usable,
+          rejected: ring.length - usable,
         });
       }
 

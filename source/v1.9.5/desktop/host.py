@@ -2409,6 +2409,15 @@ class Host:
                     "elapsed": str(row.get("elapsed") or ""),
                 }
             )
+        keyed = len([row for row in rows if row.get("apiKey")])
+        usable = int((health or {}).get("usable", keyed)) if health else keyed
+        rejected = int((health or {}).get("rejected", 0)) if health else 0
+        key_warning = ""
+        if health and keyed and usable == 0:
+            key_warning = (
+                f"All {keyed} saved CodeByAI key(s) were rejected by CodeByAI. "
+                "Press Create account below to mint a fresh key before chatting."
+            )
         return {
             "ok": True,
             "codebyai": {
@@ -2417,10 +2426,12 @@ class Host:
                 "up": bool(health),
                 "state": "up" if health else self.codebyai.state,
                 "note": self.codebyai.state_note,
-                "lastError": self.codebyai.last_error,
+                "lastError": self.codebyai.last_error or key_warning,
                 "signingUp": bool((health or {}).get("signingUp")),
                 "accounts": len(rows),
-                "keys": len([row for row in rows if row.get("apiKey")]),
+                "keys": keyed,
+                "validKeys": usable if health else None,
+                "rejectedKeys": rejected if health else 0,
                 "list": accounts,
                 "models": models,
                 "job": self._codebyai_job or None,
