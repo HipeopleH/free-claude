@@ -20,8 +20,8 @@ source/v1.9.5/
    ├─ browser_agent/         local Edge/Chrome DevTools controller for the side browser
    ├─ gptree/                GPTree account signup pipeline + bridge.mjs (port 8799) + public proxy seed lists
    ├─ codebyai/              CodeByAI signup automation + bridge.mjs (port 8797)
-   ├─ infinall/              Infinall bridge (port 8794) and signup script
-   ├─ slashmodel/            SlashModel signup helper + bridge
+   ├─ infinall/              Infinall bridge (port 8794) and signup script (lane parked in 1.9.5)
+   ├─ slashmodel/            legacy SlashModel signup script + bridge (port 8796; not started by host in 1.9.5)
    ├─ code/                  freeclaude-code terminal adapter (top-level .mjs files)
    ├─ pack/launcher/         .NET single-file launcher that extracts the bundled payload
    ├─ build.cmd              PyInstaller build script (dist/freeclaude)
@@ -53,6 +53,17 @@ cd source\v1.9.5\desktop\pack\launcher
 dotnet publish -c Release -r win-x64 --self-contained
 ```
 
+## Signup and captcha machinery (intentional, included in full)
+
+Account creation on the **GPTree** and **CodeByAI** lane pages runs the bundled Node scripts locally. That automation is part of the shipped product and is included here in full, not dead code:
+
+- `desktop/gptree/` — vendored `gp-signup` pipeline: temp-mail providers (`src/mail/`), optional captcha backends (`src/captcha/`, API keys blank in `config.json`), real-browser harvest (`src/browser/`), GPTree target adapter (`src/targets/gptree.js`), public proxy seed lists (`seed/proxies/`), plus the GPTree chat bridge (`bridge.mjs`, port 8799).
+- `desktop/codebyai/` — Cloudflare Turnstile widget handling (`turnstile.mjs`), temp-mail client (`mail.mjs`), headless Edge launcher/CDP (`edge.mjs`, `cdp.mjs`), signup flow (`signup.mjs`) and the CodeByAI chat bridge (`bridge.mjs`, port 8797).
+- `desktop/infinall/` — Infinall signup script and bridge (`signup.js`, `bridge.mjs`, port 8794). The lane is hard-disabled in 1.9.5 while Infinall's servers are down, so this code is normally not exercised.
+- `desktop/slashmodel/` — legacy SlashModel signup script and bridge (port 8796). The 1.9.5 host does **not** launch it and it is not in the control-center lane list; the client-side code (`slash.js`, the synthetic lane in `app.js`) is still in the UI, so the bridge is kept for reference/revival.
+
+The **Create** tab is unrelated to account signup: it is the image/voice studio and is covered by a **Soon** overlay in 1.9.5 (`COMING_SOON = true` in `create.js`). GPTree/CodeByAI account creation lives on those lane pages and works in the shipped app.
+
 ## What is not in this snapshot
 
 - **Runtime and personal data** — `settings.json`, lane accounts/tokens (`*.jsonl`), Edge profiles, logs, generated media, saved proxy credentials. None of that is part of the source or the release download.
@@ -68,3 +79,7 @@ dotnet publish -c Release -r win-x64 --self-contained
 - Proxy passwords saved through the app are encrypted with Windows DPAPI and never stored in the source tree.
 - Requires Windows for the host (uses DPAPI, Edge/Chrome discovery and Win32 process handling).
 - freeclaude is an independent, unofficial project. Not affiliated with or endorsed by Anthropic, OpenAI, Infinall, GPTree, CodeByAI or any model provider. See the main README for the full disclaimer.
+
+## License
+
+freeclaude's own code in this folder is licensed under the **GNU General Public License v3.0** — see [`../../LICENSE`](../../LICENSE) for the full text and [`../../THIRD-PARTY-NOTICES.md`](../../THIRD-PARTY-NOTICES.md) for third-party components, excluded vendored bundles and the Anthropic brand assets (which are not covered by the GPLv3 grant). `desktop/gptree/` is the project's vendored `gp-signup` pipeline and carries no separate upstream license file.

@@ -11,6 +11,7 @@ One executable. Streaming chat, real tool calls, multiple free model lanes, and 
 [![Downloads](https://img.shields.io/github/downloads/HipeopleH/free-claude/total?style=for-the-badge&color=2ea043&label=downloads)](https://github.com/HipeopleH/free-claude/releases)
 [![Stars](https://img.shields.io/github/stars/HipeopleH/free-claude?style=for-the-badge&color=58a6ff&label=stars)](https://github.com/HipeopleH/free-claude/stargazers)
 [![Platform](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-0078d4?style=for-the-badge&logo=windows11&logoColor=white)](#quick-start)
+[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg?style=for-the-badge)](https://www.gnu.org/licenses/gpl-3.0)
 
 </div>
 
@@ -69,7 +70,7 @@ The build is unsigned, so Windows SmartScreen will show **"Windows protected you
    - **Proxy list** — shared public exits, no account needed.
    - **SimplyProxies** — your own credentials over TLS, rotating exit IP. Recommended for regular use.
    - **Custom** — any proxy, with HTTP or TLS to the proxy.
-4. **Create a lane account.** Open **GPTree** or **CodeByAI** in the control center and create a free account (Infinall is listed when its servers are online). Accounts are created with a disposable inbox and stored locally.
+4. **Create a lane account (this is not the Create tab).** Open **GPTree** or **CodeByAI** in the control center and press the create-account button on that lane's page. Signup runs locally with a disposable inbox (and, for CodeByAI, a headless Edge window), and the account is stored in `%LOCALAPPDATA%\freeclaude`. The **Create** tab is the separate image/voice studio and is covered by a **Soon** overlay in 1.9.5.
 5. **Chat.** Pick a model in the composer and start typing.
 
 Everything the app stores — `settings.json`, lane accounts, Edge profiles, logs and generated media — lives in `%LOCALAPPDATA%\freeclaude`. Delete that folder to remove the app and all of its data.
@@ -79,18 +80,31 @@ Everything the app stores — `settings.json`, lane accounts, Edge profiles, log
 - **One exe.** freeclaude now ships as a single self-extracting `freeclaude-1.9.5.exe` instead of a zip. First run extracts, later runs reuse the cached install.
 - **New lanes: GPTree and CodeByAI.** GPTree brings Claude-family models through a JSON tool-call bridge with a real system persona; CodeByAI adds 70+ models from one account. Both join the same chat picker.
 - **SimplyProxies.** A one-click TLS proxy route with rotating exits. Direct, the free proxy list and custom proxies are still there.
-- **Capriole removed.** The Capriole bridge, account creator, autostart and all of its UI are gone from the product. The Create tab is marked **Soon** and the Infinall lane stays parked while its servers are down.
+- **Capriole removed.** The Capriole bridge, account creator, autostart and all of its UI are gone from the product.
+- **Create tab parked.** The **Create** tab (the image and voice studio) is covered by a **Soon** overlay in 1.9.5. This does not affect account signup: creating GPTree or CodeByAI accounts lives on those lane pages in the control center and works as before. The Infinall lane is listed but parked while its servers are down.
 - **Everything else you expect:** MCP / HTTP / Python tool plugins, OpenAI-compatible endpoint, editor one-click connections, side browser, slash commands and day/night theme.
 
 ## Lanes
 
 | Lane | How you get it | What it gives you |
 | --- | --- | --- |
-| **GPTree** | Create a free account on the GPTree page | Claude-family models with streaming, tools and a desktop persona |
-| **CodeByAI** | Create a free account on the CodeByAI page | 70+ model families (Alibaba, Anthropic, Amazon and more) |
-| **Infinall** | Create a free account on the Infinall page | Additional free models when the Infinall servers are online |
+| **GPTree** | Press create account on the **GPTree** page in the control center | Claude-family models with streaming, tools and a desktop persona |
+| **CodeByAI** | Press create account on the **CodeByAI** page in the control center | 70+ model families (Alibaba, Anthropic, Amazon and more) |
+| **Infinall** | Listed, but parked in 1.9.5: its servers are down, so account creation and model selection are paused | Additional free models when Infinall is back online |
 
 A lane only starts when you ask it to, and the model picker always shows what is live right now.
+
+## Account creation and signup pipelines
+
+Account signup is part of the **GPTree** and **CodeByAI** lane pages — it is **not** the Create tab. Pressing create account runs the bundled Node scripts locally on your PC:
+
+- **Disposable inbox** — the signup flow registers with a public temp-mail provider and waits for the verification mail.
+- **Real browser, headless by default** — CodeByAI drives Microsoft Edge over the DevTools Protocol (headless first, with off-screen/visible fallbacks) and clicks the Cloudflare Turnstile checkbox on the real page. Its Edge profile is stored in `%LOCALAPPDATA%\freeclaude\codebyai`.
+- **GPTree pipeline** — the vendored `gp-signup` runner handles mailbox providers, an optional captcha backend (keys in `desktop/gptree/config.json`, empty by default), a browser harvest step and public free-proxy seed lists as a fallback.
+- **Proxy routing** — signup traffic follows the saved Proxy route; with **Direct** it uses this PC's connection.
+- **No shipped accounts** — no accounts, API keys, cookies or browser profiles are included in the exe or the source snapshot; everything is created locally and stored in `%LOCALAPPDATA%\freeclaude`.
+
+The full signup automation is in [`source/v1.9.5/desktop/`](source/v1.9.5/README.md) (`gptree/src/`, `codebyai/`, `infinall/`). `slashmodel/` is a legacy SlashModel bridge from an earlier lane: 1.9.5's host does not start it and it is not in the control-center lane list. The **Create** tab is a separate image/voice workspace, currently disabled with a Soon overlay.
 
 ## Proxy routes
 
@@ -117,7 +131,9 @@ One saved route serves **every** lane and both signup pipelines. Pick it on **Co
 - **UI** — plain HTML, CSS and JavaScript served on loopback; no framework and no build step.
 - **Host** — a Python process that serves the chat UI, owns lanes, proxy settings and the host log on `http://127.0.0.1:8895`.
 - **Lanes** — bundled Node bridges (`GPTree`, `CodeByAI`, `Infinall`) with headless Edge for account creation and token minting.
+- **Signup automation** — bundled Node scripts with temp-mail clients, optional captcha handlers, headless Edge and public proxy seed lists; see [Account creation and signup pipelines](#account-creation-and-signup-pipelines).
 - **Packaging** — PyInstaller onedir build inside a .NET single-file launcher that carries the app as an appended payload.
+- **Source** — the 1.9.5 snapshot is in [`source/v1.9.5/`](source/v1.9.5/README.md).
 
 ```
 %LOCALAPPDATA%\freeclaude\
@@ -140,6 +156,26 @@ One saved route serves **every** lane and both signup pipelines. Pick it on **Co
 **Can I move my data?** Your data is already separate from the app in `%LOCALAPPDATA%\freeclaude`. Replacing the exe or updating the app leaves it untouched.
 
 **Is Capriole still included?** No. Capriole was removed from the product in 1.9.5.
+
+**Is freeclaude open source?** Yes. The 1.9.5 source snapshot is in [`source/v1.9.5/`](source/v1.9.5/README.md) and the project's own code is licensed under GPLv3. See [License](#license).
+
+## Credits
+
+freeclaude's own code is GPLv3. It is built with and/or bundles these third-party components, which remain under their own licenses:
+
+- **Python 3.14** runtime (PSF License 2.0), packaged with **PyInstaller** (GPL-2.0 with the PyInstaller bootloader exception)
+- **Node.js 22** runtime (MIT) and **undici** 6.29.2 (MIT)
+- **open-claude-code** (`@ruvnet/open-claude-code` 2.1.4, MIT) — the terminal TUI, patched by the freeclaude adapter
+- **Claude Code CLI** (`@anthropic-ai/claude-code` 2.1.88 © Anthropic PBC, proprietary, used under Anthropic's terms) — included in the packaged terminal runtime only; **not** covered by freeclaude's GPLv3 license
+- **.NET 10 runtime** (MIT) inside the self-extracting launcher
+
+Full details, including the Anthropic brand/icon assets and the excluded vendored bundles, are in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+
+## License
+
+freeclaude's original source code is licensed under the **GNU General Public License v3.0 (GPLv3)**. You may redistribute it and/or modify it under those terms — see [LICENSE](LICENSE) for the full text.
+
+Third-party components bundled with the Windows release or referenced by the UI keep their own licenses and are **not** relicensed under the GPLv3: see [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md). In particular, the bundled Claude Code CLI is proprietary Anthropic software and the Claude name/logo assets belong to Anthropic PBC.
 
 ## Disclaimer
 
