@@ -12,13 +12,6 @@ One executable. Streaming chat, real tool calls, multiple free model lanes, and 
 [![Stars](https://img.shields.io/github/stars/HipeopleH/free-claude?style=for-the-badge&color=58a6ff&label=stars)](https://github.com/HipeopleH/free-claude/stargazers)
 [![Platform](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-0078d4?style=for-the-badge&logo=windows11&logoColor=white)](#quick-start)
 
-[![Version](https://img.shields.io/badge/version-1.9.5-e07a5a?style=flat-square)](#whats-new-in-195)
-[![Size](https://img.shields.io/badge/download-61.1%20MB-8957e5?style=flat-square)](#download)
-[![No dependencies](https://img.shields.io/badge/Python%20%2F%20Node%20%2F%20admin-not%20required-30363d?style=flat-square)](#quick-start)
-[![OpenAI compatible](https://img.shields.io/badge/API-OpenAI--compatible-10a37f?style=flat-square&logo=openai&logoColor=white)](#connect-your-editor)
-
-<a href="https://github.com/HipeopleH/free-claude/releases/latest"><img src="https://img.shields.io/badge/Download%20freeclaude%201.9.5-Direct%20from%20GitHub-e07a5a?style=for-the-badge&logo=github&logoColor=white" alt="Download freeclaude 1.9.5" height="44" /></a>
-
 </div>
 
 ---
