@@ -1,0 +1,14 @@
+{
+  "name": "freeclaude-browser",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Local Chrome/Edge controller for freeclaude. Uses the DevTools protocol; no npm dependencies.",
+  "main": "server.mjs",
+  "scripts": {
+    "start": "node server.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

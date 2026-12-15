@@ -1,0 +1,21 @@
+{
+  "name": "gp-signup",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Standalone signup automation app: mailbox providers, captcha backends, target adapters, account store.",
+  "bin": {
+    "gp-signup": "src/cli.js"
+  },
+  "engines": {
+    "node": ">=20.11"
+  },
+  "scripts": {
+    "start": "node src/cli.js plan",
+    "test": "node test/smoke.js",
+    "lint": "node --check src/cli.js"
+  },
+  "dependencies": {
+    "undici": "^6.29.2"
+  }
+}

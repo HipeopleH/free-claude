@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="en" data-mode="dark" data-theme="claude" class="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="color-scheme" content="dark light" />
+<title>freeclaude</title>
+<link rel="icon" href="claude-ai-icon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="theme.css" />
+<link rel="stylesheet" href="app.css" />
+<link rel="stylesheet" href="style.css" />
+<link rel="stylesheet" href="launcher.css" />
+<link rel="stylesheet" href="create.css" />
+<link rel="stylesheet" href="slash.css" />
+</head>
+<body>
+<div class="app-shell">
+
+  <aside class="sidebar">
+    <div class="sidebar-top">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <img src="claude-ai-icon.svg" alt="" />
+        </span>
+        <div class="brand-text">
+          <span class="brand-name">freeclaude</span>
+          <span class="brand-sub">desktop</span>
+        </div>
+      </div>
+      <div class="sidebar-switch" role="tablist" aria-label="Workspace">
+        <button type="button" class="sidebar-switch-btn is-on" id="view-chat" role="tab" aria-selected="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5h16v11H9l-5 4z" /></svg>
+          Chat
+        </button>
+        <button type="button" class="sidebar-switch-btn" id="view-create" role="tab" aria-selected="false" title="Create images">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5" /><path d="M3.5 9h17M8 4.5v15" /><path d="M14.5 13.5l3 2-3 2z" /></svg>
+          Create
+        </button>
+      </div>
+      <button type="button" class="new-chat-btn" id="newchat" title="New chat (Ctrl+N)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <path d="M12 5v14M5 12h14" />
+        </svg>
+        New chat
+      </button>
+    </div>
+
+    <div class="chat-list" id="lanes" aria-label="Lane status"></div>
+
+    <div class="sidebar-footer">
+      <button type="button" class="footer-btn" id="control" title="Open the freeclaude control center">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+          <rect x="3.5" y="4.5" width="17" height="15" rx="2.5" /><path d="M3.5 9h17M8 4.5v15" />
+        </svg>
+        Control center
+      </button>
+      <button type="button" class="footer-btn" id="daynight" title="Switch between day and night" aria-label="Switch to light mode">
+        <svg class="dn-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+          <circle cx="12" cy="12" r="4.2" />
+          <path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4L17 7M7 17l-1.6 1.6" />
+        </svg>
+        <svg class="dn-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20.2 14.4A8.2 8.2 0 0 1 9.6 3.8a8.2 8.2 0 1 0 10.6 10.6z" />
+        </svg>
+        <span id="daynight-label">Day</span>
+      </button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="topbar-main">
+        <span class="title-static" id="title">New chat</span>
+        <div class="topbar-meta">
+          <span class="meta-item" title="Lane">
+            <span class="dot" id="top-dot"></span>
+            <span id="top-lane">Auto</span>
+          </span>
+          <span class="hint-dot">·</span>
+          <span class="meta-item" id="top-model" title="Model">Loading models…</span>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button type="button" class="top-btn" id="browser-top" title="Toggle the side browser">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3.5" y="4.5" width="17" height="15" rx="2.5" /><path d="M3.5 9h17M8 4.5v15" />
+          </svg>
+          <span class="top-btn-label">Browser</span>
+        </button>
+        <button type="button" class="top-btn" id="model-top" title="Choose a model">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3.2l1.9 5.3 5.3 1.9-5.3 1.9L12 17.6l-1.9-5.3L4.8 10.4l5.3-1.9z" />
+          </svg>
+          <span class="top-btn-label">Model</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="balance-banner balance-auth net-banner" id="netbanner" hidden>
+      <span class="balance-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+          <path d="M3 3l18 18M8.5 8.7A9.4 9.4 0 0 1 12 8c4.2 0 7.7 2.6 9 6M5.2 11.4A9.5 9.5 0 0 1 8 9.6M9.6 15.1a4.4 4.4 0 0 1 4.8 0M12 19h.01" />
+        </svg>
+      </span>
+      <div class="balance-copy">
+        <strong id="net-title">No internet connection</strong>
+        <span id="net-detail">The lanes and their ports are fine.</span>
+      </div>
+    </div>
+
+    <div class="main-body">
+      <div class="chat-scroll" id="thread" hidden>
+        <div class="chat-column" id="column"></div>
+      </div>
+
+      <section class="empty-state" id="empty">
+        <div class="empty-inner">
+          <div class="empty-mark" aria-hidden="true">
+            <img class="brand-claude" src="claude-ai-icon.svg" alt="" />
+          </div>
+          <h1 id="greeting">Good evening</h1>
+          <p class="empty-sub">
+            One conversation on top of your own lanes. Pick a model and start typing.
+          </p>
+          <div class="suggestion-grid" id="suggestions">
+            <button type="button" class="suggestion" data-prompt="Explain what this project does and where I should start reading.">
+              <span class="suggestion-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3.5 7.5A2 2 0 0 1 5.5 5.5h4l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z" /></svg>
+              </span>
+              <span class="suggestion-text"><b>Explain this project</b><small>Read the code and tell me where to start.</small></span>
+            </button>
+            <button type="button" class="suggestion" data-prompt="Write a short, friendly release note for a tool called free-claude.">
+              <span class="suggestion-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+              </span>
+              <span class="suggestion-text"><b>Draft a release note</b><small>Short, plain, ready to paste.</small></span>
+            </button>
+            <button type="button" class="suggestion" data-prompt="Read README.md and summarize the project in five short bullets.">
+              <span class="suggestion-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6.5 3.5h7l4 4v13h-11z" /><path d="M13.5 3.5v4h4M9 12h6M9 15.5h6" /></svg>
+              </span>
+              <span class="suggestion-text"><b>Read a file</b><small>Open README.md and explain it.</small></span>
+            </button>
+            <button type="button" class="suggestion" data-prompt="Find an obvious bug in this code, explain it, and propose a fix.">
+              <span class="suggestion-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 8l-2.5 4L6 16M18 8l2.5 4L18 16M9 6l3 12M15 6l-3 12" /></svg>
+              </span>
+              <span class="suggestion-text"><b>Find and fix a bug</b><small>Read the code and patch it.</small></span>
+            </button>
+          </div>
+          <div class="empty-links">
+            <span class="link-btn" style="cursor:default">
+              <span class="dot" id="empty-dot"></span>
+              <span id="empty-lanes">Checking lanes…</span>
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <button type="button" class="jump-bottom" id="jump" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 4.5v15M6 13.5l6 6 6-6" /></svg>
+        Latest
+      </button>
+    </div>
+
+        <section class="create-view" id="create-view" hidden aria-label="Create images">
+      <div class="create-scroll" inert>
+        <div class="create-inner">
+          <header class="create-intro">
+            <div>
+              <p class="create-eyebrow"><span class="create-dot"></span> Create <span class="create-sep">/</span> Coming soon</p>
+              <h1>Create</h1>
+              <p class="create-sub">Image generation is on hold while the provider is replaced. Nothing renders from this tab yet.</p>
+            </div>
+            <div class="create-intro-actions">
+              <button type="button" class="create-btn ghost" data-create-action="reset">Reset</button>
+            </div>
+          </header>
+
+          <div class="create-layout">
+            <form class="create-panel" id="create-form" autocomplete="off">
+              <div class="create-modes" id="create-modes" role="tablist" aria-label="Create mode">
+                <button type="button" class="create-mode is-on" data-mode="image" role="tab" aria-selected="true"><b>Image</b><small>Text to image · saves a JPEG</small></button>
+                <button type="button" class="create-mode" data-mode="voice" role="tab" aria-selected="false"><b>Voiceover <span class="soon-chip">Soon</span></b><small>Not connected to a voice backend yet</small></button>
+                <button type="button" class="create-mode" data-mode="video" role="tab" aria-selected="false"><b>Video <span class="soon-chip">Soon</span></b><small>Not available yet</small></button>
+              </div>
+
+              <div class="create-body">
+              <div class="create-field">
+                <div class="create-label">
+                  <label for="create-prompt" id="create-prompt-label">Prompt <span class="create-req">*</span></label>
+                  <span class="create-count" id="create-prompt-count">0 / 2,000</span>
+                </div>
+                <textarea class="create-textarea" id="create-prompt" rows="5" maxlength="2000" placeholder="A rain-soaked neon alley at night, reflections on wet asphalt, cinematic lighting, 35mm."></textarea>
+              </div>
+
+              <div class="create-field" id="create-image-options">
+                <div class="create-label">
+                  <label for="create-model">Model</label>
+                  <span class="create-count" id="create-model-note">Nano Banana 3</span>
+                </div>
+                <select class="create-select" id="create-model" aria-label="Image model"></select>
+                <span class="create-label" style="margin-top:12px">Aspect ratio</span>
+                <div class="create-ratios" id="create-ratio" role="radiogroup" aria-label="Aspect ratio"></div>
+                <div class="create-grid-2" style="margin-top:12px">
+                  <label class="create-field-inner">
+                    <span class="create-label">Size</span>
+                    <div class="create-seg" id="create-resolution" role="radiogroup" aria-label="Resolution"></div>
+                  </label>
+                  <label class="create-field-inner">
+                    <span class="create-label">Images</span>
+                    <select class="create-select" id="create-image-count" aria-label="How many images"></select>
+                  </label>
+                </div>
+              </div>
+
+              <div class="create-field" id="create-voice-options" hidden>
+                <div class="create-grid-2">
+                  <label class="create-field-inner">
+                    <span class="create-label">Engine</span>
+                    <select class="create-select" id="create-engine" aria-label="Voice engine"></select>
+                  </label>
+                  <label class="create-field-inner">
+                    <span class="create-label">Language</span>
+                    <select class="create-select" id="create-language" aria-label="Voice language"></select>
+                  </label>
+                </div>
+                <label class="create-field-inner">
+                  <span class="create-label">Voice</span>
+                  <select class="create-select" id="create-voice" aria-label="Voice"></select>
+                </label>
+                <div class="create-label">
+                  <span>Emotion</span>
+                  <span class="create-count" id="create-emotion-note">Expressive voices only</span>
+                </div>
+                <div class="create-emotions" id="create-emotion" role="radiogroup" aria-label="Emotion"></div>
+                <div class="create-grid-2">
+                  <label class="create-field-inner">
+                    <span class="create-label">Speed <span class="create-value" id="create-speed-value">1.0×</span></span>
+                    <input class="create-range" id="create-speed" type="range" min="0.5" max="2" step="0.05" value="1" />
+                  </label>
+                  <label class="create-field-inner">
+                    <span class="create-label">Pitch <span class="create-value" id="create-pitch-value">1.0×</span></span>
+                    <input class="create-range" id="create-pitch" type="range" min="0.5" max="2" step="0.05" value="1" />
+                  </label>
+                </div>
+                <div class="create-label">
+                  <span>Ad length</span>
+                  <span class="create-count" id="create-words">About 15 words for 6 seconds</span>
+                </div>
+                <div class="create-seg" id="create-adlength" role="radiogroup" aria-label="Ad length">
+                  <button type="button" class="create-seg-btn is-on" data-adlength="6" role="radio" aria-checked="true">6s</button>
+                  <button type="button" class="create-seg-btn" data-adlength="15" role="radio" aria-checked="false">15s</button>
+                  <button type="button" class="create-seg-btn" data-adlength="30" role="radio" aria-checked="false">30s</button>
+                  <button type="button" class="create-seg-btn" data-adlength="60" role="radio" aria-checked="false">60s</button>
+                </div>
+              </div>
+
+              <div class="create-soon" id="create-soon" hidden>
+                <div class="create-soon-card">
+                  <span class="create-soon-badge" id="create-soon-badge">Coming soon</span>
+                  <p class="create-soon-title" id="create-soon-title">Voice is coming soon</p>
+                  <p class="create-soon-text" id="create-soon-text">Image generation is live today. Voice and video need a backend first.</p>
+                </div>
+              </div>
+              </div>
+
+              <p class="create-error" id="create-error" role="alert" hidden></p>
+
+              <div class="create-submit-row">
+                <button type="submit" class="create-generate" id="create-generate">
+                  <span class="create-spinner" id="create-spinner" hidden aria-hidden="true"></span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5.5v13l11-6.5z" /></svg>
+                  <span id="create-generate-label">Generate image</span>
+                </button>
+                <button type="button" class="create-btn" data-create-action="cancel" id="create-cancel" hidden>Cancel</button>
+              </div>
+
+              <p class="create-connect" id="create-connect"><span class="dot warn" id="create-connect-dot"></span> <span id="create-connect-text">Not connected — image generation is coming soon.</span></p>
+            </form>
+
+            <aside class="create-side">
+              <section class="create-preview" aria-label="Preview">
+                <div class="create-preview-frame" id="create-preview-frame" style="aspect-ratio:1 / 1"></div>
+                <div class="create-meta" id="create-meta"></div>
+              </section>
+
+              <section class="create-history" aria-label="Generated files">
+                <header class="create-history-head">
+                  <div><h2>Generated</h2><p><span id="create-count">0</span> in this list</p></div>
+                  <button type="button" class="create-btn tiny ghost" id="create-clear">Clear</button>
+                </header>
+                <div class="create-history-empty" id="create-empty">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5" /><path d="M3.5 9h17M8 4.5v15" /></svg>
+                  <span>Nothing generated yet. Write a prompt and press Generate.</span>
+                </div>
+                <div class="create-history-list" id="create-list" hidden></div>
+              </section>
+            </aside>
+          </div>
+        </div>
+      </div>
+      <div class="create-toast" id="create-toast" hidden></div>
+    </section>
+
+    <section class="slash-view" id="slash-view" hidden aria-label="slashmodel accounts and keys">
+      <div class="slash-inner">
+        <header class="slash-head">
+          <div>
+            <p class="slash-eyebrow"><span class="slash-dot" id="slash-status-dot"></span> <span id="slash-status-label">bridge offline</span></p>
+            <h1>Accounts</h1>
+            <p class="slash-sub">
+              One click runs the whole slashmodel signup: temp inbox off the shared pool, real form, Cloudflare
+              pressed by hand, email verified, welcome credit claimed, API key minted. Keys stay in the local
+              bridge on this machine and feed the model picker.
+            </p>
+          </div>
+          <div class="slash-actions">
+            <button type="button" class="slash-btn ghost" id="slash-open-keys">Open keys page</button>
+            <button type="button" class="slash-btn" id="slash-refresh">Refresh</button>
+            <button type="button" class="slash-btn primary" id="slash-create">Create account</button>
+          </div>
+        </header>
+
+        <div class="slash-card" id="slash-job-card" hidden>
+          <div class="slash-card-head">
+            <span>Signup</span>
+            <span id="slash-job-status">working</span>
+          </div>
+          <pre class="slash-log" id="slash-log"></pre>
+        </div>
+
+        <div class="slash-card">
+          <div class="slash-card-head">
+            <span>Keys</span>
+            <span>stored by the loopback bridge · never in the page</span>
+          </div>
+          <div class="slash-keys" id="slash-keys"></div>
+        </div>
+
+        <p class="slash-foot">
+          <span>Base URL <code>https://api.slashmodel.com/v1</code></span>
+          <span>OpenAI-compatible · keys route through the bridge</span>
+          <span>Bridge <code>127.0.0.1:8796</code></span>
+        </p>
+      </div>
+    </section>
+
+    <div class="composer-wrap">
+      <form class="composer" id="composer" autocomplete="off">
+        <label class="sr-only" for="input">Message</label>
+        <textarea class="composer-input" id="input" rows="1" placeholder="Ask, build, or run something…" spellcheck="true"></textarea>
+        <div class="composer-attachments" id="attach-strip" hidden></div>
+        <input type="file" id="attach-input" multiple hidden />
+        <div class="composer-bar">
+          <div class="composer-left">
+            <button type="button" class="tool-toggle" id="attach" title="Attach files or screenshots">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20.5 11.5l-8 8a5 5 0 0 1-7.1-7.1l8-8a3.3 3.3 0 0 1 4.7 4.7l-8 8a1.7 1.7 0 0 1-2.4-2.4l7.3-7.3" />
+              </svg>
+              <span>Attach</span>
+            </button>
+            <div class="popover">
+              <button type="button" class="popover-trigger" id="model" aria-haspopup="dialog" aria-expanded="false">
+                <span class="chip" id="chip">
+                  <span class="dot" id="chip-dot"></span>
+                  <span class="chip-lane" id="chip-lane">Auto</span>
+                  <span class="hint-dot">·</span>
+                  <span class="chip-model" id="chip-model">Loading models…</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 9.5l6 6 6-6" /></svg>
+                </span>
+              </button>
+
+              <div class="popover-panel picker" id="picker" hidden>
+                <div class="menu">
+                  <div class="menu-row">
+                    <span class="menu-title">Model</span>
+                    <span class="menu-title" id="picker-count"></span>
+                  </div>
+                  <div class="picker-lanes" id="picker-lanes" role="tablist" aria-label="Lane"></div>
+                  <input class="menu-search" id="search" type="text" placeholder="Search models" aria-label="Search models" autocomplete="off" />
+                  <div class="menu-list picker-list" id="picker-list"></div>
+                  <div class="picker-foot" id="ctx-note">Pick a family, then fast or thinking.</div>
+                </div>
+              </div>
+            </div>
+
+            <button type="button" class="mode-toggle" id="mode-toggle" hidden title="Switch between fast and thinking">
+              <span class="mode-toggle-dot"></span>
+              <span class="mode-toggle-label">Fast</span>
+            </button>
+
+            <button type="button" class="tool-toggle memory-toggle" id="memory" aria-pressed="true" hidden title="Infinall memory: remember useful details between messages">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 4.5a2.8 2.8 0 0 0-2.8 2.8v.4A2.9 2.9 0 0 0 7 10.4a2.9 2.9 0 0 0 .9 5.1v.6a2.8 2.8 0 0 0 4.1 2.5V19a2 2 0 0 0 4 0v-.4a2.8 2.8 0 0 0 2.1-2.7v-.4a2.9 2.9 0 0 0-.8-5V10a2.9 2.9 0 0 0-4.2-2.5 2.8 2.8 0 0 0-1.1-3z" />
+                <path d="M9.6 9.6h4.8M9.6 13h4.8" />
+              </svg>
+              <span>Memory</span>
+            </button>
+
+            <span class="composer-note" id="note"></span>
+          </div>
+          <div class="composer-right">
+            <button type="button" class="send-btn stop" id="stop" hidden title="Stop">
+              <span class="stop-square"></span>
+            </button>
+            <button type="submit" class="send-btn" id="send" aria-label="Send message" title="Send (Enter)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5.5 11.5L12 5l6.5 6.5" /></svg>
+            </button>
+          </div>
+        </div>
+      </form>
+      <div class="composer-hint">
+        <span>Enter to send · Shift+Enter for a new line · /btw, /clear, /model, /stop</span>
+        <span class="hint-right">Runs on this machine · not affiliated with Anthropic</span>
+      </div>
+    </div>
+  </main>
+
+  <aside class="sidebrowser" id="sidebrowser" hidden aria-label="Side browser">
+    <div class="sidebrowser-head">
+      <span class="sidebrowser-title" id="browser-title">Browser</span>
+      <div class="sidebrowser-actions">
+        <button type="button" class="sidebrowser-btn" id="browser-back" title="Back">&#8592;</button>
+        <button type="button" class="sidebrowser-btn" id="browser-reload" title="Reload">&#8635;</button>
+        <button type="button" class="sidebrowser-btn" id="browser-close" title="Hide the panel (the browser keeps running)">&#215;</button>
+      </div>
+    </div>
+    <div class="sidebrowser-url" id="browser-url"></div>
+    <div class="sidebrowser-body" id="browser-body">
+      <canvas id="browser-canvas" tabindex="0" aria-label="Live view of the agent browser"></canvas>
+      <div class="sidebrowser-placeholder" id="browser-placeholder">Ask the model to open a page. The live browser appears here as a phone-sized view, and you can click and type in it.</div>
+    </div>
+    <div class="sidebrowser-foot">
+      <span class="sidebrowser-status" id="browser-status">idle</span>
+      <button type="button" class="sidebrowser-link" id="browser-stop">Stop browser</button>
+    </div>
+  </aside>
+</div>
+
+<section class="launcher" id="launcher" hidden aria-label="freeclaude control center">
+  <div class="lnch-scrim" data-action="close" aria-hidden="true"></div>
+  <div class="lnch-panel">
+  <aside class="lnch-rail">
+    <div class="lnch-brand">
+      <span class="lnch-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z" />
+        </svg>
+      </span>
+      <div class="lnch-brand-text"><b>freeclaude</b><small>control center</small></div>
+    </div>
+    <nav class="lnch-nav" id="lnch-nav" aria-label="Sections"></nav>
+    <div class="lnch-rail-foot">
+      <div class="lnch-mini" id="lnch-mini"><b>Two lanes</b>GPTree for chat, Infinall when it is up.</div>
+      <button type="button" class="lnch-back" id="lnch-back">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7" /></svg>
+        Back to chat
+      </button>
+    </div>
+  </aside>
+  <div class="lnch-main">
+    <header class="lnch-head">
+      <div>
+        <p class="lnch-eyebrow" id="lnch-eyebrow">Control center</p>
+        <h1 id="lnch-title">Proxy</h1>
+      </div>
+      <div class="lnch-head-actions" id="lnch-actions"></div>
+    </header>
+    <div class="lnch-scroll"><div class="lnch-body" id="lnch-body"></div></div>
+  </div>
+  <footer class="lnch-status" id="lnch-status"></footer>
+  </div>
+</section>
+
+<script src="mock.js"></script>
+<script src="app.js"></script>
+<script src="launcher.js"></script>
+<script src="create.js"></script>
+<script src="slash.js"></script>
+<script src="cbai.js"></script>
+</body>
+</html>
