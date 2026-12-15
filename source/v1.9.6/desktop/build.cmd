@@ -45,14 +45,6 @@ copy /y "..\*.css" "%STAGE%" >nul
 copy /y "..\*.svg" "%STAGE%" >nul
 copy /y "..\*.webp" "%STAGE%" >nul
 
-rem The CodeByAI lane ships its scripts only. Accounts and the Edge profile are
-rem runtime data and belong in %LOCALAPPDATA%\freeclaude, never in the exe.
-set "CBAI_STAGE=%TEMP%\freeclaude-cbai-stage"
-if exist "%CBAI_STAGE%" rmdir /s /q "%CBAI_STAGE%"
-mkdir "%CBAI_STAGE%"
-copy /y "%~dp0codebyai\*.mjs" "%CBAI_STAGE%" >nul
-if exist "%~dp0codebyai\README.md" copy /y "%~dp0codebyai\README.md" "%CBAI_STAGE%" >nul
-
 rem Backend compiled caches embed the absolute source path, which carries the
 rem build machine's user name. Ship source only; Python rebuilds the caches.
 set "BACKEND_STAGE=%TEMP%\freeclaude-backend-stage"
@@ -77,7 +69,6 @@ mkdir "%WORK%"
   --add-data "%~dp0infinall;infinall" ^
   --add-data "%~dp0browser_agent;browser_agent" ^
   --add-data "%~dp0gptree;gptree-node" ^
-  --add-data "%CBAI_STAGE%;codebyai" ^
   --add-data "%~dp0freeclaude.ico;." ^
   --workpath "%WORK%" ^
   --specpath "%WORK%" ^
@@ -105,12 +96,11 @@ if defined NODE_EXE (
 > "dist\freeclaude\README.txt" echo freeclaude desktop - run freeclaude.exe
 >> "dist\freeclaude\README.txt" echo No Anthropic or OpenAI API key. Pick Direct, the free proxy list, SimplyProxies, or a Custom exit on the Proxy page.
 >> "dist\freeclaude\README.txt" echo SimplyProxies: paste the dashboard username and password; port 6889 is the TLS endpoint and the exit IP rotates upstream.
->> "dist\freeclaude\README.txt" echo One proxy route serves every lane: Infinall, CodeByAI signup and GPTree signup.
+>> "dist\freeclaude\README.txt" echo One proxy route serves every lane: Infinall and GPTree signup.
 >> "dist\freeclaude\README.txt" echo Custom exits can tick TLS to the proxy for providers that only answer HTTPS on the proxy port.
 >> "dist\freeclaude\README.txt" echo Infinall account creation and model selection are paused while its servers are down.
 >> "dist\freeclaude\README.txt" echo Secrets are encrypted with Windows DPAPI; Test route shows the real exit IP and status.
 >> "dist\freeclaude\README.txt" echo Open Connections to attach OpenCode, Continue or Aider.
->> "dist\freeclaude\README.txt" echo The CodeByAI tab creates an account with a disposable inbox and stores the key in the app data folder; Edge runs headless, so no browser window opens; its models appear in the chat picker.
 >> "dist\freeclaude\README.txt" echo Data and settings: %%LOCALAPPDATA%%\freeclaude (created fresh on first run)
 >> "dist\freeclaude\README.txt" echo The chat opens in its own app window; the control center is inside it.
 >> "dist\freeclaude\README.txt" echo freeclaude is an independent, unofficial client.

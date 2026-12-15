@@ -10,7 +10,7 @@ namespace FreeclaudeLauncher;
    inside Downloads, OneDrive or a read-only folder. */
 internal static class Program
 {
-    private const string Version = "1.9.5";
+    private const string Version = "1.9.6";
 
     private static int Main()
     {
@@ -63,7 +63,7 @@ internal static class Program
     private static bool IsCurrent(string target, string exe)
     {
         // Same version can be rebuilt (for example a lane fix). The payload
-        // length marker lets a newer exe refresh an older 1.9.5 unpack instead
+        // length marker lets a newer exe refresh an older unpack instead
         // of reusing stale files forever.
         if (!File.Exists(exe)) return false;
         try

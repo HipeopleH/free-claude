@@ -37,7 +37,7 @@ from pathlib import Path
 import gptree_lane
 
 APP_NAME = "freeclaude"
-APP_VERSION = "1.9.5"
+APP_VERSION = "1.9.6"
 
 FROZEN = bool(getattr(sys, "frozen", False))
 ROOT = Path(__file__).resolve().parent
@@ -80,11 +80,6 @@ GPTREE_LANE = "gptree"
 GPTREE_LABEL = "GPTree"
 DEFAULT_GPTREE_PORT = 8799
 GPTREE_OUT = DATA_DIR / "host" / "gptree-bridge.log"
-CODEBYAI_LANE = "codebyai"
-CODEBYAI_LABEL = "CodeByAI"
-DEFAULT_CODEBYAI_PORT = 8797
-CODEBYAI_HOME = DATA_DIR / "codebyai"
-CODEBYAI_OUT = DATA_DIR / "host" / "codebyai.log"
 CHAT_PORT_TRIES = (8895, 8896, 8897, 8898)
 START_ON_LAUNCH_DEFAULT = True
 # freeclaude-code starts the same engine without a browser window. It keeps the
@@ -535,8 +530,7 @@ def route_summary(settings: dict) -> dict:
 def route_exits(settings: dict, limit: int = 8) -> dict:
     """Resolve the Proxy page route into signup exit URLs.
 
-    CodeByAI and GPTree share the same Proxy page route as Capriole and
-    Infinall: ``direct``, the free ``pool``, ``simplyproxies`` or ``custom``.
+    GPTree shares the same Proxy page route as Capriole and Infinall: ``direct``, the free ``pool``, ``simplyproxies`` or ``custom``.
     The returned URLs are curl/undici-ready (scheme + credentials), except for
     pool entries which are plain ``http://host:port``.
     """
@@ -621,53 +615,6 @@ def infinall_folder() -> Path | None:
         except OSError:
             continue
     return None
-
-
-def codebyai_port(settings: dict) -> int:
-    ports = settings.get("ports") if isinstance(settings.get("ports"), dict) else {}
-    try:
-        value = int(ports.get("codebyai") or 0)
-    except (TypeError, ValueError):
-        value = 0
-    if 1024 < value < 65536:
-        return value
-    return DEFAULT_CODEBYAI_PORT
-
-
-def codebyai_folder() -> Path | None:
-    """Where bridge.mjs lives: the repo folder in dev, the bundle when frozen."""
-    custom = os.environ.get("FREECLAUDE_CODEBYAI") or ""
-    candidates: list[Path] = []
-    if custom:
-        candidates.append(Path(custom).expanduser())
-    candidates += [ROOT / "codebyai", BUNDLE / "codebyai", EXE_DIR / "codebyai"]
-    for candidate in candidates:
-        try:
-            if (candidate / "bridge.mjs").is_file():
-                return candidate.resolve()
-        except OSError:
-            continue
-    return None
-
-
-def codebyai_rows() -> list[dict]:
-    """Successful signup rows from the bridge's JSONL, newest last."""
-    path = CODEBYAI_HOME / "codebyai_accounts.jsonl"
-    rows: list[dict] = []
-    try:
-        for line in path.read_text(encoding="utf-8", errors="replace").splitlines():
-            line = line.strip()
-            if not line:
-                continue
-            try:
-                row = json.loads(line)
-            except ValueError:
-                continue
-            if isinstance(row, dict) and row.get("status") == "ok":
-                rows.append(row)
-    except OSError:
-        return []
-    return rows
 
 
 def write_infinall_state(account: dict) -> None:
@@ -1470,180 +1417,8 @@ class GptreeBridge:
 
 
 # --------------------------------------------------------------------------- #
-# codebyai lane
+# side browser
 # --------------------------------------------------------------------------- #
-
-
-class CodebyaiBridge:
-    """The CodeByAI lane: signup automation plus the chat proxy.
-
-    bridge.mjs owns the accounts, the Turnstile automation and the upstream
-    call. This process only starts and stops it, and asks it for a job.
-    """
-
-    def __init__(self, port: int):
-        self.port = int(port)
-        self.proc: subprocess.Popen | None = None
-        self.owned = False
-        self._lock = threading.Lock()
-        self.last_error = ""
-        self.state = "down"
-        self.state_note = ""
-        self.state_since = time.time()
-
-    @property
-    def base_url(self) -> str:
-        return f"http://127.0.0.1:{self.port}"
-
-    def _set_state(self, state: str, note: str = "") -> None:
-        if state != self.state:
-            self.state = state
-            self.state_since = time.time()
-            log(f"codebyai: {state}{' - ' + note if note else ''}")
-        self.state_note = note
-
-    def health(self) -> dict | None:
-        try:
-            payload = get_json(self.base_url + "/health", 1.2)
-            if payload.get("ok") is not None and "signingUp" in payload:
-                return payload
-        except Exception:
-            return None
-        return None
-
-    def start(self, settings: dict) -> bool:
-        with self._lock:
-            if self.proc is not None and self.proc.poll() is None:
-                return True
-            if self.health():
-                self.owned = False
-                self.last_error = ""
-                self._set_state("up", "")
-                return True
-            if port_open(self.port):
-                self.last_error = f"port {self.port} is already used by another app"
-                self._set_state("failed", self.last_error)
-                log(f"codebyai: {self.last_error}")
-                return False
-            folder = codebyai_folder()
-            if not folder:
-                self.last_error = "the CodeByAI bridge folder is missing"
-                self._set_state("failed", self.last_error)
-                log(f"codebyai: {self.last_error}")
-                return False
-            node = node_exe(settings)
-            if not node:
-                self.last_error = "Node.js was not found (install it or set node_path)"
-                self._set_state("failed", self.last_error)
-                return False
-
-            env = os.environ.copy()
-            env["CBAI_PORT"] = str(self.port)
-            env["CBAI_HOME"] = str(CODEBYAI_HOME)
-            env.pop("__COMPAT_LAYER", None)
-
-            CODEBYAI_HOME.mkdir(parents=True, exist_ok=True)
-            CODEBYAI_OUT.parent.mkdir(parents=True, exist_ok=True)
-            output = CODEBYAI_OUT.open("ab")
-            flags = getattr(subprocess, "CREATE_NO_WINDOW", 0)
-            try:
-                self.proc = subprocess.Popen(
-                    [node, "bridge.mjs"],
-                    cwd=str(folder),
-                    env=env,
-                    stdin=subprocess.DEVNULL,
-                    stdout=output,
-                    stderr=subprocess.STDOUT,
-                    creationflags=flags,
-                    close_fds=True,
-                )
-            except OSError as error:
-                self.last_error = str(error)
-                self._set_state("failed", "The CodeByAI lane could not be started.")
-                log(f"codebyai: could not start: {error}")
-                return False
-            finally:
-                try:
-                    output.close()
-                except Exception:
-                    pass
-
-            self.owned = True
-            self.last_error = ""
-            self._set_state("starting", "Starting the CodeByAI lane\u2026")
-            log(f"codebyai: started {node} bridge.mjs on port {self.port}")
-            return True
-
-    def stop(self) -> None:
-        self._set_state("stopping", "")
-        proc = self.proc
-        self.proc = None
-        self.owned = False
-        if proc is not None and proc.poll() is None:
-            try:
-                proc.terminate()
-                proc.wait(timeout=4)
-            except Exception:
-                try:
-                    proc.kill()
-                except Exception:
-                    pass
-        self._set_state("down", "")
-
-    def restart(self, settings: dict, wait: bool = True) -> bool:
-        self.stop()
-        started = self.start(settings)
-        if started and wait:
-            self.wait_ready(20.0)
-        return started
-
-    def wait_ready(self, seconds: float = 20.0) -> bool:
-        deadline = time.time() + seconds
-        while time.time() < deadline:
-            if self.health():
-                self.last_error = ""
-                self._set_state("up", "")
-                return True
-            if self.state == "failed":
-                return False
-            time.sleep(0.25)
-        self.last_error = f"the CodeByAI lane did not answer on port {self.port}"
-        self._set_state("failed", "The CodeByAI lane did not start. Open the log.")
-        return False
-
-    def mark_starting(self, note: str = "Starting the CodeByAI lane\u2026") -> None:
-        if self.state in ("down", "failed"):
-            self.last_error = ""
-            self._set_state("starting", note)
-
-    def log_text(self, lines: int = 120) -> str:
-        try:
-            text = CODEBYAI_OUT.read_text(encoding="utf-8", errors="replace")
-        except OSError:
-            return ""
-        return "\n".join(text.splitlines()[-lines:])
-
-    def signup(self, settings: dict, count: int = 1, exits: list[str] | None = None) -> str:
-        """Ask the bridge for a job; returns its id.
-
-        ``exits`` comes from the shared Proxy page route. An empty list means
-        direct (this PC's address); the bridge no longer scans lists of its own.
-        """
-        if not self.health() and not self.start(settings):
-            raise RuntimeError(self.last_error or "the CodeByAI lane is not running")
-        body = {"count": max(1, min(int(count or 1), 10))}
-        if exits:
-            body["proxies"] = [str(item) for item in exits if str(item).strip()]
-        payload = post_json(self.base_url + "/signup", body)
-        job = str(payload.get("jobId") or "")
-        if not job:
-            raise RuntimeError(str(payload.get("error") or "the bridge did not return a job"))
-        return job
-
-    def job(self, job_id: str) -> dict:
-        return get_json(self.base_url + f"/jobs/{urllib.parse.quote(job_id)}", 2.0)
-
-
 # --------------------------------------------------------------------------- #
 # side browser
 # --------------------------------------------------------------------------- #
@@ -1912,10 +1687,6 @@ class AppHandler(chat_server.ChatHandler):
             self.server.touch()
             self._host_get("host_gptree_view")
             return
-        if path == "/api/host/codebyai":
-            self.server.touch()
-            self._host_get("host_codebyai_view")
-            return
         if path.startswith("/api/"):
             return super().do_GET()
         rel = path.lstrip("/") or "index.html"
@@ -1972,9 +1743,6 @@ class AppHandler(chat_server.ChatHandler):
             "/api/host/gptree/run": "host_gptree_run",
             "/api/host/gptree/stop": "host_gptree_stop",
             "/api/host/gptree/lane": "host_gptree_lane",
-            "/api/host/codebyai/lane": "host_codebyai_lane",
-            "/api/host/codebyai/signup": "host_codebyai_signup",
-            "/api/host/codebyai/job": "host_codebyai_job",
         }
         name = routes.get(path)
         if name is None:
@@ -2000,9 +1768,6 @@ class Host:
         self.infinall = InfinallBridge(infinall_port(self.settings))
         self.gptree_bridge = GptreeBridge(gptree_port(self.settings))
         self._gptree_lane_try = 0.0
-        self.codebyai = CodebyaiBridge(codebyai_port(self.settings))
-        self._codebyai_lane_try = 0.0
-        self._codebyai_job = ""
         self.browser = Browser(browser_port(self.settings), secrets.token_urlsafe(18))
         self.gptree = gptree_lane.Gptree(
             DATA_DIR,
@@ -2038,7 +1803,6 @@ class Host:
                 LANE: self.port,
                 INFINALL_LANE: self.infinall.port,
                 GPTREE_LANE: self.gptree_bridge.port,
-                CODEBYAI_LANE: self.codebyai.port,
             },
             data_dir=DATA_DIR,
             callbacks={
@@ -2071,10 +1835,6 @@ class Host:
                 "host_gptree_run": self.gptree_run,
                 "host_gptree_stop": self.gptree_stop,
                 "host_gptree_lane": self.gptree_action,
-                "host_codebyai_view": self.codebyai_view,
-                "host_codebyai_lane": self.codebyai_action,
-                "host_codebyai_signup": self.codebyai_signup,
-                "host_codebyai_job": self.codebyai_job_view,
             },
             idle_exit=False,
             log=log,
@@ -2090,8 +1850,6 @@ class Host:
             return self.infinall.start(self.settings)
         if lane == GPTREE_LANE:
             return self.gptree_bridge.start(self.settings)
-        if lane == CODEBYAI_LANE:
-            return self.codebyai.start(self.settings)
         if lane != LANE:
             return False
         return self.bridge.start(self.settings)
@@ -2111,8 +1869,6 @@ class Host:
             self.infinall.stop()
         elif lane == GPTREE_LANE:
             self.gptree_bridge.stop()
-        elif lane == CODEBYAI_LANE:
-            self.codebyai.stop()
         else:
             self.bridge.stop()
         return self.control_view()
@@ -2123,8 +1879,6 @@ class Host:
             started = self.infinall.restart(self.settings, wait=True)
         elif lane == GPTREE_LANE:
             started = self.gptree_bridge.restart(self.settings, wait=True)
-        elif lane == CODEBYAI_LANE:
-            started = self.codebyai.restart(self.settings, wait=True)
         else:
             started = self.bridge.restart(self.settings, wait=False)
         view = self.control_view()
@@ -2148,13 +1902,6 @@ class Host:
                 "lastError": self.gptree_bridge.last_error,
                 "since": self.gptree_bridge.state_since,
                 "accounts": len(gptree_accounts()),
-            },
-            CODEBYAI_LANE: {
-                "state": self.codebyai.state,
-                "note": self.codebyai.state_note,
-                "lastError": self.codebyai.last_error,
-                "since": self.codebyai.state_since,
-                "accounts": len(codebyai_rows()),
             },
         }
 
@@ -2365,120 +2112,6 @@ class Host:
             self.gptree_bridge.start(self.settings)
             self.gptree_bridge.wait_ready(20.0)
         return self.gptree_view()
-
-    # -- codebyai ---------------------------------------------------------- #
-
-    def codebyai_view(self) -> dict:
-        health = self.codebyai.health()
-        summary = route_summary(self.settings)
-        rows = codebyai_rows()
-        models: list[dict] = []
-        if health:
-            try:
-                payload = get_json(self.codebyai.base_url + "/v1/models", 2.0)
-                data = payload.get("data") if isinstance(payload, dict) else None
-                if isinstance(data, list):
-                    models = [row for row in data if isinstance(row, dict)]
-            except Exception:
-                models = []
-        # Opening the tab is enough to wake the lane, so the chat picker sees
-        # the catalogue without a manual Start.
-        if (
-            rows
-            and not health
-            and self.codebyai.state not in ("starting", "failed")
-            and time.time() - self._codebyai_lane_try > 15
-        ):
-            self._codebyai_lane_try = time.time()
-
-            def _kick() -> None:
-                self.codebyai.start(self.settings)
-                self.codebyai.wait_ready(20.0)
-
-            threading.Thread(target=_kick, name="codebyai-lane", daemon=True).start()
-
-        accounts = []
-        for row in reversed(rows[-40:]):
-            key = str(row.get("apiKey") or "")
-            accounts.append(
-                {
-                    "email": str(row.get("email") or ""),
-                    "username": str(row.get("username") or ""),
-                    "key": (key[:10] + "\u2026" + key[-4:]) if len(key) > 18 else ("set" if key else ""),
-                    "created": str(row.get("ts") or ""),
-                    "elapsed": str(row.get("elapsed") or ""),
-                }
-            )
-        keyed = len([row for row in rows if row.get("apiKey")])
-        usable = int((health or {}).get("usable", keyed)) if health else keyed
-        rejected = int((health or {}).get("rejected", 0)) if health else 0
-        key_warning = ""
-        if health and keyed and usable == 0:
-            key_warning = (
-                f"All {keyed} saved CodeByAI key(s) were rejected by CodeByAI. "
-                "Press Create account below to mint a fresh key before chatting."
-            )
-        return {
-            "ok": True,
-            "codebyai": {
-                "port": self.codebyai.port,
-                "base": self.codebyai.base_url,
-                "up": bool(health),
-                "state": "up" if health else self.codebyai.state,
-                "note": self.codebyai.state_note,
-                "lastError": self.codebyai.last_error or key_warning,
-                "signingUp": bool((health or {}).get("signingUp")),
-                "accounts": len(rows),
-                "keys": keyed,
-                "validKeys": usable if health else None,
-                "rejectedKeys": rejected if health else 0,
-                "list": accounts,
-                "models": models,
-                "job": self._codebyai_job or None,
-                "proxyMode": summary["mode"],
-                "proxyCount": summary["count"],
-                "proxyNote": summary["note"],
-                "log": self.codebyai.log_text(80),
-                "paths": {
-                    "code": str(codebyai_folder() or ""),
-                    "data": str(CODEBYAI_HOME),
-                    "log": str(CODEBYAI_OUT),
-                },
-            },
-        }
-
-    def codebyai_action(self, payload: dict | None = None) -> dict:
-        action = str((payload or {}).get("action") or "start").strip().lower()
-        if action == "stop":
-            self.codebyai.stop()
-        elif action == "restart":
-            self.codebyai.restart(self.settings, wait=True)
-        else:
-            self.codebyai.start(self.settings)
-            self.codebyai.wait_ready(20.0)
-        return self.codebyai_view()
-
-    def codebyai_signup(self, payload: dict | None = None) -> dict:
-        payload = payload or {}
-        count = payload.get("count") or 1
-        route = route_exits(self.settings)
-        self._codebyai_job = self.codebyai.signup(self.settings, count, route["urls"])
-        view = self.codebyai_view()
-        view["jobId"] = self._codebyai_job
-        return view
-
-    def codebyai_job_view(self, payload: dict | None = None) -> dict:
-        job_id = str((payload or {}).get("job") or self._codebyai_job or "").strip()
-        if not job_id:
-            return {"ok": True, "job": None}
-        try:
-            job = self.codebyai.job(job_id)
-        except Exception as error:
-            return {"ok": False, "job": None, "error": str(error)}
-        logs = job.get("logs")
-        if isinstance(logs, list):
-            job["logs"] = logs[-60:]
-        return {"ok": True, "job": job}
 
     def ensure_browser(self) -> str:
         base = self.browser.ensure(self.settings)
@@ -2912,9 +2545,6 @@ class Host:
             path = DATA_DIR / "plugins"
             path.mkdir(parents=True, exist_ok=True)
             os.startfile(str(path))
-        elif target == "codebyai":
-            CODEBYAI_HOME.mkdir(parents=True, exist_ok=True)
-            os.startfile(str(CODEBYAI_HOME))
         elif target == "dashboard":
             webbrowser.open(self.bridge.dashboard_url)
         else:
@@ -2960,7 +2590,6 @@ class Host:
         self.bridge.stop()
         self.infinall.stop()
         self.gptree_bridge.stop()
-        self.codebyai.stop()
         self.browser.stop()
         external_tools.close()
         if self.handle and self.handle.server is not None:
@@ -3058,7 +2687,6 @@ class Host:
             },
             "session": session or {},
             "infinall": self.infinall_view()["infinall"],
-            "codebyai": self.codebyai_view()["codebyai"],
             "paths": {
                 "data": str(DATA_DIR),
                 "bridge": str(self.bridge_home()),
@@ -3067,9 +2695,6 @@ class Host:
                 "ui": str(UI_DIR),
                 "hostLog": str(HOST_LOG),
                 "bridgeLog": str(HOST_LOG),
-                "codebyai": str(codebyai_folder() or ""),
-                "codebyaiData": str(CODEBYAI_HOME),
-                "codebyaiLog": str(CODEBYAI_OUT),
             },
         }
 
@@ -3084,7 +2709,7 @@ class Host:
         Every chat lane does, so point the connection snippets at whichever one
         is running and fall back to GPTree's default port when none is up yet.
         """
-        for lane in (self.gptree_bridge, self.codebyai, self.infinall):
+        for lane in (self.gptree_bridge, self.infinall):
             if str(getattr(lane, "state", "")) == "up":
                 return lane.base_url + "/v1"
         return self.gptree_bridge.base_url + "/v1"
@@ -3211,21 +2836,6 @@ def main() -> int:
         threading.Thread(
             target=_autostart_gptree,
             name="gptree-autostart",
-            daemon=True,
-        ).start()
-
-    # CodeByAI backs both the signup tab and the chat lane. It spawns no Edge
-    # until a signup starts, so starting it with the app is cheap.
-    if host.settings.get("start_on_launch", START_ON_LAUNCH_DEFAULT):
-        host.codebyai.mark_starting()
-
-        def _autostart_codebyai() -> None:
-            host.codebyai.start(host.settings)
-            host.codebyai.wait_ready(20.0)
-
-        threading.Thread(
-            target=_autostart_codebyai,
-            name="codebyai-autostart",
             daemon=True,
         ).start()
 

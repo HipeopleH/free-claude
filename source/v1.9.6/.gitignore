@@ -7,8 +7,6 @@ desktop/pack/launcher/obj/
 desktop/media/
 desktop/gptree/state/
 desktop/gptree/node_modules/
-desktop/codebyai/profiles/
-desktop/codebyai/*.jsonl
 desktop/code/claude/
 desktop/code/occ/
 __pycache__/

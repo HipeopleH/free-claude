@@ -29,9 +29,6 @@
     infBusy: "",
     gptree: null,
     gptreePoll: 0,
-    cbai: null,
-    cbaiJob: null,
-    cbaiPoll: 0,
   };
 
   const esc = (value) =>
@@ -64,7 +61,6 @@
     { id: "lanes", label: "Proxy", icon: "lanes" },
     { id: "infinall", label: "Infinall", icon: "brain" },
     { id: "gptree", label: "GPTree", icon: "tree" },
-    { id: "codebyai", label: "CodeByAI", icon: "chat" },
     { id: "models", label: "Models", icon: "models" },
     { id: "connections", label: "Connections", icon: "connections" },
     { id: "tools", label: "Tools", icon: "tools" },
@@ -103,7 +99,7 @@
   }
 
   // Every lane the backend reports. The retired image lane never returns, so
-  // this is just the keyed chat lanes plus CodeByAI.
+  // this is just the keyed chat lanes.
   function focusLanes() {
     return (L.state?.lanes || []).filter((row) => row.id !== "puter" && row.id !== "capriole");
   }
@@ -259,14 +255,6 @@
             .catch(() => null),
         });
       }
-      if (L.page === "codebyai") {
-        jobs.push({
-          key: "cbai",
-          run: () => fetch("/api/host/codebyai", { cache: "no-store" })
-            .then((res) => (res.ok ? res.json() : null))
-            .catch(() => null),
-        });
-      }
       await Promise.all(
         jobs.map(async (job) => {
           const value = await job.run();
@@ -278,17 +266,12 @@
           else if (job.key === "tools" && value.ok) L.tools = value;
           else if (job.key === "infinall" && value.ok) L.infinall = value.infinall || null;
           else if (job.key === "gptree" && value.ok) L.gptree = value.gptree || null;
-          else if (job.key === "cbai" && value.ok) L.cbai = value.codebyai || null;
           // Show the host as soon as it answers; /api/state can be slower and
           // must not leave the proxy page on its built-in default.
           if (job.key === "host") render();
           return value;
         }),
       );
-      if (L.page === "codebyai" && L.cbai?.signingUp) {
-        const job = await post("/api/host/codebyai/job", {}).catch(() => null);
-        if (job?.job) L.cbaiJob = job.job;
-      }
     } finally {
       L.loading = false;
       render();
@@ -439,7 +422,7 @@
       : mode === "pool"
         ? "Downloads public HTTP proxies when the lane starts and keeps the ones that answer. They are shared, often slow or dead, and can see traffic."
         : mode === "simplyproxies"
-          ? "Your SimplyProxies account over its TLS endpoint (port 6889). The IP rotates upstream on each new session and every lane \u2014 Infinall, CodeByAI and GPTree \u2014 reads this route."
+          ? "Your SimplyProxies account over its TLS endpoint (port 6889). The IP rotates upstream on each new session and every lane \u2014 Infinall and GPTree \u2014 reads this route."
           : "Your own exit, with a username and password. Tick TLS when the provider requires HTTPS to the proxy itself.";
 
     const directPanel = `
@@ -543,7 +526,7 @@
       <div class="lnch-card pad">
         <div class="lnch-facts">
           <div><b>SimplyProxies</b><span>Paid rotating exits. Create credentials in the SimplyProxies dashboard and paste the username and password above \u2014 the TLS endpoint is port 6889.</span></div>
-          <div><b>All lanes, one route</b><span>Infinall, CodeByAI and GPTree read the same saved route. Saving it restarts a running Infinall lane so the new exits take effect.</span></div>
+          <div><b>All lanes, one route</b><span>Infinall and GPTree read the same saved route. Saving it restarts a running Infinall lane so the new exits take effect.</span></div>
           <div><b>Temp mail</b><span>A disposable inbox if you need an address to sign up with.</span></div>
         </div>
         <p class="lnch-help">Some providers refuse proxy ranges. If a chat stops with a proxy refusal, switch route and retry; the panel names the exact reason.</p>
@@ -557,7 +540,7 @@
       <div class="lnch-section-title"><h2>How the route is used</h2><span>every lane</span></div>
       <div class="lnch-card pad">
         <div class="lnch-facts">
-          <div><b>One saved route</b><span>Infinall, CodeByAI and GPTree read the route above. There is one proxy setup, not four.</span></div>
+          <div><b>One saved route</b><span>Infinall and GPTree read the route above. There is one proxy setup, not three.</span></div>
           ${mode === "simplyproxies"
             ? '<div><b>Rotating exit</b><span>A new session gets a fresh address from SimplyProxies and keeps it for the life of that session.</span></div>'
             : mode === "pool"
@@ -576,16 +559,11 @@
     const lanes = (L.state?.lanes || [])
       .filter((row) => row.id !== "puter")
       .map((row) => ({ id: row.id, label: row.label || row.id }));
-    const cbaiModels = host()?.codebyai?.models;
-    if (Array.isArray(cbaiModels) && cbaiModels.length) {
-      lanes.push({ id: "cbai", label: "CodeByAI" });
-    }
     return lanes;
   }
 
-  /* Lanes name the same model differently: Infinall says "Claude Fable 5.2",
-     and CodeByAI publishes the id "claude-fable-5-2". Normalise both to one
-     key so the Models page does not show the same family twice. */
+  /* Lanes name the same model differently. Normalise each name to one key so
+     the Models page does not show the same family twice. */
   function modelKey(value) {
     return String(value)
       .toLowerCase()
@@ -655,7 +633,6 @@
     for (const row of L.state?.lanes || []) {
       if (row.id !== "puter") add(row.id, row.models);
     }
-    add("cbai", host()?.codebyai?.models);
     return [...map.values()]
       .map((slot) => ({ ...slot, provider: slot.provider || "Unknown", modeList: [] }))
       .sort((a, b) =>
@@ -1287,7 +1264,7 @@
       <div class="lnch-settings">
         <div class="lnch-card pad">
           <div class="lnch-section-title first"><h2>Route</h2><span>${esc(routeLabel)}</span></div>
-          <p class="lnch-help">GPTree uses the shared proxy route from the Proxy page \u2014 the same route as Infinall and CodeByAI. Change it there and the next run picks it up.</p>
+          <p class="lnch-help">GPTree uses the shared proxy route from the Proxy page \u2014 the same route as Infinall. Change it there and the next run picks it up.</p>
           <div class="lnch-path"><span class="lnch-path-label">Route</span><span class="lnch-path-value">${esc(routeLabel)} \u00b7 ${routeCount ? `${routeCount} exit${routeCount === 1 ? "" : "s"}` : info?.mode === "pool" ? "free list" : info?.mode === "direct" ? "this PC" : "not configured"}</span></div>
           ${routeNote ? `<p class="lnch-help">${esc(routeNote)}</p>` : ""}
           <p class="lnch-help" style="margin-top:10px">${info?.mode === "direct"
@@ -1341,108 +1318,6 @@
         <div class="lnch-card pad wide">
           <div class="lnch-section-title first"><h2>Run log</h2><span>live output</span></div>
           <pre class="lnch-log">${esc(info?.log || "GPTree has not written anything yet.")}</pre>
-        </div>
-      </div>
-    `;
-  }
-
-  function pageCodebyai() {
-    const info = L.cbai;
-    const up = Boolean(info?.up);
-    const state = String(info?.state || "down");
-    const signing = Boolean(info?.signingUp);
-    const job = L.cbaiJob || (info?.job && typeof info.job === "object" ? info.job : null);
-    const jobStatus = String(job?.status || (signing ? "running" : ""));
-    const paths = info?.paths || {};
-    const ready = Boolean(host()?.paths?.codebyai || paths.code);
-    const log = job?.logs?.length ? job.logs.slice(-16).join("\n") : info?.log || "";
-    const route = String(info?.proxyMode || "direct");
-    const routeLabel = proxyRoute(route).label;
-    const routeCount = Number(info?.proxyCount || 0);
-    const routeNote = String(info?.proxyNote || "");
-    const accounts = Array.isArray(info?.list) ? info.list : [];
-    const keyed = Number(info?.keys || 0);
-    const validKeys = info?.validKeys === null || info?.validKeys === undefined ? keyed : Number(info.validKeys);
-    const keysRejected = keyed > 0 && validKeys === 0;
-
-    const accountRows = accounts.length
-      ? accounts
-          .map(
-            (row) => `
-            <div class="lnch-path">
-              <span class="lnch-path-label">${esc(postDate(row.created))}</span>
-              <span class="lnch-path-value" title="${esc(row.email)}">${esc(row.email)}</span>
-            </div>
-            <div class="lnch-path" style="margin-top:-6px">
-              <span class="lnch-path-label">key</span>
-              <span class="lnch-path-value">${esc(row.key || "none")}${row.elapsed ? ` \u00b7 ${esc(row.elapsed)}s` : ""}${row.username ? ` \u00b7 ${esc(row.username)}` : ""}</span>
-            </div>`,
-          )
-          .join("")
-      : `<p class="lnch-help">No accounts created from this tab yet.</p>`;
-
-    return `
-      <div class="lnch-settings">
-        <div class="lnch-card pad wide">
-          <div class="lnch-section-title first"><h2>Lane</h2><span>${up ? "running" : esc(state)}</span></div>
-          <p class="lnch-help">CodeByAI models appear in the chat picker as their own lane. The bridge keeps the API keys and the Edge profile, so the chat window never holds a secret.</p>
-          <div class="lnch-lane-meta">
-            <span class="lnch-tag ${up ? "" : "bad"}">${up ? `port ${esc(info?.port || "")}` : "lane stopped"}</span>
-            <span class="lnch-tag">${esc(info?.accounts || 0)} account(s)</span>
-            <span class="lnch-tag ${keysRejected ? "bad" : ""}">${esc(validKeys)}/${esc(keyed)} working key(s)</span>
-          </div>
-          ${info?.note ? `<p class="lnch-help" style="margin-top:10px">${esc(info.note)}</p>` : ""}
-          ${info?.lastError ? `<p class="lnch-help bad" style="margin-top:10px">${esc(info.lastError)}</p>` : ""}
-          ${keysRejected ? `<p class="lnch-help warn" style="margin-top:10px">CodeByAI rejected every saved key (invalid or expired). Create a fresh account below, then pick a CodeByAI model again.</p>` : ""}
-          <div class="lnch-actions-row" style="margin-top:12px">
-            <button type="button" class="lnch-btn ${up ? "" : "primary"}" data-action="cbai-lane" data-lane-action="start" ${preview() ? "disabled" : ""}>${icon("play")}Start lane</button>
-            <button type="button" class="lnch-btn" data-action="cbai-lane" data-lane-action="restart" ${preview() ? "disabled" : ""}>${icon("refresh")}Restart</button>
-            <button type="button" class="lnch-btn" data-action="cbai-lane" data-lane-action="stop" ${preview() || !up ? "disabled" : ""}>${icon("stop")}Stop lane</button>
-            <button type="button" class="lnch-btn ghost" data-action="copy" data-copy="${esc(info?.base || `http://127.0.0.1:${info?.port || 8797}`)}">${icon("copy")}Copy base URL</button>
-          </div>
-        </div>
-
-        <div class="lnch-card pad">
-          <div class="lnch-section-title first"><h2>Signup route</h2><span>${esc(routeLabel)}</span></div>
-          <p class="lnch-help">Signup uses the shared proxy route from the Proxy page \u2014 the same route as Infinall and GPTree. The browser and mailbox stay on this PC; only the register and claim calls leave through the route exit.</p>
-          <div class="lnch-path"><span class="lnch-path-label">Route</span><span class="lnch-path-value">${esc(routeLabel)} \u00b7 ${routeCount ? `${routeCount} exit${routeCount === 1 ? "" : "s"}` : route === "pool" ? "free list" : route === "direct" ? "this PC" : "not configured"}</span></div>
-          ${routeNote ? `<p class="lnch-help">${esc(routeNote)}</p>` : ""}
-          <p class="lnch-help" style="margin-top:10px">${route === "direct"
-            ? "Direct signs up through this PC's address. If that address has already claimed the one-time signup bonus, the key has no balance; add a proxy route on the Proxy page instead."
-            : "Each saved exit is tried in turn. A key with no $0.50 balance is marked reward-limited and the next exit is used, so the first usable key wins."}</p>
-          <div class="lnch-actions-row" style="margin-top:12px">
-            <button type="button" class="lnch-btn ghost" data-action="goto-proxy" ${preview() ? "disabled" : ""}>${icon("external")}Manage proxy route</button>
-          </div>
-        </div>
-
-        <div class="lnch-card pad">
-          <div class="lnch-section-title first"><h2>Create an account</h2><span>${esc(jobStatus === "running" ? "running\u2026" : jobStatus)}</span></div>
-          <p class="lnch-help">${route === "direct" ? "The run launches headless Edge with the saved profile (no window opens), clicks the checkbox in each Turnstile frame, verifies the temp-mail code, signs in, and creates the first API key. Usually 30 to 60 seconds." : "The run launches headless Edge (no window opens), clicks each Turnstile frame, verifies the temp-mail code, then registers and claims the $0.50 key through the route exit. Usually under two minutes."}</p>
-          ${job?.error ? `<p class="lnch-help bad" style="margin-top:10px">${esc(job.error)}</p>` : ""}
-          ${!ready ? `<p class="lnch-help warn" style="margin-top:10px">The CodeByAI bridge folder is missing from this build.</p>` : ""}
-          <div class="lnch-actions-row" style="margin-top:12px">
-            <button type="button" class="lnch-btn primary" data-action="cbai-signup" ${preview() || jobStatus === "running" || !ready ? "disabled" : ""}>${icon("play")}Create account</button>
-            <button type="button" class="lnch-btn ghost" data-action="refresh" ${preview() ? "disabled" : ""}>${icon("refresh")}Refresh</button>
-          </div>
-          <p class="lnch-help" style="margin-top:10px">Turnstile can refuse the challenge on datacenter or VPN exits and answer "Human verification is unavailable". On a normal residential connection the click clears it.</p>
-        </div>
-
-        <div class="lnch-card pad">
-          <div class="lnch-section-title first"><h2>Accounts</h2><span>${accounts.length ? `${accounts.length} recent` : "none yet"}</span></div>
-          ${accountRows}
-          <p class="lnch-help" style="margin-top:10px">Keys are stored in this app's data folder, so they survive app updates.</p>
-        </div>
-
-        <div class="lnch-card pad wide">
-          <div class="lnch-section-title first"><h2>Run log</h2><span>live output</span></div>
-          <pre class="lnch-log">${esc(log || "No CodeByAI signup has run yet.")}</pre>
-          <div class="lnch-actions-row" style="margin-top:10px">
-            <button type="button" class="lnch-btn" data-action="open" data-target="codebyai" ${preview() ? "disabled" : ""}>${icon("folder")}Open data folder</button>
-            <button type="button" class="lnch-btn ghost" data-action="open" data-target="logs" ${preview() ? "disabled" : ""}>${icon("folder")}Open logs</button>
-          </div>
-          <div class="lnch-path"><span class="lnch-path-label">Code</span><span class="lnch-path-value" title="${esc(paths.code || "")}">${esc(paths.code || "not installed")}</span></div>
-          <div class="lnch-path"><span class="lnch-path-label">Data</span><span class="lnch-path-value" title="${esc(paths.data || "")}">${esc(paths.data || "")}</span></div>
-          <div class="lnch-path"><span class="lnch-path-label">Log</span><span class="lnch-path-value" title="${esc(paths.log || "")}">${esc(paths.log || "")}</span></div>
         </div>
       </div>
     `;
@@ -1549,7 +1424,7 @@
               <span class="lnch-path-label">${esc(row.label || row.id)}</span>
               <span class="lnch-path-value">${row.up ? "running" : "stopped"}${row.accounts === undefined ? "" : ` \u00b7 ${esc(row.accounts)} account${Number(row.accounts) === 1 ? "" : "s"}`}</span>
             </div>`).join("") || '<p class="lnch-help">The desktop host is not attached.</p>'}
-          <p class="lnch-help" style="margin-top:10px">Infinall, GPTree and CodeByAI start and stop from their own pages.</p>
+          <p class="lnch-help" style="margin-top:10px">Infinall and GPTree start and stop from their own pages.</p>
         </div>
 
         <div class="lnch-card pad wide">
@@ -1578,7 +1453,6 @@
       lanes: pageProxy,
       infinall: pageInfinall,
       gptree: pageGptree,
-      codebyai: pageCodebyai,
       models: pageModels,
       connections: pageConnections,
       tools: pageTools,
@@ -1694,8 +1568,6 @@
       else if (kind === "gptree-run") gptreeRun(action);
       else if (kind === "gptree-stop") gptreeStop(action);
       else if (kind === "gptree-lane") gptreeLane(action, action.dataset.laneAction || "start");
-      else if (kind === "cbai-lane") codebyaiLane(action, action.dataset.laneAction || "start");
-      else if (kind === "cbai-signup") codebyaiSignup(action);
       else if (kind === "goto-proxy") {
         L.page = "lanes";
         L.notice = "";
@@ -1836,85 +1708,6 @@
     });
     render();
     pollGptree();
-  }
-
-  async function codebyaiSignup(button) {
-    if (preview()) return previewAction(button);
-    await busy(button, "Starting\u2026", async () => {
-      try {
-        const result = await post("/api/host/codebyai/signup", { count: 1 });
-        if (result?.codebyai) L.cbai = result.codebyai;
-        L.cbaiJob = { id: result?.jobId || "", status: "running", logs: [] };
-        const route = String(L.cbai?.proxyMode || "direct");
-        L.notice = route === "direct"
-          ? "CodeByAI signup started from this PC. Headless Edge is starting\u2026"
-          : `CodeByAI signup started through the ${proxyRoute(route).label} route. Headless Edge is starting\u2026`;
-        L.noticeKind = "";
-      } catch (error) {
-        L.notice = error.message || "The CodeByAI signup could not start.";
-        L.noticeKind = "bad";
-      }
-    });
-    render();
-    pollCbai();
-  }
-
-  function pollCbai() {
-    clearTimeout(L.cbaiPoll);
-    const tick = async () => {
-      if (L.page !== "codebyai") {
-        L.cbaiPoll = 0;
-        return;
-      }
-      const result = await post("/api/host/codebyai/job", {}).catch(() => null);
-      if (result?.job) {
-        L.cbaiJob = result.job;
-        if (L.cbai) L.cbai.signingUp = result.job.status === "running";
-      }
-      await load();
-      const status = String(L.cbaiJob?.status || "");
-      if (status === "running") {
-        L.cbaiPoll = setTimeout(tick, 2200);
-        return;
-      }
-      L.cbaiPoll = 0;
-      if (status === "done") {
-        L.notice = "CodeByAI account ready. Pick a CodeByAI model in the chat menu.";
-        L.noticeKind = "ok";
-        // The chat page's provider holds the old key list; make it re-read the
-        // bridge so the sidebar count matches the new account immediately.
-        window.CbaiProvider?.reload?.().catch(() => {});
-        window.dispatchEvent(new CustomEvent("cbai:models"));
-      } else if (status === "fail") {
-        L.notice = `CodeByAI signup failed: ${L.cbaiJob?.error || "unknown error"}`;
-        L.noticeKind = "bad";
-      }
-      render();
-    };
-    L.cbaiPoll = setTimeout(tick, 1200);
-  }
-
-  async function codebyaiLane(button, action) {
-    if (preview()) return previewAction(button);
-    await busy(button, action === "stop" ? "Stopping\u2026" : "Starting\u2026", async () => {
-      try {
-        const result = await post("/api/host/codebyai/lane", { action });
-        if (result?.codebyai) L.cbai = result.codebyai;
-        L.notice =
-          action === "stop"
-            ? "CodeByAI lane stopped."
-            : "CodeByAI lane is up. Its models are in the chat menu.";
-        L.noticeKind = "";
-      } catch (error) {
-        L.notice = error.message || "The CodeByAI lane did not answer.";
-        L.noticeKind = "bad";
-      }
-    });
-    render();
-    load();
-    // Restarting the lane can move the bridge to a different port and always
-    // reloads its key ring. Refresh the chat page's view of it.
-    window.CbaiProvider?.reload?.().catch(() => {});
   }
 
   function pollGptree() {
@@ -2387,7 +2180,6 @@
       render();
       load().then(() => {
         if (L.page === "gptree" && L.gptree?.running && !L.gptreePoll) pollGptree();
-        if (L.page === "codebyai" && (L.cbai?.signingUp || L.cbaiJob?.status === "running") && !L.cbaiPoll) pollCbai();
       });
       return;
     }

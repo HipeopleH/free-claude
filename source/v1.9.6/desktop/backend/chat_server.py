@@ -85,8 +85,7 @@ _OPENER = urllib.request.build_opener(urllib.request.ProxyHandler({}))
 
 HINTS = {
     "auth": "The lane rejected its saved account or API key. Open the control "
-    "center and check that lane (for CodeByAI, create a fresh account), or pick "
-    "a model on another lane.",
+    "center and check that lane, or pick a model on another lane.",
     "rate": "Rate limited. Give it a few seconds, then send again.",
     "request": "The request itself was rejected, not the account. Shorten the "
     "thread, change the model, or start a new chat.",

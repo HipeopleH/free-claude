@@ -245,181 +245,6 @@ const SLASH_LANE = { id: "slash", label: "slashmodel", up: true, accounts: 1, no
 let slashFamilies = [];
 let slashSyncAt = 0;
 
-/* CodeByAI rides the same way: a synthetic lane whose families come from the
-   loopback bridge (cbai.js), not from /api/state. */
-const CBAI_PREFIX = "cbai:";
-const CBAI_LANE = { id: "cbai", label: "CodeByAI", up: true, accounts: 1, note: "api key" };
-
-let cbaiFamilies = [];
-let cbaiSyncAt = 0;
-let cbaiRetryTimer = 0;
-
-/* /api/state never lists CodeByAI: its lane is synthetic, like slashmodel.
-   Merge the cached catalogue synchronously so every lane poll repaints the
-   sidebar and picker with the lane still present, even while a fetch is in
-   flight. */
-/* The bridge owns the keys; the sidebar must show that live count, not the
-   hardcoded 1 the lane starts with. cbai.js fires cbai:keys on boot, after a
-   signup and on its 15-second refresh. */
-function applyCbaiAccounts() {
-  const keys = window.CbaiProvider?.keys?.();
-  if (Array.isArray(keys)) CBAI_LANE.accounts = keys.length;
-  const existing = S.lanes.find((lane) => lane.id === CBAI_LANE.id);
-  if (existing) {
-    existing.accounts = CBAI_LANE.accounts;
-    existing.note = CBAI_LANE.note;
-  }
-  if (document.getElementById("lanes")) paintLanes();
-  if (!picker.hidden) {
-    renderPickerLanes();
-    renderPicker();
-  }
-}
-
-const cbaiFamilyKey = (family) =>
-  String(family?.name || family?.key || "")
-    .toLowerCase()
-    .replace(/^\s*claude[\s_-]+/, "")
-    .replace(/[^a-z0-9]+/g, "");
-
-/* CodeByAI's catalogue overlaps the other lanes (Claude, GPT, Gemini). Merge
-   those families by their normalised name and add CodeByAI as another
-   candidate, instead of appending a second row with the same model name. */
-function mergeCbaiFamilies() {
-  const base = S.families.filter((family) => !String(family.key).startsWith(CBAI_PREFIX));
-  const byKey = new Map();
-  for (const family of base) {
-    const key = cbaiFamilyKey(family);
-    if (key && !byKey.has(key)) byKey.set(key, family);
-  }
-
-  for (const source of cbaiFamilies) {
-    const key = cbaiFamilyKey(source) || String(source.key);
-    const target = byKey.get(key);
-    if (!target) {
-      const copy = {
-        ...source,
-        modes: {},
-        lanes: ["cbai"],
-        cbaiModel: source.model,
-      };
-      for (const [mode, slot] of Object.entries(source.modes || {})) {
-        copy.modes[mode] = {
-          ...slot,
-          candidates: [
-            {
-              lane: "cbai",
-              id: source.model,
-              name: source.name,
-              context: slot.context || source.context || 0,
-              mode,
-              available: slot.available !== false,
-            },
-          ],
-        };
-      }
-      copy.modeList = Object.keys(copy.modes);
-      byKey.set(key, copy);
-      base.push(copy);
-      continue;
-    }
-
-    if (!target.lanes.includes("cbai")) target.lanes.push("cbai");
-    target.cbaiModel = target.cbaiModel || source.model;
-    target.modes = target.modes || {};
-    for (const [mode, slot] of Object.entries(source.modes || {})) {
-      const dest = target.modes[mode] || (target.modes[mode] = { context: 0, candidates: [] });
-      dest.candidates = Array.isArray(dest.candidates) ? dest.candidates : [];
-      if (!dest.candidates.some((row) => row.lane === "cbai" && row.id === source.model)) {
-        dest.candidates.push({
-          lane: "cbai",
-          id: source.model,
-          name: source.name,
-          context: slot.context || source.context || 0,
-          mode,
-          available: slot.available !== false,
-        });
-      }
-      dest.context = Math.max(dest.context || 0, slot.context || source.context || 0);
-      dest.available = Boolean(dest.available) || slot.available !== false;
-    }
-    target.modeList = Object.keys(target.modes);
-    target.available = Boolean(target.available) || source.available !== false;
-    target.context = Math.max(target.context || 0, source.context || 0);
-    if (/^claude\s/i.test(source.name) && !/^claude\s/i.test(target.name)) target.name = source.name;
-    if (target.available) target.reason = "";
-  }
-
-  S.families = base;
-}
-
-function applyCbaiFamilies() {
-  if (!cbaiFamilies.length) return false;
-  applyCbaiAccounts();
-  if (!S.lanes.some((lane) => lane.id === CBAI_LANE.id)) S.lanes.push({ ...CBAI_LANE });
-  mergeCbaiFamilies();
-  if (document.getElementById("lanes")) paintLanes();
-  if (!picker.hidden) {
-    renderPickerLanes();
-    renderPicker();
-  }
-  return true;
-}
-
-function scheduleCbaiRefresh(delay = 2500) {
-  if (cbaiRetryTimer || cbaiFamilies.length) return;
-  cbaiRetryTimer = setTimeout(async () => {
-    cbaiRetryTimer = 0;
-    if (cbaiFamilies.length) return;
-    const ok = await syncCbaiFamilies(true).catch(() => false);
-    if (!ok) scheduleCbaiRefresh(Math.min(delay + 1500, 12000));
-  }, delay);
-}
-
-async function syncCbaiFamilies(force = false) {
-  const provider = window.CbaiProvider;
-  if (!provider) return false;
-
-  // Put the lane back before any await. A slow catalogue refresh must never
-  // leave the sidebar or picker without CodeByAI.
-  applyCbaiFamilies();
-
-  if (!force && cbaiSyncAt && Date.now() - cbaiSyncAt < 60000) return true;
-
-  let rows = [];
-  try {
-    rows = await provider.loadFamilies(force);
-  } catch {
-    scheduleCbaiRefresh();
-    return false;
-  }
-  if (!rows || !rows.length) {
-    // A cold lane can take a little longer than the first fetch. Retry on a
-    // short timer instead of waiting for the next 20-second state poll.
-    scheduleCbaiRefresh();
-    return false;
-  }
-
-  cbaiFamilies = rows;
-  cbaiSyncAt = Date.now();
-  // The catalogue can answer while the key list is still from an older lane
-  // process; pull the count again before painting.
-  await provider.refreshKeys?.().catch(() => {});
-  applyCbaiFamilies();
-  return true;
-}
-
-// cbai.js fires this after a signup, an explicit reload, or a lane start.
-window.addEventListener("cbai:models", () => {
-  syncCbaiFamilies(true).catch(() => {});
-});
-
-// A lane restart or a control-center signup can change the key count without
-// changing the catalogue. Update the lane pill immediately when that happens.
-window.addEventListener("cbai:keys", () => {
-  applyCbaiAccounts();
-});
-
 async function syncSlashFamilies(force = false) {
   const provider = window.SlashProvider;
   if (!provider) return;
@@ -1668,32 +1493,6 @@ async function send(text, options = {}) {
       return;
     }
 
-    if (payload.lane === "cbai" || String(payload.family).startsWith(CBAI_PREFIX)) {
-      const family = S.families.find((row) => row.key === payload.family) || cbaiFamilies[0];
-      if (attachments.length) setPending(assistant, "Reading attachments");
-      setPending(assistant, `Thinking on ${family?.name || "CodeByAI"}`);
-      const history = await extractBlocks(payload.messages).catch(() => payload.messages);
-      await window.CbaiProvider.stream(
-        assistant,
-        history,
-        controller.signal,
-        (piece) => {
-          assistant.text += piece;
-          schedulePaint(assistant);
-        },
-        family,
-      );
-      assistant.meta = {
-        lane: "cbai",
-        laneLabel: "CodeByAI",
-        name: family?.name || "CodeByAI",
-        mode: "fast",
-        context: family?.context || 0,
-      };
-      if (assistant.text) paintMeta(assistant);
-      return;
-    }
-
     if (payload.lane === "puter" || String(payload.family).startsWith(PUTER_PREFIX)) {
       if (attachments.length) setPending(assistant, "Reading attachments");
       const history = await extractBlocks(payload.messages);
@@ -2339,7 +2138,7 @@ function paintChip() {
   if (emptyLanes) {
     emptyLanes.textContent = bridgeModels
       ? `${lanesUp} of ${bridgeLanes.length} lanes healthy · ${bridgeModels} models`
-      : "No models yet — open the control center and create a GPTree or CodeByAI account.";
+      : "No models yet — open the control center and create a GPTree account.";
   }
   if (emptyDot) {
     emptyDot.className = `dot ${lanesUp === bridgeLanes.length && lanesUp ? "ok" : lanesUp ? "warn" : "bad"}`;
@@ -2558,31 +2357,17 @@ function renderPicker() {
 function choose(family, mode) {
   const slot = family.modes[mode];
   const candidates = slot?.candidates;
-  // Bridge lanes publish candidate lists; CodeByAI families are built in
-  // cbai.js without one, so fall back to the family's lane list. Otherwise
-  // picking from the CodeByAI tab silently saved "auto".
+  // Bridge families publish candidate lists; fall back to the family's lane
+  // list when a provider does not include one.
   const offered = Array.isArray(candidates) && candidates.length
     ? candidates.some((row) => row.lane === S.pickerLane && row.available !== false)
     : (family.lanes || []).includes(S.pickerLane) && family.available !== false;
   const puterOnly = family.lanes?.length === 1 && family.lanes[0] === "puter";
-  // A family shared with CodeByAI may be selectable only through it. Auto must
-  // pick the bridge in that case; /api/chat has no CodeByAI lane to fall back on.
-  const cbaiReady =
-    Boolean(family.cbaiModel) &&
-    (Array.isArray(candidates) && candidates.length
-      ? candidates.some((row) => row.lane === "cbai" && row.available !== false)
-      : family.available !== false);
-  const serverReady =
-    Array.isArray(candidates) && candidates.length
-      ? candidates.some((row) => row.lane !== "cbai" && row.available !== false)
-      : (family.lanes || []).some((id) => id !== "cbai") && family.available !== false;
   const lane = puterOnly
     ? "puter"
     : S.pickerLane !== "auto" && offered
       ? S.pickerLane
-      : cbaiReady && !serverReady
-        ? "cbai"
-        : "auto";
+      : "auto";
   S.selection = {
     lane,
     family: family.key,
@@ -2797,9 +2582,6 @@ async function refreshState() {
     // the server catalogue so a saved slash: pick survives a lane refresh.
     if (window.SlashProvider) {
       syncSlashFamilies(false);
-    }
-    if (window.CbaiProvider) {
-      syncCbaiFamilies(false);
     }
     paintNetwork(S.network);
     paintLanes();

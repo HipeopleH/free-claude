@@ -5,7 +5,7 @@
     <TargetFramework>net10.0-windows</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
-    <AssemblyName>freeclaude-1.9.5</AssemblyName>
+    <AssemblyName>freeclaude-1.9.6</AssemblyName>
     <RootNamespace>FreeclaudeLauncher</RootNamespace>
     <ApplicationIcon>freeclaude.ico</ApplicationIcon>
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>
@@ -17,10 +17,10 @@
     <InvariantGlobalization>true</InvariantGlobalization>
     <DebugType>none</DebugType>
     <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
-    <Version>1.9.5</Version>
-    <FileVersion>1.9.5.0</FileVersion>
+    <Version>1.9.6</Version>
+    <FileVersion>1.9.6.0</FileVersion>
     <Product>freeclaude</Product>
-    <AssemblyTitle>freeclaude 1.9.5</AssemblyTitle>
+    <AssemblyTitle>freeclaude 1.9.6</AssemblyTitle>
   </PropertyGroup>
 
 </Project>
