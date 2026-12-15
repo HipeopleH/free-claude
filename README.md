@@ -1,1 +1,153 @@
-PGRpdiBhbGlnbj0iY2VudGVyIj4KCjxpbWcgc3JjPSJkb2NzL2Fzc2V0cy9hcHAtY2hhdC5qcGciIGFsdD0iZnJlZWNsYXVkZSBkZXNrdG9wIGFwcCIgd2lkdGg9Ijc2MCIgLz4KCiMgZnJlZWNsYXVkZQoKKipBIGZyZWUsIGxvY2FsLWZpcnN0IENsYXVkZS1zdHlsZSBkZXNrdG9wIGNsaWVudCBmb3IgV2luZG93cy4qKgpPbmUgZXhlY3V0YWJsZS4gU3RyZWFtaW5nIGNoYXQsIHJlYWwgdG9vbCBjYWxscywgbXVsdGlwbGUgZnJlZSBtb2RlbCBsYW5lcywgYW5kIGFuIE9wZW5BSS1jb21wYXRpYmxlIGVuZHBvaW50IHlvdXIgb3RoZXIgYXBwcyBjYW4gc2hhcmUuCgpbIVtSZWxlYXNlXShodHRwczovL2ltZy5zaGllbGRzLmlvL2dpdGh1Yi92L3JlbGVhc2UvSGlwZW9wbGVIL2ZyZWUtY2xhdWRlP3N0eWxlPWZvci10aGUtYmFkZ2UmY29sb3I9ZTA3YTVhJmxhYmVsPXJlbGVhc2UpXShodHRwczovL2dpdGh1Yi5jb20vSGlwZW9wbGVIL2ZyZWUtY2xhdWRlL3JlbGVhc2VzL2xhdGVzdCkKWyFbRG93bmxvYWRzXShodHRwczovL2ltZy5zaGllbGRzLmlvL2dpdGh1Yi9kb3dubG9hZHMvSGlwZW9wbGVIL2ZyZWUtY2xhdWRlL3RvdGFsP3N0eWxlPWZvci10aGUtYmFkZ2UmY29sb3I9MmVhMDQzJmxhYmVsPWRvd25sb2FkcyldKGh0dHBzOi8vZ2l0aHViLmNvbS9IaXBlb3BsZUgvZnJlZS1jbGF1ZGUvcmVsZWFzZXMpClshW1N0YXJzXShodHRwczovL2ltZy5zaGllbGRzLmlvL2dpdGh1Yi9zdGFycy9IaXBlb3BsZUgvZnJlZS1jbGF1ZGU/c3R5bGU9Zm9yLXRoZS1iYWRnZSZjb2xvcj01OGE2ZmYmbGFiZWw9c3RhcnMpXShodHRwczovL2dpdGh1Yi5jb20vSGlwZW9wbGVIL2ZyZWUtY2xhdWRlL3N0YXJnYXplcnMpClshW1BsYXRmb3JtXShodHRwczovL2ltZy5zaGllbGRzLmlvL2JhZGdlL3BsYXRmb3JtLVdpbmRvd3MlMjAxMCUyMCU3QyUyMDExLTAwNzhkND9zdHlsZT1mb3ItdGhlLWJhZGdlJmxvZ289d2luZG93czExJmxvZ29Db2xvcj13aGl0ZSldKCNxdWljay1zdGFydCkKClshW1ZlcnNpb25dKGh0dHBzOi8vaW1nLnNoaWVsZHMuaW8vYmFkZ2UvdmVyc2lvbi0xLjkuNS1lMDdhNWE/c3R5bGU9ZmxhdC1zcXVhcmUpXSgjd2hhdHMtbmV3LWluLTE5NSkKWyFbU2l6ZV0oaHR0cHM6Ly9pbWcuc2hpZWxkcy5pby9iYWRnZS9kb3dubG9hZC02MS4xJTIwTUItODk1N2U1P3N0eWxlPWZsYXQtc3F1YXJlKV0oI2Rvd25sb2FkKQpbIVtObyBkZXBlbmRlbmNpZXNdKGh0dHBzOi8vaW1nLnNoaWVsZHMuaW8vYmFkZ2UvUHl0aG9uJTIwJTJGJTIwTm9kZSUyMCUyRiUyMGFkbWluLW5vdCUyMHJlcXVpcmVkLTMwMzYzZD9zdHlsZT1mbGF0LXNxdWFyZSldKCNxdWljay1zdGFydCkKWyFbT3BlbkFJIGNvbXBhdGlibGVdKGh0dHBzOi8vaW1nLnNoaWVsZHMuaW8vYmFkZ2UvQVBJLU9wZW5BSS0tY29tcGF0aWJsZS0xMGEzN2Y/c3R5bGU9ZmxhdC1zcXVhcmUmbG9nbz1vcGVuYWkmbG9nb0NvbG9yPXdoaXRlKV0oI2Nvbm5lY3QteW91ci1lZGl0b3IpCgo8YSBocmVmPSJodHRwczovL2dpdGh1Yi5jb20vSGlwZW9wbGVIL2ZyZWUtY2xhdWRlL3JlbGVhc2VzL2xhdGVzdCI+PGltZyBzcmM9Imh0dHBzOi8vaW1nLnNoaWVsZHMuaW8vYmFkZ2UvRG93bmxvYWQlMjBmcmVlY2xhdWRlJTIwMS45LjUtRGlyZWN0JTIwZnJvbSUyMEdpdEh1Yi1lMDdhNWE/c3R5bGU9Zm9yLXRoZS1iYWRnZSZsb2dvPWdpdGh1YiZsb2dvQ29sb3I9d2hpdGUiIGFsdD0iRG93bmxvYWQgZnJlZWNsYXVkZSAxLjkuNSIgaGVpZ2h0PSI0NCIgLz48L2E+Cgo8L2Rpdj4KCi0tLQoKIyMgV2h5IGZyZWVjbGF1ZGU/CgpNb3N0ICJmcmVlIENsYXVkZSIgcHJvamVjdHMgaGFuZCB5b3UgYSBzY3JpcHQgYW5kIGEgcGlsZSBvZiBzZXR1cC4gZnJlZWNsYXVkZSBpcyBhIGZpbmlzaGVkIFdpbmRvd3MgZGVza3RvcCBhcHA6IGRvd25sb2FkIG9uZSBleGUsIHJ1biBpdCwgYW5kIGdldCBhIGNoYXQgd2luZG93IHdpdGggYSBjb250cm9sIGNlbnRlciBiZWhpbmQgaXQuCgotICoqTm8gUHl0aG9uLCBubyBOb2RlLCBubyBhZG1pbiByaWdodHMuKiogVGhlIHJ1bnRpbWUgaXMgYnVuZGxlZCBpbiBvbmUgc2VsZi1leHRyYWN0aW5nIGV4ZS4KLSAqKk5vIEFQSSBiaWxsLCBubyBBbnRocm9waWMgb3IgT3BlbkFJIGtleS4qKiBDcmVhdGUgYSBmcmVlIGFjY291bnQgb24gYSBsYW5lIGFuZCBzdGFydCBjaGF0dGluZy4KLSAqKlJlYWwgc3RyZWFtaW5nIGFuZCByZWFsIHRvb2xzLioqIFJlc3BvbnNlcyBzdHJlYW0gdG9rZW4gYnkgdG9rZW4sIGFuZCB0b29sIGNhbGxzIGFjdHVhbGx5IHJ1biBvbiB5b3VyIFBDLgotICoqT25lIHJvdXRlIGZvciBldmVyeSBsYW5lLioqIERpcmVjdCwgdGhlIGZyZWUgcHJveHkgbGlzdCwgU2ltcGx5UHJveGllcywgb3IgeW91ciBvd24gcHJveHkg4oCUIHNldCBpdCBvbmNlLgotICoqT25lIGxvY2FsIGVuZHBvaW50IGZvciB5b3VyIGVkaXRvci4qKiBQb2ludCBPcGVuQ29kZSwgQ29udGludWUsIEFpZGVyLCBDdXJzb3IsIENsaW5lIGFuZCBmcmllbmRzIGF0IHRoZSBidWlsdC1pbiBPcGVuQUktY29tcGF0aWJsZSBzZXJ2ZXIuCi0gKipZb3VyIGRhdGEgc3RheXMgd2l0aCB5b3UuKiogU2V0dGluZ3MsIGNoYXRzIGFuZCBjcmVkZW50aWFscyBsaXZlIGluIGAlTE9DQUxBUFBEQVRBJVxmcmVlY2xhdWRlYCwgbmV2ZXIgaW5zaWRlIHRoZSBkb3dubG9hZC4KCj4gZnJlZWNsYXVkZSBpcyBhbiBpbmRlcGVuZGVudCwgdW5vZmZpY2lhbCBwcm9qZWN0LiBJdCBpcyBub3QgYWZmaWxpYXRlZCB3aXRoLCBlbmRvcnNlZCBieSwgb3Igc3BvbnNvcmVkIGJ5IEFudGhyb3BpYyBvciBhbnkgbW9kZWwgcHJvdmlkZXIuCgojIyBTY3JlZW5zaG90cwoKPHRhYmxlPgo8dHI+Cjx0ZCB3aWR0aD0iNTAlIj48aW1nIHNyYz0iZG9jcy9hc3NldHMvYXBwLWNoYXQuanBnIiBhbHQ9IkNoYXQgd2luZG93IiAvPjxiciAvPjxzdWI+PGI+Q2hhdDwvYj4g4oCUIG9uZSBjbGVhbiB3aW5kb3cgd2l0aCBsYW5lcywgY2hhdHMgYW5kIG1vZGVsIHBpY2tlcjwvc3ViPjwvdGQ+Cjx0ZCB3aWR0aD0iNTAlIj48aW1nIHNyYz0iZG9jcy9hc3NldHMvYXBwLW1vZGVscy5qcGciIGFsdD0iTW9kZWxzIHBhZ2UiIC8+PGJyIC8+PHN1Yj48Yj5Nb2RlbHM8L2I+IOKAlCBldmVyeSBsaXZlIGZhbWlseSBmcm9tIGV2ZXJ5IHJ1bm5pbmcgbGFuZTwvc3ViPjwvdGQ+CjwvdHI+Cjx0cj4KPHRkIHdpZHRoPSI1MCUiPjxpbWcgc3JjPSJkb2NzL2Fzc2V0cy9hcHAtY29ubmVjdGlvbnMuanBnIiBhbHQ9IkNvbm5lY3Rpb25zIHBhZ2UiIC8+PGJyIC8+PHN1Yj48Yj5Db25uZWN0aW9uczwvYj4g4oCUIG9uZS1jbGljayBzZXR1cCBmb3IgeW91ciBlZGl0b3IgYW5kIENMSSBhZ2VudHM8L3N1Yj48L3RkPgo8dGQgd2lkdGg9IjUwJSI+PGltZyBzcmM9ImRvY3MvYXNzZXRzL2FwcC10b29scy5qcGciIGFsdD0iVG9vbHMgcGFnZSIgLz48YnIgLz48c3ViPjxiPlRvb2xzPC9iPiDigJQgTUNQIHNlcnZlcnMsIEhUVFAgdG9vbHMgYW5kIFB5dGhvbiBwbHVnaW5zPC9zdWI+PC90ZD4KPC90cj4KPC90YWJsZT4KCjxwIGFsaWduPSJjZW50ZXIiPjxpbWcgc3JjPSJkb2NzL2Fzc2V0cy9hcHAtc2V0dGluZ3MuanBnIiBhbHQ9IlNldHRpbmdzIHBhZ2UiIHdpZHRoPSI3NjAiIC8+PGJyIC8+PHN1Yj48Yj5TZXR0aW5nczwvYj4g4oCUIGxhbmVzLCBwcm94eSwgZmlsZXMsIGhvc3QgbG9nIGFuZCBhcHBlYXJhbmNlIGluIG9uZSBwbGFjZTwvc3ViPjwvcD4KCiMjIERvd25sb2FkCgpHcmFiIHRoZSBsYXRlc3QgYnVpbGQgZnJvbSAqKltHaXRIdWIgUmVsZWFzZXNdKGh0dHBzOi8vZ2l0aHViLmNvbS9IaXBlb3BsZUgvZnJlZS1jbGF1ZGUvcmVsZWFzZXMvbGF0ZXN0KSoqLgoKfCBGaWxlIHwgVmVyc2lvbiB8IFNpemUgfCBTSEEtMjU2IHwKfCAtLS0gfCAtLS0gfCAtLS0gfCAtLS0gfAp8IGBmcmVlY2xhdWRlLTEuOS41LmV4ZWAgfCAxLjkuNSB8IDY0LDAzNywwNjAgYnl0ZXMgKDYxLjEgTUIpIHwgYEI5MTYwMUVCNEFBODk1OThDN0UyNUMwQTM2OTA4RTc2ODI1NzE3MEYwNjBGMjIzRTU4MEM3MzYxNTA5REY1N0RgIHwKClZlcmlmeSBiZWZvcmUgcnVubmluZyAoUG93ZXJTaGVsbCk6CgpgYGBwb3dlcnNoZWxsCkdldC1GaWxlSGFzaCAuXGZyZWVjbGF1ZGUtMS45LjUuZXhlIC1BbGdvcml0aG0gU0hBMjU2CmBgYAoKVGhlIGJ1aWxkIGlzIHVuc2lnbmVkLCBzbyBXaW5kb3dzIFNtYXJ0U2NyZWVuIHdpbGwgc2hvdyAqKiJXaW5kb3dzIHByb3RlY3RlZCB5b3VyIFBDIioqIG9uIGZpcnN0IGxhdW5jaC4gQ2hlY2sgdGhlIGhhc2gsIHRoZW4gY2hvb3NlICoqTW9yZSBpbmZvIOKGkiBSdW4gYW55d2F5KiouCgojIyBRdWljayBzdGFydAoKMS4gKipEb3dubG9hZCoqIGBmcmVlY2xhdWRlLTEuOS41LmV4ZWAgZnJvbSBbUmVsZWFzZXNdKGh0dHBzOi8vZ2l0aHViLmNvbS9IaXBlb3BsZUgvZnJlZS1jbGF1ZGUvcmVsZWFzZXMvbGF0ZXN0KSBhbmQgdmVyaWZ5IHRoZSBTSEEtMjU2IGFib3ZlLgoyLiAqKlJ1biBpdC4qKiBUaGVyZSBpcyBubyBpbnN0YWxsZXIuIFRoZSBmaXJzdCBsYXVuY2ggdW5wYWNrcyB0aGUgYXBwIHRvIGAlTE9DQUxBUFBEQVRBJVxmcmVlY2xhdWRlXGFwcFwxLjkuNWAgYW5kIG9wZW5zIGl0OyBsYXRlciBsYXVuY2hlcyBzdGFydCBzdHJhaWdodCBhd2F5LgozLiAqKk9wZW4gdGhlIENvbnRyb2wgY2VudGVyKiogYW5kIHBpY2sgYSAqKlByb3h5Kiogcm91dGU6CiAgIC0gKipEaXJlY3QqKiDigJQgdGhpcyBQQydzIElQLiBaZXJvIHNldHVwLCB3b3JrcyBpbW1lZGlhdGVseS4KICAgLSAqKlByb3h5IGxpc3QqKiDigJQgc2hhcmVkIHB1YmxpYyBleGl0cywgbm8gYWNjb3VudCBuZWVkZWQuCiAgIC0gKipTaW1wbHlQcm94aWVzKiog4oCUIHlvdXIgb3duIGNyZWRlbnRpYWxzIG92ZXIgVExTLCByb3RhdGluZyBleGl0IElQLiBSZWNvbW1lbmRlZCBmb3IgcmVndWxhciB1c2UuCiAgIC0gKipDdXN0b20qKiDigJQgYW55IHByb3h5LCB3aXRoIEhUVFAgb3IgVExTIHRvIHRoZSBwcm94eS4KNC4gKipDcmVhdGUgYSBsYW5lIGFjY291bnQuKiogT3BlbiAqKkdQVHJlZSoqIG9yICoqQ29kZUJ5QUkqKiBpbiB0aGUgY29udHJvbCBjZW50ZXIgYW5kIGNyZWF0ZSBhIGZyZWUgYWNjb3VudCAoSW5maW5hbGwgaXMgbGlzdGVkIHdoZW4gaXRzIHNlcnZlcnMgYXJlIG9ubGluZSkuIEFjY291bnRzIGFyZSBjcmVhdGVkIHdpdGggYSBkaXNwb3NhYmxlIGluYm94IGFuZCBzdG9yZWQgbG9jYWxseS4KNS4gKipDaGF0LioqIFBpY2sgYSBtb2RlbCBpbiB0aGUgY29tcG9zZXIgYW5kIHN0YXJ0IHR5cGluZy4KCkV2ZXJ5dGhpbmcgdGhlIGFwcCBzdG9yZXMg4oCUIGBzZXR0aW5ncy5qc29uYCwgbGFuZSBhY2NvdW50cywgRWRnZSBwcm9maWxlcywgbG9ncyBhbmQgZ2VuZXJhdGVkIG1lZGlhIOKAlCBsaXZlcyBpbiBgJUxPQ0FMQVBQREFUQSVcZnJlZWNsYXVkZWAuIERlbGV0ZSB0aGF0IGZvbGRlciB0byByZW1vdmUgdGhlIGFwcCBhbmQgYWxsIG9mIGl0cyBkYXRhLgoKIyMgV2hhdCdzIG5ldyBpbiAxLjkuNQoKLSAqKk9uZSBleGUuKiogZnJlZWNsYXVkZSBub3cgc2hpcHMgYXMgYSBzaW5nbGUgc2VsZi1leHRyYWN0aW5nIGBmcmVlY2xhdWRlLTEuOS41LmV4ZWAgaW5zdGVhZCBvZiBhIHppcC4gRmlyc3QgcnVuIGV4dHJhY3RzLCBsYXRlciBydW5zIHJldXNlIHRoZSBjYWNoZWQgaW5zdGFsbC4KLSAqKk5ldyBsYW5lczogR1BUcmVlIGFuZCBDb2RlQnlBSS4qKiBHUFRyZWUgYnJpbmdzIENsYXVkZS1mYW1pbHkgbW9kZWxzIHRocm91Z2ggYSBKU09OIHRvb2wtY2FsbCBicmlkZ2Ugd2l0aCBhIHJlYWwgc3lzdGVtIHBlcnNvbmE7IENvZGVCeUFJIGFkZHMgNzArIG1vZGVscyBmcm9tIG9uZSBhY2NvdW50LiBCb3RoIGpvaW4gdGhlIHNhbWUgY2hhdCBwaWNrZXIuCi0gKipTaW1wbHlQcm94aWVzLioqIEEgb25lLWNsaWNrIFRMUyBwcm94eSByb3V0ZSB3aXRoIHJvdGF0aW5nIGV4aXRzLiBEaXJlY3QsIHRoZSBmcmVlIHByb3h5IGxpc3QgYW5kIGN1c3RvbSBwcm94aWVzIGFyZSBzdGlsbCB0aGVyZS4KLSAqKkNhcHJpb2xlIHJlbW92ZWQuKiogVGhlIENhcHJpb2xlIGJyaWRnZSwgYWNjb3VudCBjcmVhdG9yLCBhdXRvc3RhcnQgYW5kIGFsbCBvZiBpdHMgVUkgYXJlIGdvbmUgZnJvbSB0aGUgcHJvZHVjdC4gVGhlIENyZWF0ZSB0YWIgaXMgbWFya2VkICoqU29vbioqIGFuZCB0aGUgSW5maW5hbGwgbGFuZSBzdGF5cyBwYXJrZWQgd2hpbGUgaXRzIHNlcnZlcnMgYXJlIGRvd24uCi0gKipFdmVyeXRoaW5nIGVsc2UgeW91IGV4cGVjdDoqKiBNQ1AgLyBIVFRQIC8gUHl0aG9uIHRvb2wgcGx1Z2lucywgT3BlbkFJLWNvbXBhdGlibGUgZW5kcG9pbnQsIGVkaXRvciBvbmUtY2xpY2sgY29ubmVjdGlvbnMsIHNpZGUgYnJvd3Nlciwgc2xhc2ggY29tbWFuZHMgYW5kIGRheS9uaWdodCB0aGVtZS4KCiMjIExhbmVzCgp8IExhbmUgfCBIb3cgeW91IGdldCBpdCB8IFdoYXQgaXQgZ2l2ZXMgeW91IHwKfCAtLS0gfCAtLS0gfCAtLS0gfAp8ICoqR1BUcmVlKiogfCBDcmVhdGUgYSBmcmVlIGFjY291bnQgb24gdGhlIEdQVHJlZSBwYWdlIHwgQ2xhdWRlLWZhbWlseSBtb2RlbHMgd2l0aCBzdHJlYW1pbmcsIHRvb2xzIGFuZCBhIGRlc2t0b3AgcGVyc29uYSB8CnwgKipDb2RlQnlBSSoqIHwgQ3JlYXRlIGEgZnJlZSBhY2NvdW50IG9uIHRoZSBDb2RlQnlBSSBwYWdlIHwgNzArIG1vZGVsIGZhbWlsaWVzIChBbGliYWJhLCBBbnRocm9waWMsIEFtYXpvbiBhbmQgbW9yZSkgfAp8ICoqSW5maW5hbGwqKiB8IENyZWF0ZSBhIGZyZWUgYWNjb3VudCBvbiB0aGUgSW5maW5hbGwgcGFnZSB8IEFkZGl0aW9uYWwgZnJlZSBtb2RlbHMgd2hlbiB0aGUgSW5maW5hbGwgc2VydmVycyBhcmUgb25saW5lIHwKCkEgbGFuZSBvbmx5IHN0YXJ0cyB3aGVuIHlvdSBhc2sgaXQgdG8sIGFuZCB0aGUgbW9kZWwgcGlja2VyIGFsd2F5cyBzaG93cyB3aGF0IGlzIGxpdmUgcmlnaHQgbm93LgoKIyMgUHJveHkgcm91dGVzCgpPbmUgc2F2ZWQgcm91dGUgc2VydmVzICoqZXZlcnkqKiBsYW5lIGFuZCBib3RoIHNpZ251cCBwaXBlbGluZXMuIFBpY2sgaXQgb24gKipDb250cm9sIGNlbnRlciDihpIgUHJveHkqKjoKCnwgUm91dGUgfCBOZWVkcyB8IE5vdGVzIHwKfCAtLS0gfCAtLS0gfCAtLS0gfAp8ICoqRGlyZWN0KiogfCBub3RoaW5nIHwgVXNlcyB0aGlzIFBDJ3MgY29ubmVjdGlvbi4gQmVzdCBmb3IgYSBmaXJzdCB0cnkuIHwKfCAqKlByb3h5IGxpc3QqKiB8IG5vdGhpbmcgfCBTaGFyZWQgcHVibGljIGV4aXRzOyBmcmVlLCBidXQgb2Z0ZW4gYnVzeS4gfAp8ICoqU2ltcGx5UHJveGllcyoqIHwgU2ltcGx5UHJveGllcyBhY2NvdW50IHwgVExTIHRvIGBwcm94eS5zaW1wbHlwcm94aWVzLmNvbTo2ODg5YDsgZXhpdCBJUCByb3RhdGVzIHBlciBzZXNzaW9uLiB8CnwgKipDdXN0b20qKiB8IHlvdXIgcHJveHkgfCBVc2VybmFtZS9wYXNzd29yZCBhbmQgb3B0aW9uYWwgVExTIHRvIHRoZSBwcm94eS4gfAoKKipUZXN0IHJvdXRlKiogc2VuZHMgYSByZWFsIHJlcXVlc3QgdGhyb3VnaCB0aGUgc2F2ZWQgcm91dGUgYW5kIHJlcG9ydHMgc3RhdHVzLCBleGl0IElQIGFuZCBsYXRlbmN5LiBQYXNzd29yZHMgYXJlIGVuY3J5cHRlZCB3aXRoIFdpbmRvd3MgRFBBUEkgYW5kIG5ldmVyIHNlbnQgYmFjayB0byB0aGUgVUkuCgojIyBUb29scywgTUNQIGFuZCBjb25uZWN0aW9ucwoKLSAqKk1DUCBzZXJ2ZXJzKiogb3ZlciBzdGRpbyBvciBzdHJlYW1hYmxlIEhUVFAgYXJlIGFkZGVkIHRvIHRoZSBzYW1lIHRvb2wgbGlzdCB0aGUgbW9kZWwgYWxyZWFkeSB1c2VzLgotICoqSFRUUCB0b29scyoqIGFuZCAqKlB5dGhvbiBwbHVnaW5zKiogKGRyb3AgYSBwbHVnaW4gaW50byBgJUxPQ0FMQVBQREFUQSVcZnJlZWNsYXVkZVxwbHVnaW5zYCkgZXh0ZW5kIHRoZSBtb2RlbCB3aXRob3V0IHRvdWNoaW5nIHRoZSBwcm94eSBsYW5lLgotICoqT3BlbkFJLWNvbXBhdGlibGUgZW5kcG9pbnQqKiBleHBvc2VkIG9uIGxvb3BiYWNrICh0aGUgZXhhY3QgYmFzZSBVUkwsIGUuZy4gYGh0dHA6Ly8xMjcuMC4wLjE6ODc5Ny92MWAsIGlzIHNob3duIG9uIHRoZSBDb25uZWN0aW9ucyBwYWdlKSBsZXRzIG90aGVyIGFwcHMgc2hhcmUgdGhlIHJ1bm5pbmcgbGFuZS4KLSAqKk9uZS1jbGljayBzZXR1cCoqIHdyaXRlcyB0aGUgcHJvdmlkZXIgY29uZmlnIGZvciAqKk9wZW5Db2RlKiosICoqQ29udGludWUqKiBhbmQgKipBaWRlcioqIHdpdGggYSB0aW1lc3RhbXBlZCBiYWNrdXAuICoqQ3Vyc29yKiosICoqQ2xpbmUqKiwgKipSb28gQ29kZSoqLCAqKlplZCoqIGFuZCAqKktpbG8gQ29kZSoqIGdldCBjb3B5LWFuZC1wYXN0ZSBkZXRhaWxzLgoKIyMgVW5kZXIgdGhlIGhvb2QKCi0gKipVSSoqIOKAlCBwbGFpbiBIVE1MLCBDU1MgYW5kIEphdmFTY3JpcHQgc2VydmVkIG9uIGxvb3BiYWNrOyBubyBmcmFtZXdvcmsgYW5kIG5vIGJ1aWxkIHN0ZXAuCi0gKipIb3N0Kiog4oCUIGEgUHl0aG9uIHByb2Nlc3MgdGhhdCBzZXJ2ZXMgdGhlIGNoYXQgVUksIG93bnMgbGFuZXMsIHByb3h5IHNldHRpbmdzIGFuZCB0aGUgaG9zdCBsb2cgb24gYGh0dHA6Ly8xMjcuMC4wLjE6ODg5NWAuCi0gKipMYW5lcyoqIOKAlCBidW5kbGVkIE5vZGUgYnJpZGdlcyAoYEdQVHJlZWAsIGBDb2RlQnlBSWAsIGBJbmZpbmFsbGApIHdpdGggaGVhZGxlc3MgRWRnZSBmb3IgYWNjb3VudCBjcmVhdGlvbiBhbmQgdG9rZW4gbWludGluZy4KLSAqKlBhY2thZ2luZyoqIOKAlCBQeUluc3RhbGxlciBvbmVkaXIgYnVpbGQgaW5zaWRlIGEgLk5FVCBzaW5nbGUtZmlsZSBsYXVuY2hlciB0aGF0IGNhcnJpZXMgdGhlIGFwcCBhcyBhbiBhcHBlbmRlZCBwYXlsb2FkLgoKYGBgCiVMT0NBTEFQUERBVEElXGZyZWVjbGF1ZGVcCuKUnOKUgCBhcHBcMS45LjVcICAgICAgZXh0cmFjdGVkIHJ1bnRpbWUgKHJlcGxhY2VkIG9uIHVwZGF0ZSkK4pSc4pSAIHNldHRpbmdzLmpzb24gICBob3N0IHNldHRpbmdzIChzZWNyZXRzIERQQVBJLWVuY3J5cHRlZCkK4pSc4pSAIGdwdHJlZVwgICAgICAgICBHUFRyZWUgYWNjb3VudHMgYW5kIHRva2VucwrilJzilIAgY29kZWJ5YWlcICAgICAgIENvZGVCeUFJIGtleXMgYW5kIEVkZ2UgcHJvZmlsZQrilJzilIAgbWVkaWFcICAgICAgICAgIGdlbmVyYXRlZCBpbWFnZXMgYW5kIGF1ZGlvCuKUlOKUgCBob3N0LmxvZyAgICAgICAgaG9zdCBhbmQgbGFuZSBsb2cKYGBgCgojIyBGQVEKCioqSXMgZnJlZWNsYXVkZSByZWFsbHkgZnJlZT8qKiBZZXMuIFRoZSBjbGllbnQgY29zdHMgbm90aGluZzsgeW91IG9ubHkgY3JlYXRlIGZyZWUgYWNjb3VudHMgb24gdGhlIGxhbmVzIHlvdSB3YW50IHRvIHVzZS4KCioqRG9lcyBpdCBuZWVkIFB5dGhvbiwgTm9kZSBvciBhIHByb3h5PyoqIE5vLiBFdmVyeXRoaW5nIGlzIGJ1bmRsZWQgYW5kIERpcmVjdCB3b3JrcyBvdXQgb2YgdGhlIGJveC4gQSBwcm94eSBpcyBvcHRpb25hbCBhbmQgb25seSBoZWxwcyB3aGVuIGEgbGFuZSByYXRlLWxpbWl0cyB5b3VyIElQLgoKKipXaHkgZG9lcyBTbWFydFNjcmVlbiB3YXJuIG1lPyoqIFRoZSBleGUgaXMgbm90IGNvZGUtc2lnbmVkLiBWZXJpZnkgdGhlIFNIQS0yNTYgZnJvbSB0aGUgcmVsZWFzZSBwYWdlIGJlZm9yZSBydW5uaW5nIGl0LgoKKipDYW4gSSBtb3ZlIG15IGRhdGE/KiogWW91ciBkYXRhIGlzIGFscmVhZHkgc2VwYXJhdGUgZnJvbSB0aGUgYXBwIGluIGAlTE9DQUxBUFBEQVRBJVxmcmVlY2xhdWRlYC4gUmVwbGFjaW5nIHRoZSBleGUgb3IgdXBkYXRpbmcgdGhlIGFwcCBsZWF2ZXMgaXQgdW50b3VjaGVkLgoKKipJcyBDYXByaW9sZSBzdGlsbCBpbmNsdWRlZD8qKiBOby4gQ2FwcmlvbGUgd2FzIHJlbW92ZWQgZnJvbSB0aGUgcHJvZHVjdCBpbiAxLjkuNS4KCiMjIERpc2NsYWltZXIKCmZyZWVjbGF1ZGUgaXMgYW4gaW5kZXBlbmRlbnQsIHVub2ZmaWNpYWwgY2xpZW50LiBJdCBpcyBub3QgYWZmaWxpYXRlZCB3aXRoLCBlbmRvcnNlZCBieSwgb3Igc3VwcG9ydGVkIGJ5IEFudGhyb3BpYywgT3BlbkFJLCBHb29nbGUsIHhBSSwgSW5maW5hbGwsIEdQVHJlZSwgQ29kZUJ5QUksIFNpbXBseVByb3hpZXMgb3IgYW55IG90aGVyIG1vZGVsIG9yIHNlcnZpY2UgcHJvdmlkZXIuIE1vZGVsIGFuZCBwcm9kdWN0IG5hbWVzIGJlbG9uZyB0byB0aGVpciBvd25lcnMgYW5kIGFyZSB1c2VkIG9ubHkgdG8gZGVzY3JpYmUgY29tcGF0aWJpbGl0eS4gWW91IGFyZSByZXNwb25zaWJsZSBmb3IgZm9sbG93aW5nIHRoZSB0ZXJtcyBvZiB0aGUgc2VydmljZXMgeW91IGNvbm5lY3QgdG8uIFVzZSBhdCB5b3VyIG93biByaXNrLgo=
+<div align="center">
+
+<img src="docs/assets/app-chat.jpg" alt="freeclaude desktop app" width="760" />
+
+# freeclaude
+
+**A free, local-first Claude-style desktop client for Windows.**
+One executable. Streaming chat, real tool calls, multiple free model lanes, and an OpenAI-compatible endpoint your other apps can share.
+
+[![Release](https://img.shields.io/github/v/release/HipeopleH/free-claude?style=for-the-badge&color=e07a5a&label=release)](https://github.com/HipeopleH/free-claude/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/HipeopleH/free-claude/total?style=for-the-badge&color=2ea043&label=downloads)](https://github.com/HipeopleH/free-claude/releases)
+[![Stars](https://img.shields.io/github/stars/HipeopleH/free-claude?style=for-the-badge&color=58a6ff&label=stars)](https://github.com/HipeopleH/free-claude/stargazers)
+[![Platform](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-0078d4?style=for-the-badge&logo=windows11&logoColor=white)](#quick-start)
+
+[![Version](https://img.shields.io/badge/version-1.9.5-e07a5a?style=flat-square)](#whats-new-in-195)
+[![Size](https://img.shields.io/badge/download-61.1%20MB-8957e5?style=flat-square)](#download)
+[![No dependencies](https://img.shields.io/badge/Python%20%2F%20Node%20%2F%20admin-not%20required-30363d?style=flat-square)](#quick-start)
+[![OpenAI compatible](https://img.shields.io/badge/API-OpenAI--compatible-10a37f?style=flat-square&logo=openai&logoColor=white)](#connect-your-editor)
+
+<a href="https://github.com/HipeopleH/free-claude/releases/latest"><img src="https://img.shields.io/badge/Download%20freeclaude%201.9.5-Direct%20from%20GitHub-e07a5a?style=for-the-badge&logo=github&logoColor=white" alt="Download freeclaude 1.9.5" height="44" /></a>
+
+</div>
+
+---
+
+## Why freeclaude?
+
+Most "free Claude" projects hand you a script and a pile of setup. freeclaude is a finished Windows desktop app: download one exe, run it, and get a chat window with a control center behind it.
+
+- **No Python, no Node, no admin rights.** The runtime is bundled in one self-extracting exe.
+- **No API bill, no Anthropic or OpenAI key.** Create a free account on a lane and start chatting.
+- **Real streaming and real tools.** Responses stream token by token, and tool calls actually run on your PC.
+- **One route for every lane.** Direct, the free proxy list, SimplyProxies, or your own proxy — set it once.
+- **One local endpoint for your editor.** Point OpenCode, Continue, Aider, Cursor, Cline and friends at the built-in OpenAI-compatible server.
+- **Your data stays with you.** Settings, chats and credentials live in `%LOCALAPPDATA%\freeclaude`, never inside the download.
+
+> freeclaude is an independent, unofficial project. It is not affiliated with, endorsed by, or sponsored by Anthropic or any model provider.
+
+## Screenshots
+
+<table>
+<tr>
+<td width="50%"><img src="docs/assets/app-chat.jpg" alt="Chat window" /><br /><sub><b>Chat</b> — one clean window with lanes, chats and model picker</sub></td>
+<td width="50%"><img src="docs/assets/app-models.jpg" alt="Models page" /><br /><sub><b>Models</b> — every live family from every running lane</sub></td>
+</tr>
+<tr>
+<td width="50%"><img src="docs/assets/app-connections.jpg" alt="Connections page" /><br /><sub><b>Connections</b> — one-click setup for your editor and CLI agents</sub></td>
+<td width="50%"><img src="docs/assets/app-tools.jpg" alt="Tools page" /><br /><sub><b>Tools</b> — MCP servers, HTTP tools and Python plugins</sub></td>
+</tr>
+</table>
+
+<p align="center"><img src="docs/assets/app-settings.jpg" alt="Settings page" width="760" /><br /><sub><b>Settings</b> — lanes, proxy, files, host log and appearance in one place</sub></p>
+
+## Download
+
+Grab the latest build from **[GitHub Releases](https://github.com/HipeopleH/free-claude/releases/latest)**.
+
+| File | Version | Size | SHA-256 |
+| --- | --- | --- | --- |
+| `freeclaude-1.9.5.exe` | 1.9.5 | 64,037,060 bytes (61.1 MB) | `B91601EB4AA89598C7E25C0A36908E768257170F060F223E580C7361509DF57D` |
+
+Verify before running (PowerShell):
+
+```powershell
+Get-FileHash .\freeclaude-1.9.5.exe -Algorithm SHA256
+```
+
+The build is unsigned, so Windows SmartScreen will show **"Windows protected your PC"** on first launch. Check the hash, then choose **More info → Run anyway**.
+
+## Quick start
+
+1. **Download** `freeclaude-1.9.5.exe` from [Releases](https://github.com/HipeopleH/free-claude/releases/latest) and verify the SHA-256 above.
+2. **Run it.** There is no installer. The first launch unpacks the app to `%LOCALAPPDATA%\freeclaude\app\1.9.5` and opens it; later launches start straight away.
+3. **Open the Control center** and pick a **Proxy** route:
+   - **Direct** — this PC's IP. Zero setup, works immediately.
+   - **Proxy list** — shared public exits, no account needed.
+   - **SimplyProxies** — your own credentials over TLS, rotating exit IP. Recommended for regular use.
+   - **Custom** — any proxy, with HTTP or TLS to the proxy.
+4. **Create a lane account.** Open **GPTree** or **CodeByAI** in the control center and create a free account (Infinall is listed when its servers are online). Accounts are created with a disposable inbox and stored locally.
+5. **Chat.** Pick a model in the composer and start typing.
+
+Everything the app stores — `settings.json`, lane accounts, Edge profiles, logs and generated media — lives in `%LOCALAPPDATA%\freeclaude`. Delete that folder to remove the app and all of its data.
+
+## What's new in 1.9.5
+
+- **One exe.** freeclaude now ships as a single self-extracting `freeclaude-1.9.5.exe` instead of a zip. First run extracts, later runs reuse the cached install.
+- **New lanes: GPTree and CodeByAI.** GPTree brings Claude-family models through a JSON tool-call bridge with a real system persona; CodeByAI adds 70+ models from one account. Both join the same chat picker.
+- **SimplyProxies.** A one-click TLS proxy route with rotating exits. Direct, the free proxy list and custom proxies are still there.
+- **Capriole removed.** The Capriole bridge, account creator, autostart and all of its UI are gone from the product. The Create tab is marked **Soon** and the Infinall lane stays parked while its servers are down.
+- **Everything else you expect:** MCP / HTTP / Python tool plugins, OpenAI-compatible endpoint, editor one-click connections, side browser, slash commands and day/night theme.
+
+## Lanes
+
+| Lane | How you get it | What it gives you |
+| --- | --- | --- |
+| **GPTree** | Create a free account on the GPTree page | Claude-family models with streaming, tools and a desktop persona |
+| **CodeByAI** | Create a free account on the CodeByAI page | 70+ model families (Alibaba, Anthropic, Amazon and more) |
+| **Infinall** | Create a free account on the Infinall page | Additional free models when the Infinall servers are online |
+
+A lane only starts when you ask it to, and the model picker always shows what is live right now.
+
+## Proxy routes
+
+One saved route serves **every** lane and both signup pipelines. Pick it on **Control center → Proxy**:
+
+| Route | Needs | Notes |
+| --- | --- | --- |
+| **Direct** | nothing | Uses this PC's connection. Best for a first try. |
+| **Proxy list** | nothing | Shared public exits; free, but often busy. |
+| **SimplyProxies** | SimplyProxies account | TLS to `proxy.simplyproxies.com:6889`; exit IP rotates per session. |
+| **Custom** | your proxy | Username/password and optional TLS to the proxy. |
+
+**Test route** sends a real request through the saved route and reports status, exit IP and latency. Passwords are encrypted with Windows DPAPI and never sent back to the UI.
+
+## Tools, MCP and connections
+
+- **MCP servers** over stdio or streamable HTTP are added to the same tool list the model already uses.
+- **HTTP tools** and **Python plugins** (drop a plugin into `%LOCALAPPDATA%\freeclaude\plugins`) extend the model without touching the proxy lane.
+- **OpenAI-compatible endpoint** exposed on loopback (the exact base URL, e.g. `http://127.0.0.1:8797/v1`, is shown on the Connections page) lets other apps share the running lane.
+- **One-click setup** writes the provider config for **OpenCode**, **Continue** and **Aider** with a timestamped backup. **Cursor**, **Cline**, **Roo Code**, **Zed** and **Kilo Code** get copy-and-paste details.
+
+## Under the hood
+
+- **UI** — plain HTML, CSS and JavaScript served on loopback; no framework and no build step.
+- **Host** — a Python process that serves the chat UI, owns lanes, proxy settings and the host log on `http://127.0.0.1:8895`.
+- **Lanes** — bundled Node bridges (`GPTree`, `CodeByAI`, `Infinall`) with headless Edge for account creation and token minting.
+- **Packaging** — PyInstaller onedir build inside a .NET single-file launcher that carries the app as an appended payload.
+
+```
+%LOCALAPPDATA%\freeclaude\
+├─ app\1.9.5\      extracted runtime (replaced on update)
+├─ settings.json   host settings (secrets DPAPI-encrypted)
+├─ gptree\         GPTree accounts and tokens
+├─ codebyai\       CodeByAI keys and Edge profile
+├─ media\          generated images and audio
+└─ host.log        host and lane log
+```
+
+## FAQ
+
+**Is freeclaude really free?** Yes. The client costs nothing; you only create free accounts on the lanes you want to use.
+
+**Does it need Python, Node or a proxy?** No. Everything is bundled and Direct works out of the box. A proxy is optional and only helps when a lane rate-limits your IP.
+
+**Why does SmartScreen warn me?** The exe is not code-signed. Verify the SHA-256 from the release page before running it.
+
+**Can I move my data?** Your data is already separate from the app in `%LOCALAPPDATA%\freeclaude`. Replacing the exe or updating the app leaves it untouched.
+
+**Is Capriole still included?** No. Capriole was removed from the product in 1.9.5.
+
+## Disclaimer
+
+freeclaude is an independent, unofficial client. It is not affiliated with, endorsed by, or supported by Anthropic, OpenAI, Google, xAI, Infinall, GPTree, CodeByAI, SimplyProxies or any other model or service provider. Model and product names belong to their owners and are used only to describe compatibility. You are responsible for following the terms of the services you connect to. Use at your own risk.
