@@ -27,11 +27,12 @@ This file is provided for attribution and license-compliance transparency. It is
 
 `freeclaude-1.9.7.exe` is not code-signed.
 
-## Included in the source repository (`source/v1.9.7/`)
+## Included in the source repository (`source/`)
 
 | Component | Location | License | Notes |
 | --- | --- | --- | --- |
 | freeclaude UI, host, lane bridges, signup automation | `source/v1.9.7/` | GPL-3.0 | Original freeclaude code. |
+| Archived snapshots | `source/v1.9.6/`, `source/v1.9.5/` | GPL-3.0 | Earlier releases kept exactly as shipped, including the lane files that release contained. They are history, not part of 1.9.7. |
 | Claude brand assets | `claude-ai-icon.svg`, `claude-ai-symbol.svg`, `claude-thinking.webp` | **Property of Anthropic PBC** | The Claude name, spark logo and thinking icon are Anthropic brand assets, included for visual compatibility with the Claude-style interface. They are **not** covered by the GPLv3 grant. Replace them if you fork and redistribute without Anthropic's permission. |
 | open-claude-code / Claude Code CLI / `node_modules` | *not included* | MIT / proprietary / MIT | Left out of the source snapshot; present in the packaged Windows build where noted above. |
 

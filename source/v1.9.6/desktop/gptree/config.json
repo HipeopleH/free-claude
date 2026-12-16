@@ -1,0 +1,23 @@
+{
+  "mail": {
+    "provider": "temp-tf",
+    "domain": null,
+    "prefix": "signup",
+    "apiKey": ""
+  },
+  "captcha": {
+    "provider": "capsolver",
+    "apiKey": "",
+    "timeoutMs": 120000
+  },
+  "run": {
+    "count": 1,
+    "concurrency": 1,
+    "paceMs": 4000,
+    "captchaRetries": 3
+  },
+  "verify": {
+    "enabled": true,
+    "timeoutMs": 180000
+  }
+}

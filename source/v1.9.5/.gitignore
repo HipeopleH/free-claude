@@ -1,0 +1,19 @@
+# Runtime data and build outputs (never commit these)
+desktop/dist/
+desktop/release/
+desktop/pack/out/
+desktop/pack/launcher/bin/
+desktop/pack/launcher/obj/
+desktop/media/
+desktop/gptree/state/
+desktop/gptree/node_modules/
+desktop/codebyai/profiles/
+desktop/codebyai/*.jsonl
+desktop/code/claude/
+desktop/code/occ/
+__pycache__/
+*.pyc
+*.log
+*.jsonl
+settings.json
+node/

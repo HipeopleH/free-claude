@@ -134,7 +134,7 @@ One saved route serves **every** lane and the signup pipelines. Pick it on **Con
 - **Lanes** - bundled Node bridges (`GPTree`, `APIModels`, `Infinall`) with headless Edge for account creation and token minting.
 - **Signup automation** - bundled Node scripts with temp-mail clients, optional captcha handlers, headless Edge and public proxy seed lists; see [Account creation and signup pipelines](#account-creation-and-signup-pipelines).
 - **Packaging** - PyInstaller onedir build inside a .NET single-file launcher that carries the app as an appended payload.
-- **Source** - the 1.9.7 snapshot is in [`source/v1.9.7/`](source/v1.9.7/README.md).
+- **Source** - the 1.9.7 snapshot is in [`source/v1.9.7/`](source/v1.9.7/README.md). Earlier snapshots stay published exactly as they shipped: [`source/v1.9.6/`](source/v1.9.6/README.md) and [`source/v1.9.5/`](source/v1.9.5/README.md).
 
 ```
 %LOCALAPPDATA%\freeclaude\
@@ -161,7 +161,7 @@ One saved route serves **every** lane and the signup pipelines. Pick it on **Con
 
 **Is Capriole still included?** No. Capriole was removed from the product in 1.9.5, and the retired third-party signup and chat lane was removed in 1.9.6.
 
-**Is freeclaude open source?** Yes. The 1.9.7 source snapshot is in [`source/v1.9.7/`](source/v1.9.7/README.md) and the project's own code is licensed under GPLv3. See [License](#license).
+**Is freeclaude open source?** Yes. The 1.9.7 source snapshot is in [`source/v1.9.7/`](source/v1.9.7/README.md), with 1.9.6 and 1.9.5 kept under `source/` as shipped, and the project's own code is licensed under GPLv3. See [License](#license).
 
 ## Credits
 

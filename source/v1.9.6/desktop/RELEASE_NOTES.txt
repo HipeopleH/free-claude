@@ -1,0 +1,61 @@
+freeclaude 1.9.6
+================
+
+A local desktop client for Infinall and GPTree. This release removes the
+retired third-party signup and chat lane completely and ships as one
+self-contained exe.
+
+Highlights
+----------
+- **One file to download.** `freeclaude.exe` carries the UI, the chat backend,
+  the lane bridges, the side-browser service, the terminal shell and Node.js.
+  On first run it unpacks itself into `%LOCALAPPDATA%\freeclaude\app\1.9.6`
+  and starts from there; later launches reuse that copy. Nothing is written
+  next to the exe, so it can run from Downloads or a USB stick.
+- **Retired lane removed.** The old third-party signup and chat lane is gone
+  from the control center, model picker, host API, bundled bridge scripts and
+  build inputs. No background process, browser profile or account file for it
+  is created or started.
+- **Chat lanes.** Infinall and GPTree each keep their own local,
+  OpenAI-compatible bridge. Auto prefers GPTree, then Infinall, and the model
+  picker only lists families a real lane can serve. Infinall account creation
+  and model selection stay parked while its servers are down.
+- **GPTree persona and tools.** The account token drives a local bridge on port
+  8799. The system prompt becomes a real GPTree persona, and tools use a JSON
+  call form that survives GPTree's filter, then turn back into OpenAI
+  `tool_calls`. Files, shell, git and the browser work from a GPTree model.
+- **One-click GPTree account.** A temp.tf mailbox, an unattended Turnstile in
+  headless Chrome, registration, then the verification link is opened and the
+  account activates.
+- **Shared proxy route.** Direct, the free public list, SimplyProxies and a
+  custom exit all live on the Proxy page. One saved route feeds every lane, and
+  the panel shows the real exit IP and the exact failure reason when a route is
+  refused. Secrets are encrypted with Windows DPAPI.
+- **Control center.** Proxy, Infinall, GPTree, Models, Connections, Tools and
+  Settings. The lane page lists what is running; each lane starts and stops
+  from its own page. The Create tab stays a plain "Soon" placeholder for now.
+- **Connections.** One-click setup writes an OpenAI-compatible provider into
+  OpenCode, Continue and Aider, pointed at the lane that is currently running.
+- **Bring your own tools.** MCP servers (stdio, streamable HTTP and legacy SSE),
+  HTTP tool endpoints and local Python plugins. External tools run direct.
+- **Side browser.** A real browser pane the agent can drive while you watch.
+- **Terminal shell.** `freeclaude-code.cmd` opens the bundled Claude Code style
+  TUI, using the same copy of Node and no npm install.
+
+Setup notes
+-----------
+- Windows 10 or 11, 64-bit. Microsoft Edge must be installed for GPTree signup.
+- No API key and no account are required to launch. The first account comes
+  from the GPTree tab in the control center.
+- Data and settings live in `%LOCALAPPDATA%\freeclaude` (`app` holds the
+  unpacked build, the rest is yours). Delete that folder to start clean.
+- Direct chat uses this PC's address. GPTree often refuses a residential
+  address during signup, so set a proxy route first if a run fails.
+- This build is not code-signed. Windows shows the standard unknown-publisher
+  prompt; verify the SHA-256 beside the download before running it.
+
+Upgrading
+---------
+Run the new exe. It unpacks 1.9.6 beside the old build and keeps
+`%LOCALAPPDATA%\freeclaude` (settings, accounts, proxy routes, chats) intact.
+Nothing is uploaded; the app is an independent, unofficial client.

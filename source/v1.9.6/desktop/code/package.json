@@ -1,0 +1,11 @@
+{
+  "name": "freeclaude-code",
+  "version": "1.9.4",
+  "private": true,
+  "type": "module",
+  "description": "freeclaude coding TUI — open-claude-code v2 shell wired to the local freeclaude engine",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  }
+}
