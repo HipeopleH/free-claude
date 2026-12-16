@@ -38,12 +38,12 @@ Most "free Claude" projects hand you a script and a pile of setup. freeclaude is
 <td width="50%"><img src="docs/assets/app-models.jpg" alt="Models page" /><br /><sub><b>Models</b> - every live family from every running lane</sub></td>
 </tr>
 <tr>
+<td width="50%"><img src="docs/assets/app-apimodels.jpg" alt="APIModels page" /><br /><sub><b>APIModels</b> - account creation, key housekeeping and lane controls</sub></td>
 <td width="50%"><img src="docs/assets/app-connections.jpg" alt="Connections page" /><br /><sub><b>Connections</b> - one-click setup for your editor and CLI agents</sub></td>
-<td width="50%"><img src="docs/assets/app-tools.jpg" alt="Tools page" /><br /><sub><b>Tools</b> - MCP servers, HTTP tools and Python plugins</sub></td>
 </tr>
 </table>
 
-<p align="center"><img src="docs/assets/app-settings.jpg" alt="Settings page" width="760" /><br /><sub><b>Settings</b> - lanes, proxy, files, host log and appearance in one place</sub></p>
+<p align="center"><img src="docs/assets/app-infinall.jpg" alt="Infinall page" width="760" /><br /><sub><b>Infinall</b> - listed and parked while its servers are down, so nothing pretends to work</sub></p>
 
 ## Download
 
@@ -51,63 +51,65 @@ Grab the latest build from **[GitHub Releases](https://github.com/HipeopleH/free
 
 | File | Version | Size | SHA-256 |
 | --- | --- | --- | --- |
-| `freeclaude-1.9.6.exe` | 1.9.6 | 64,238,309 bytes (61.3 MB) | `BECC3A5BC7F9F4491C5ED797B0D8A8F1FA4BD432FDA5FF70C6775B8989FC7345` |
+| `freeclaude-1.9.7.exe` | 1.9.7 | 64,281,549 bytes (61.3 MB) | `ED6E3659351257F5536D1C86B14931DCFC5405D6C342882E5B69ED3FA108BFAD` |
 
 Verify before running (PowerShell):
 
 ```powershell
-Get-FileHash .\freeclaude-1.9.6.exe -Algorithm SHA256
+Get-FileHash .\freeclaude-1.9.7.exe -Algorithm SHA256
 ```
 
 The build is unsigned, so Windows SmartScreen will show **"Windows protected your PC"** on first launch. Check the hash, then choose **More info -> Run anyway**.
 
 ## Quick start
 
-1. **Download** `freeclaude-1.9.6.exe` from [Releases](https://github.com/HipeopleH/free-claude/releases/latest) and verify the SHA-256 above.
-2. **Run it.** There is no installer. The first launch unpacks the app to `%LOCALAPPDATA%\freeclaude\app\1.9.6` and opens it; later launches start straight away and refresh the cached install when a new build is provided.
+1. **Download** `freeclaude-1.9.7.exe` from [Releases](https://github.com/HipeopleH/free-claude/releases/latest) and verify the SHA-256 above.
+2. **Run it.** There is no installer. The first launch unpacks the app to `%LOCALAPPDATA%\freeclaude\app\1.9.7` and opens it; later launches start straight away and refresh the cached install when a new build is provided.
 3. **Open the Control center** and pick a **Proxy** route:
    - **Direct** - this PC's IP. Zero setup, works immediately.
    - **Proxy list** - shared public exits, no account needed.
    - **SimplyProxies** - your own credentials over TLS, rotating exit IP. Recommended for regular use.
    - **Custom** - any proxy, with HTTP or TLS to the proxy.
-4. **Create a lane account (this is not the Create tab).** Open **GPTree** in the control center and press the create-account button on that lane's page. Signup runs locally with a disposable inbox and a headless browser, and the account is stored in `%LOCALAPPDATA%\freeclaude`. The **Create** tab is the separate image/voice studio and is covered by a **Soon** overlay in 1.9.6. The **Infinall** lane is listed but parked while its servers are down.
+4. **Create a lane account (this is not the Create tab).** Open **GPTree** or **APIModels** in the control center and press the create-account button on that lane's page. Signup runs locally with a disposable inbox and a headless browser, and the account is stored in `%LOCALAPPDATA%\freeclaude`. The **Create** tab is the separate image/voice studio and is covered by a **Soon** overlay in 1.9.7. The **Infinall** lane is listed but parked while its servers are down.
 5. **Chat.** Pick a model in the composer and start typing.
 
 Everything the app stores - `settings.json`, lane accounts, Edge profiles, logs and generated media - lives in `%LOCALAPPDATA%\freeclaude`. Delete that folder to remove the app and all of its data.
 
-## What's new in 1.9.6
+## What's new in 1.9.7
 
-- **Retired third-party lane removed completely.** The old third-party signup and chat lane is gone from the product: no control-center tab, no backend routes, no lane bridge, no bundled assets and no model entries. What remains is GPTree plus the parked Infinall lane, sharing the same Proxy route.
-- **One exe.** freeclaude ships as a single self-extracting `freeclaude-1.9.6.exe` instead of a zip. First run extracts to `%LOCALAPPDATA%\freeclaude\app\1.9.6`; later runs reuse the cached install.
-- **GPTree.** Claude-family and other free models through a JSON tool-call bridge with a real system persona, streaming, tools and a desktop picker entry.
-- **SimplyProxies.** A one-click TLS proxy route with rotating exits. Direct, the free proxy list and custom proxies are still there.
-- **Create tab parked.** The **Create** tab (the image and voice studio) is covered by a **Soon** overlay in 1.9.6. This does not affect account signup: creating GPTree accounts lives on the GPTree page in the control center and works as before. The Infinall lane is listed but parked while its servers are down.
-- **Everything else you expect:** MCP / HTTP / Python tool plugins, OpenAI-compatible endpoint, editor one-click connections, side browser, slash commands and day/night theme.
+- **APIModels is a full third lane.** The **APIModels** page creates an account end to end: a temporary mailbox, the six-digit verification step, the starter credit and an API key, all from the saved Proxy route. Keys are stored locally as `sk_` entries and the lane serves its own catalogue (Claude, GPT, Gemini, DeepSeek, Qwen and more) to the chat picker and the OpenAI-compatible endpoint.
+- **Keys that die rotate instead of breaking the chat.** On a `401`, `402` or `403` the bridge moves to the next saved key; a key that is out of credit is marked dead and skipped.
+- **Account housekeeping on both signup lanes.** GPTree and APIModels now share the same account row format with an **Automatically delete dead accounts** toggle, a sweep button and per-account delete.
+- **One proxy route, really.** Direct, the free proxy list, SimplyProxies and Custom now serve signup *and* chat for every lane, including the Turnstile fallback browser.
+- **Clearer control center.** The footer and Lanes panel now read "three lanes", the APIModels page shows route, signup state and lane state separately, and the model picker tags every family with the lane that serves it.
+- **Everything else you expect:** GPTree's Claude-family models with tools and a persona, the parked Infinall lane, MCP / HTTP / Python tool plugins, the OpenAI-compatible endpoint, editor one-click connections, the side browser, slash commands and the day/night theme.
 
 ## Lanes
 
 | Lane | How you get it | What it gives you |
 | --- | --- | --- |
 | **GPTree** | Press create account on the **GPTree** page in the control center | Claude-family and other free models with streaming, tools and a desktop persona |
-| **Infinall** | Listed, but parked in 1.9.6: its servers are down, so account creation and model selection are paused | Additional free models when Infinall is back online |
+| **APIModels** | Press create account on the **APIModels** page | The `api.apimodels.app` catalogue (Claude, GPT, Gemini, DeepSeek, Qwen and more) behind a locally stored API key |
+| **Infinall** | Listed, but parked in 1.9.7: its servers are down, so account creation and model selection are paused | Additional free models when Infinall is back online |
 
 A lane only starts when you ask it to (or when its account already exists), and the model picker always shows what is live right now.
 
 ## Account creation and signup pipelines
 
-Account signup is part of the **GPTree** lane page - it is **not** the Create tab. Pressing create account runs the bundled Node scripts locally on your PC:
+Account signup is part of the **GPTree** and **APIModels** lane pages - it is **not** the Create tab. Pressing create account runs the bundled Node scripts locally on your PC:
 
-- **Disposable inbox** - the signup flow registers with a public temp-mail provider and waits for the verification mail.
-- **Real browser, headless by default** - the GPTree pipeline includes a browser harvest step for token minting and Turnstile challenges. It drives Microsoft Edge over the DevTools Protocol, with off-screen/visible fallbacks.
+- **Disposable inbox** - both flows register with a public temp-mail provider and wait for the verification mail.
+- **Real browser, headless by default** - the pipelines include a browser harvest step for token minting and Turnstile challenges. They drive Microsoft Edge over the DevTools Protocol, with off-screen/visible fallbacks.
 - **GPTree pipeline** - the vendored `gp-signup` runner handles mailbox providers, an optional captcha backend (keys in `desktop/gptree/config.json`, empty by default), a browser harvest step and public free-proxy seed lists as a fallback.
+- **APIModels pipeline** - plain HTTP signup, plus a hidden-browser Turnstile fallback when the API answers `challenge_required`. A successful run confirms the starter credit and mints an `sk_` key.
 - **Proxy routing** - signup traffic follows the saved Proxy route; with **Direct** it uses this PC's connection.
 - **No shipped accounts** - no accounts, API keys, cookies or browser profiles are included in the exe or the source snapshot; everything is created locally and stored in `%LOCALAPPDATA%\freeclaude`.
 
-The full signup automation is in [`source/v1.9.6/desktop/`](source/v1.9.6/README.md) (`gptree/src/`, `infinall/`). `slashmodel/` is a legacy SlashModel bridge from an earlier lane: 1.9.6's host does not start it and it is not in the control-center lane list. The **Create** tab is a separate image/voice workspace, currently disabled with a Soon overlay.
+The full signup automation is in [`source/v1.9.7/desktop/`](source/v1.9.7/README.md) (`gptree/src/`, `apimodels/`, `infinall/`). `slashmodel/` is a legacy SlashModel bridge from an earlier lane: 1.9.7's host does not start it and it is not in the control-center lane list. The **Create** tab is a separate image/voice workspace, currently disabled with a Soon overlay.
 
 ## Proxy routes
 
-One saved route serves **every** lane and the signup pipeline. Pick it on **Control center -> Proxy**:
+One saved route serves **every** lane and the signup pipelines. Pick it on **Control center -> Proxy**:
 
 | Route | Needs | Notes |
 | --- | --- | --- |
@@ -129,18 +131,20 @@ One saved route serves **every** lane and the signup pipeline. Pick it on **Cont
 
 - **UI** - plain HTML, CSS and JavaScript served on loopback; no framework and no build step.
 - **Host** - a Python process that serves the chat UI, owns lanes, proxy settings and the host log on `http://127.0.0.1:8895`.
-- **Lanes** - bundled Node bridges (`GPTree`, `Infinall`) with headless Edge for account creation and token minting.
+- **Lanes** - bundled Node bridges (`GPTree`, `APIModels`, `Infinall`) with headless Edge for account creation and token minting.
 - **Signup automation** - bundled Node scripts with temp-mail clients, optional captcha handlers, headless Edge and public proxy seed lists; see [Account creation and signup pipelines](#account-creation-and-signup-pipelines).
 - **Packaging** - PyInstaller onedir build inside a .NET single-file launcher that carries the app as an appended payload.
-- **Source** - the 1.9.6 snapshot is in [`source/v1.9.6/`](source/v1.9.6/README.md).
+- **Source** - the 1.9.7 snapshot is in [`source/v1.9.7/`](source/v1.9.7/README.md).
 
 ```
 %LOCALAPPDATA%\freeclaude\
-├─ app\1.9.6\      extracted runtime (replaced on update)
-├─ settings.json   host settings (secrets DPAPI-encrypted)
-├─ gptree\         GPTree accounts and tokens
-├─ media\          generated images and audio
-└─ host.log        host and lane log
+├─ app\1.9.7\       extracted runtime (replaced on update)
+├─ settings.json    host settings (secrets DPAPI-encrypted)
+├─ gptree\          GPTree accounts and tokens
+├─ apimodels\       APIModels accounts and sk_ keys
+├─ media\           generated images and audio
+├─ host\            per-lane logs
+└─ host.log         host and lane log
 ```
 
 ## FAQ
@@ -153,9 +157,11 @@ One saved route serves **every** lane and the signup pipeline. Pick it on **Cont
 
 **Can I move my data?** Your data is already separate from the app in `%LOCALAPPDATA%\freeclaude`. Replacing the exe or updating the app leaves it untouched.
 
-**Is Capriole still included?** No. Capriole was removed from the product in 1.9.5, and the retired third-party lane was removed in 1.9.6.
+**Is APIModels free?** It is a paid API with a small trial balance. The $0.20 starter credit is normally granted once per person and IP, so sign up from **Direct** on a fresh address. Once a key runs out of credit it is marked dead and the lane moves to the next saved key.
 
-**Is freeclaude open source?** Yes. The 1.9.6 source snapshot is in [`source/v1.9.6/`](source/v1.9.6/README.md) and the project's own code is licensed under GPLv3. See [License](#license).
+**Is Capriole still included?** No. Capriole was removed from the product in 1.9.5, and the retired third-party signup and chat lane was removed in 1.9.6.
+
+**Is freeclaude open source?** Yes. The 1.9.7 source snapshot is in [`source/v1.9.7/`](source/v1.9.7/README.md) and the project's own code is licensed under GPLv3. See [License](#license).
 
 ## Credits
 
@@ -177,4 +183,4 @@ Third-party components bundled with the Windows release or referenced by the UI 
 
 ## Disclaimer
 
-freeclaude is an independent, unofficial client. It is not affiliated with, endorsed by, or supported by Anthropic, OpenAI, Google, xAI, Infinall, GPTree, SimplyProxies or any other model or service provider. Model and product names belong to their owners and are used only to describe compatibility. You are responsible for following the terms of the services you connect to. Use at your own risk.
+freeclaude is an independent, unofficial client. It is not affiliated with, endorsed by, or supported by Anthropic, OpenAI, Google, xAI, Infinall, GPTree, APIModels, SimplyProxies or any other model or service provider. Model and product names belong to their owners and are used only to describe compatibility. You are responsible for following the terms of the services you connect to. Use at your own risk.

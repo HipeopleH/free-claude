@@ -1,0 +1,59 @@
+freeclaude 1.9.7
+================
+
+A local desktop client for GPTree, APIModels and Infinall. This release adds
+APIModels as a third chat lane and keeps the single self-contained exe.
+
+Highlights
+----------
+- **APIModels lane.** A new APIModels page in the control center creates an
+  account, confirms the $0.20 starter credit and mints an `sk_` API key. Its
+  models join the chat picker through a loopback bridge on port 8800 in front
+  of `https://api.apimodels.app/v1`. A key that is rejected or out of credit
+  rotates to the next saved account.
+- **One-click APIModels signup.** The runner rents a temp.tf mailbox on the real
+  outlook.com / hotmail.com pool, requests the six-digit code, finishes the
+  NextAuth signup and verifies the minted key. If APIModels answers
+  `challenge_required`, a hidden Edge/Chrome window clears Turnstile through
+  the same proxy exit and the run continues.
+- **Account housekeeping.** GPTree and APIModels both get an **Automatically
+  delete dead accounts** toggle, a **Delete dead accounts** button and a
+  per-account **Delete** button. A rejected, expired or out-of-credit account
+  is marked dead in `state/accounts.jsonl` and can be swept in one click;
+  deleting removes only the saved credentials from this app.
+- **One proxy route.** Direct, the free public list, SimplyProxies and a custom
+  exit feed every lane: GPTree, APIModels and Infinall. One saved route, no
+  per-lane setup, secrets encrypted with Windows DPAPI.
+- **GPTree persona and tools.** The account token drives a local bridge on port
+  8799. The system prompt becomes a real GPTree persona, and tools use a JSON
+  call form that survives GPTree's filter, then turn back into OpenAI
+  `tool_calls`. Files, shell, git and the browser work from a GPTree model.
+- **Infinall parked.** The lane stays listed, but account creation and model
+  selection are paused while its servers are down.
+- **Create tab parked.** The image and voice studio stays behind a **Soon**
+  overlay; account signup lives on the GPTree and APIModels pages.
+- **Everything else you expect.** MCP / HTTP / Python tool plugins, the
+  OpenAI-compatible endpoint, editor one-click connections, side browser, slash
+  commands and the day/night theme.
+
+Setup notes
+-----------
+- Windows 10 or 11, 64-bit. Microsoft Edge must be installed for GPTree and
+  APIModels signup.
+- No API key and no account are required to launch. Create an account on the
+  GPTree or APIModels page in the control center.
+- APIModels is a paid API with a small trial credit: the $0.20 starter balance
+  is normally granted once per person and IP address. Sign up from **Direct**
+  on a fresh address; a shared proxy exit may already have claimed it. When the
+  credit runs out, top up on the APIModels site or create another account.
+- Data and settings live in `%LOCALAPPDATA%\freeclaude` (`app` holds the
+  unpacked build, `gptree` and `apimodels` hold lane accounts, the rest is
+  yours). Delete that folder to start clean.
+- This build is not code-signed. Windows shows the standard unknown-publisher
+  prompt; verify the SHA-256 beside the download before running it.
+
+Upgrading
+---------
+Run the new exe. It unpacks 1.9.7 beside the old build and keeps
+`%LOCALAPPDATA%\freeclaude` (settings, accounts, proxy routes, chats) intact.
+Nothing is uploaded; the app is an independent, unofficial client.
