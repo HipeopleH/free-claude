@@ -1,186 +1,203 @@
 <div align="center">
 
-<img src="docs/assets/app-chat.jpg" alt="freeclaude desktop app" width="760" />
+<img src="docs/assets/app-chat.jpg" alt="freeclaude desktop app" width="780" />
 
 # freeclaude
 
-**A free, local-first Claude-style desktop client for Windows.**
-One executable. Streaming chat, real tool calls, free model lanes, and an OpenAI-compatible endpoint your other apps can share.
+**A local-first Windows desktop client and control center.** Chat through Viktor, create images, video and audio with 1min.ai, and let the bundled MailFarm handle signup mailboxes. No API key, no installer and no separate runtime installs.
 
 [![Release](https://img.shields.io/github/v/release/HipeopleH/free-claude?style=for-the-badge&color=e07a5a&label=release)](https://github.com/HipeopleH/free-claude/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/HipeopleH/free-claude/total?style=for-the-badge&color=2ea043&label=downloads)](https://github.com/HipeopleH/free-claude/releases)
 [![Stars](https://img.shields.io/github/stars/HipeopleH/free-claude?style=for-the-badge&color=58a6ff&label=stars)](https://github.com/HipeopleH/free-claude/stargazers)
-[![Platform](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-0078d4?style=for-the-badge&logo=windows11&logoColor=white)](#quick-start)
+[![Platform](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-0078d4?style=for-the-badge&logo=windows11&logoColor=white)](#requirements)
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg?style=for-the-badge)](https://www.gnu.org/licenses/gpl-3.0)
 
 </div>
 
 ---
 
-## Why freeclaude?
+## freeclaude 2.0.0
 
-Most "free Claude" projects hand you a script and a pile of setup. freeclaude is a finished Windows desktop app: download one exe, run it, and get a chat window with a control center behind it.
+This is the first **2.0** release and almost everything changed since 1.9.x. The GPTree, APIModels, Infinall and old Capriole chat lanes are gone. **Viktor** is now the only chat lane, **1min.ai** powers the Create tab only, and **MailFarm** runs inside the app to create its own mail setup from scratch.
 
-- **No Python, no Node, no admin rights.** The runtime is bundled in one self-extracting exe.
-- **No API bill, no Anthropic or OpenAI key.** Create a free account on a lane and start chatting.
-- **Real streaming and real tools.** Responses stream token by token, and tool calls actually run on your PC.
-- **One route for every lane.** Direct, the free proxy list, SimplyProxies, or your own proxy - set it once.
-- **One local endpoint for your editor.** Point OpenCode, Continue, Aider, Cursor, Cline and friends at the built-in OpenAI-compatible server.
-- **Your data stays with you.** Settings, chats and credentials live in `%LOCALAPPDATA%\freeclaude`, never inside the download.
-
-> freeclaude is an independent, unofficial project. It is not affiliated with, endorsed by, or sponsored by Anthropic or any model provider.
-
-## Screenshots
-
-<table>
-<tr>
-<td width="50%"><img src="docs/assets/app-chat.jpg" alt="Chat window" /><br /><sub><b>Chat</b> - one clean window with lanes, chats and model picker</sub></td>
-<td width="50%"><img src="docs/assets/app-models.jpg" alt="Models page" /><br /><sub><b>Models</b> - every live family from every running lane</sub></td>
-</tr>
-<tr>
-<td width="50%"><img src="docs/assets/app-apimodels.jpg" alt="APIModels page" /><br /><sub><b>APIModels</b> - account creation, key housekeeping and lane controls</sub></td>
-<td width="50%"><img src="docs/assets/app-connections.jpg" alt="Connections page" /><br /><sub><b>Connections</b> - one-click setup for your editor and CLI agents</sub></td>
-</tr>
-</table>
-
-<p align="center"><img src="docs/assets/app-infinall.jpg" alt="Infinall page" width="760" /><br /><sub><b>Infinall</b> - listed and parked while its servers are down, so nothing pretends to work</sub></p>
+Everything needed at run time ships inside the download: the Node.js runtime, the Playwright driver with headless Chromium, MailFarm's local API and all lane bridges. You do not install Node.js, Playwright, Selenium or MailFarm.
 
 ## Download
 
-Grab the latest build from **[GitHub Releases](https://github.com/HipeopleH/free-claude/releases/latest)**.
+Grab the latest release from **[github.com/HipeopleH/free-claude/releases/latest](https://github.com/HipeopleH/free-claude/releases/latest)**.
 
-| File | Version | Size | SHA-256 |
-| --- | --- | --- | --- |
-| `freeclaude-1.9.7.exe` | 1.9.7 | 64,281,549 bytes (61.3 MB) | `ED6E3659351257F5536D1C86B14931DCFC5405D6C342882E5B69ED3FA108BFAD` |
+| File | Size | What it is |
+| --- | --- | --- |
+| [`freeclaude-2.0.0-win64.zip`](https://github.com/HipeopleH/free-claude/releases/download/v2.0.0/freeclaude-2.0.0-win64.zip) | 345.3 MB | The desktop app: Chat, Create, Setup and the control center. |
+| [`SHA256SUMS.txt`](https://github.com/HipeopleH/free-claude/releases/download/v2.0.0/SHA256SUMS.txt) | 94 bytes | Checksum for the archive. |
 
-Verify before running (PowerShell):
+SHA-256:
 
-```powershell
-Get-FileHash .\freeclaude-1.9.7.exe -Algorithm SHA256
+```text
+A94BA0D6D114C41F0B2318807884AA2F495414D8FE27B03A656FC7661E9784E5  freeclaude-2.0.0-win64.zip
 ```
 
-The build is unsigned, so Windows SmartScreen will show **"Windows protected your PC"** on first launch. Check the hash, then choose **More info -> Run anyway**.
+Verify after downloading (PowerShell):
+
+```powershell
+Get-FileHash .\freeclaude-2.0.0-win64.zip -Algorithm SHA256
+```
+
+The full changelog is in [`RELEASE_NOTES.txt`](source/v2.0.0/desktop/release/RELEASE_NOTES.txt) (also shipped as `RELEASE_NOTES.txt` beside `freeclaude.exe`). The matching source snapshot is [`source/v2.0.0`](source/v2.0.0).
+
+## Requirements
+
+- **Windows 10 or 11, 64-bit.**
+- **Microsoft Edge** installed (Viktor runs a native Edge window off-screen for signup).
+- An internet connection. A **VoidCaptcha** API key from <https://voidcaptcha.com/signup> is needed during Setup so MailFarm can register its own dynv6 account.
+- No installer. Unzip `freeclaude-2.0.0-win64.zip` anywhere writable and run `freeclaude\freeclaude.exe`.
+- The build is unsigned, so Windows SmartScreen may show *"Windows protected your PC"*: choose **More info -> Run anyway**.
 
 ## Quick start
 
-1. **Download** `freeclaude-1.9.7.exe` from [Releases](https://github.com/HipeopleH/free-claude/releases/latest) and verify the SHA-256 above.
-2. **Run it.** There is no installer. The first launch unpacks the app to `%LOCALAPPDATA%\freeclaude\app\1.9.7` and opens it; later launches start straight away and refresh the cached install when a new build is provided.
-3. **Open the Control center** and pick a **Proxy** route:
-   - **Direct** - this PC's IP. Zero setup, works immediately.
-   - **Proxy list** - shared public exits, no account needed.
-   - **SimplyProxies** - your own credentials over TLS, rotating exit IP. Recommended for regular use.
-   - **Custom** - any proxy, with HTTP or TLS to the proxy.
-4. **Create a lane account (this is not the Create tab).** Open **GPTree** or **APIModels** in the control center and press the create-account button on that lane's page. Signup runs locally with a disposable inbox and a headless browser, and the account is stored in `%LOCALAPPDATA%\freeclaude`. The **Create** tab is the separate image/voice studio and is covered by a **Soon** overlay in 1.9.7. The **Infinall** lane is listed but parked while its servers are down.
-5. **Chat.** Pick a model in the composer and start typing.
+1. Download and unzip `freeclaude-2.0.0-win64.zip`.
+2. Run `freeclaude\freeclaude.exe`. The chat window opens; the control center lives inside it (the **Setup** button in the sidebar).
+3. Open **Setup** and press **Set everything up**. Setup runs five steps in order and only does what is still missing:
+   1. **Check the proxy route** - optional. Direct is the recommended default; a missing or failing Crawlbase/Custom route falls back to Direct with a warning. Viktor never uses a proxy.
+   2. **Set up MailFarm** - pauses once until you paste a VoidCaptcha API key. Bundled MailFarm then creates its own dynv6 account and API key and provisions a live `*.dynv6.net` domain backed by a throwaway inboxes.com inbox.
+   3. **Create a 1min.ai account** - mints a fresh MailFarm address, signs up and verifies the account, and saves its API key for the Create tab.
+   4. **Create a Viktor account** - uses MailFarm and native Edge running off-screen (no visible window, taskbar button or tray popup). Always direct.
+   5. **Check saved accounts + start services** - validates 1min.ai keys, refreshes them only when broken, then starts or restarts the 1min.ai and Viktor services.
+4. Go back to **Chat**, pick a model and start typing; switch to **Create** for images, video and audio.
 
-Everything the app stores - `settings.json`, lane accounts, Edge profiles, logs and generated media - lives in `%LOCALAPPDATA%\freeclaude`. Delete that folder to remove the app and all of its data.
+You can close the control center while Setup is running; the host keeps working in the background and the button resumes where it left off.
 
-## What's new in 1.9.7
+## Screenshots
 
-- **APIModels is a full third lane.** The **APIModels** page creates an account end to end: a temporary mailbox, the six-digit verification step, the starter credit and an API key, all from the saved Proxy route. Keys are stored locally as `sk_` entries and the lane serves its own catalogue (Claude, GPT, Gemini, DeepSeek, Qwen and more) to the chat picker and the OpenAI-compatible endpoint.
-- **Keys that die rotate instead of breaking the chat.** On a `401`, `402` or `403` the bridge moves to the next saved key; a key that is out of credit is marked dead and skipped.
-- **Account housekeeping on both signup lanes.** GPTree and APIModels now share the same account row format with an **Automatically delete dead accounts** toggle, a sweep button and per-account delete.
-- **One proxy route, really.** Direct, the free proxy list, SimplyProxies and Custom now serve signup *and* chat for every lane, including the Turnstile fallback browser.
-- **Clearer control center.** The footer and Lanes panel now read "three lanes", the APIModels page shows route, signup state and lane state separately, and the model picker tags every family with the lane that serves it.
-- **Everything else you expect:** GPTree's Claude-family models with tools and a persona, the parked Infinall lane, MCP / HTTP / Python tool plugins, the OpenAI-compatible endpoint, editor one-click connections, the side browser, slash commands and the day/night theme.
+| Setup | Proxy (optional) |
+| --- | --- |
+| ![Setup](docs/assets/app-setup.jpg) | ![Proxy](docs/assets/app-proxy.jpg) |
+| **Viktor** | **1min.ai** |
+| ![Viktor](docs/assets/app-viktor.jpg) | ![1min.ai](docs/assets/app-onemin.jpg) |
+| **MailFarm** | **Create** |
+| ![MailFarm](docs/assets/app-mailfarm.jpg) | ![Create](docs/assets/app-create.jpg) |
 
-## Lanes
+The optional **Bright Data** page (1min.ai browser only): [`docs/assets/app-brightdata.jpg`](docs/assets/app-brightdata.jpg).
 
-| Lane | How you get it | What it gives you |
-| --- | --- | --- |
-| **GPTree** | Press create account on the **GPTree** page in the control center | Claude-family and other free models with streaming, tools and a desktop persona |
-| **APIModels** | Press create account on the **APIModels** page | The `api.apimodels.app` catalogue (Claude, GPT, Gemini, DeepSeek, Qwen and more) behind a locally stored API key |
-| **Infinall** | Listed, but parked in 1.9.7: its servers are down, so account creation and model selection are paused | Additional free models when Infinall is back online |
+## What's new in 2.0.0
 
-A lane only starts when you ask it to (or when its account already exists), and the model picker always shows what is live right now.
+- **Viktor is the only chat lane.** GPTree, APIModels, Infinall and the old Capriole lane were removed. Chat, tools, MCP servers, the side browser, the preset picker and saved Viktor logins all work through Viktor. 1min.ai is used only by the Create tab.
+- **Viktor signs up and runs without a proxy.** Signup uses bundled MailFarm addresses plus native Microsoft Edge running off-screen, and both signup and chat connect directly from this PC. The Proxy tab never touches Viktor.
+- **1min.ai Create studio.** Generate images, video and audio, with credit quotes, job history and a local media library. The 1min.ai lane creates accounts end to end through MailFarm.
+- **Bundled MailFarm.** Runs inside freeclaude on `127.0.0.1:8765`. On a clean install it registers its own dynv6 account, mints its API key from your VoidCaptcha key and provisions live `*.dynv6.net` domains with readable inboxes. No dynv6, Forward Email or MailFarm credentials are required from you, and no operator credentials ship with the app.
+- **Fresh-install Setup is unblocked.** A guided 5-step run where Direct is a valid route and a failing Crawlbase/Custom route switches back to Direct automatically.
+- **Optional Proxy and Bright Data.** The Proxy page (Direct, free Proxy list, Crawlbase, Custom) is optional and is used only for 1min.ai signups; Viktor never uses it. Bright Data is an optional 1min.ai-only browser and now uses only the zone username and password you enter yourself.
+- **Auto-create on low funds.** A fresh Viktor login is created automatically when every saved login runs out of funds (one at a time, with a cooldown). A fresh 1min.ai account is created when a picked Create model costs more than the best saved account can cover. Both can be toggled on their pages.
+- **Account housekeeping.** Delete individual 1min.ai or Viktor accounts, or remove dead ones in one click. Saved logins are validated in the background instead of being re-provisioned while healthy.
+- **Bundled runtimes, enforced.** The release contains Node.js, the Playwright driver with headless Chromium and all lane bridges. The build fails if `node.exe` cannot be bundled, and the packager refuses builds that miss bundled runtimes or contain saved accounts or credentials.
+- **Sanitized status report.** The Help page generates a status report with tokens, passwords, keys and raw emails removed.
 
-## Account creation and signup pipelines
+The complete list, including setup and network notes, is in the [release notes](source/v2.0.0/desktop/release/RELEASE_NOTES.txt).
 
-Account signup is part of the **GPTree** and **APIModels** lane pages - it is **not** the Create tab. Pressing create account runs the bundled Node scripts locally on your PC:
+## What is inside
 
-- **Disposable inbox** - both flows register with a public temp-mail provider and wait for the verification mail.
-- **Real browser, headless by default** - the pipelines include a browser harvest step for token minting and Turnstile challenges. They drive Microsoft Edge over the DevTools Protocol, with off-screen/visible fallbacks.
-- **GPTree pipeline** - the vendored `gp-signup` runner handles mailbox providers, an optional captcha backend (keys in `desktop/gptree/config.json`, empty by default), a browser harvest step and public free-proxy seed lists as a fallback.
-- **APIModels pipeline** - plain HTTP signup, plus a hidden-browser Turnstile fallback when the API answers `challenge_required`. A successful run confirms the starter credit and mints an `sk_` key.
-- **Proxy routing** - signup traffic follows the saved Proxy route; with **Direct** it uses this PC's connection.
-- **No shipped accounts** - no accounts, API keys, cookies or browser profiles are included in the exe or the source snapshot; everything is created locally and stored in `%LOCALAPPDATA%\freeclaude`.
+- **Chat** - streaming chat on Viktor through your saved Viktor accounts, with presets, attachments, conversation history, `/` commands and tool calls.
+- **Create** - images, video and audio through 1min.ai, with live credit quotes, balances and a local gallery.
+- **MailFarm** - the bundled catch-all mail relay behind `*.dynv6.net`: dynv6 account/API key management, domain provisioning, a readable inbox and live logs.
+- **Viktor** - end-to-end Viktor signup, saved-login validation, account deletion and low-funds auto-create.
+- **1min.ai** - end-to-end 1min.ai signup, key validation and refresh, account deletion and cost-based auto-create.
+- **Proxy** - optional shared route (Direct, free Proxy list, Crawlbase, Custom) and a repair action; never applied to Viktor.
+- **Bright Data** - optional remote Scraping Browser for 1min.ai only, with encrypted password storage and a live exit-IP test.
+- **Models and Tools** - model catalogue and helper tools (MCP servers, HTTP tools and Python plugins).
+- **Help** - sanitized status report, quick fixes and data/log folder shortcuts.
+- **Side browser** - a small in-app browser panel for pages you want open beside the chat.
 
-The full signup automation is in [`source/v1.9.7/desktop/`](source/v1.9.7/README.md) (`gptree/src/`, `apimodels/`, `infinall/`). `slashmodel/` is a legacy SlashModel bridge from an earlier lane: 1.9.7's host does not start it and it is not in the control-center lane list. The **Create** tab is a separate image/voice workspace, currently disabled with a Soon overlay.
+## Proxy and network
 
-## Proxy routes
+Keep the **Proxy** tab on **Direct**. If Viktor or 1min.ai refuses this PC's IP or rate-limits it, turn on **your own VPN in Windows** (or on your router) and keep the Proxy tab on Direct.
 
-One saved route serves **every** lane and the signup pipelines. Pick it on **Control center -> Proxy**:
+Crawlbase, the free Proxy list and Custom exits remain available, but a proxy is never required. Setup tests the route you picked and switches a failing Crawlbase/Custom route back to Direct with a warning while keeping your saved settings. **Viktor never uses any proxy**, and the Proxy tab is never applied to it. Bright Data is optional and only affects the 1min.ai browser.
 
-| Route | Needs | Notes |
-| --- | --- | --- |
-| **Direct** | nothing | Uses this PC's connection. Best for a first try. |
-| **Proxy list** | nothing | Shared public exits; free, but often busy. |
-| **SimplyProxies** | SimplyProxies account | TLS to `proxy.simplyproxies.com:6889`; exit IP rotates per session. |
-| **Custom** | your proxy | Username/password and optional TLS to the proxy. |
+Crawlbase is a proxy route only, never a model provider. If Crawlbase later refuses its token, the app deletes the dead token and asks for a new one.
 
-**Test route** sends a real request through the saved route and reports status, exit IP and latency. Passwords are encrypted with Windows DPAPI and never sent back to the UI.
+## Where your data lives
 
-## Tools, MCP and connections
+Runtime data lives outside the app folder in **`%LOCALAPPDATA%\freeclaude`**. Set `FREECLAUDE_DATA` to use another folder. A brand-new data folder starts clean: no accounts, no domains and no mail credentials.
 
-- **MCP servers** over stdio or streamable HTTP are added to the same tool list the model already uses.
-- **HTTP tools** and **Python plugins** (drop a plugin into `%LOCALAPPDATA%\freeclaude\plugins`) extend the model without touching the proxy lane.
-- **OpenAI-compatible endpoint** exposed on loopback (the exact base URL, e.g. `http://127.0.0.1:8799/v1`, is shown on the Connections page) lets other apps share the running lane.
-- **One-click setup** writes the provider config for **OpenCode**, **Continue** and **Aider** with a timestamped backup. **Cursor**, **Cline**, **Roo Code**, **Zed** and **Kilo Code** get copy-and-paste details.
+| Path | Contents |
+| --- | --- |
+| `settings.json` | App settings, optional proxy/Bright Data settings, encrypted secrets |
+| `onemin\onemin-accounts.json` | Saved 1min.ai accounts and API keys |
+| `viktor\viktor-accounts.json` | Saved Viktor logins |
+| `mailfarm\` | MailFarm state: `dynv6_account.json`, `fe_session.json`, `domains.json`, `settings.json` |
+| `host\` | Service logs and runtime state |
+| `chat\` | Chat uploads, attachment cache and chat-window profile |
+| `crawlbase\` | Crawlbase token automation state |
 
-## Under the hood
+Passwords and API secrets are protected with Windows DPAPI and are never returned to the page. Chat history is kept in the app window's own local storage. Deleting `%LOCALAPPDATA%\freeclaude` resets the app completely. Runtime data is never stored in the repository or the release zip.
 
-- **UI** - plain HTML, CSS and JavaScript served on loopback; no framework and no build step.
-- **Host** - a Python process that serves the chat UI, owns lanes, proxy settings and the host log on `http://127.0.0.1:8895`.
-- **Lanes** - bundled Node bridges (`GPTree`, `APIModels`, `Infinall`) with headless Edge for account creation and token minting.
-- **Signup automation** - bundled Node scripts with temp-mail clients, optional captcha handlers, headless Edge and public proxy seed lists; see [Account creation and signup pipelines](#account-creation-and-signup-pipelines).
-- **Packaging** - PyInstaller onedir build inside a .NET single-file launcher that carries the app as an appended payload.
-- **Source** - the 1.9.7 snapshot is in [`source/v1.9.7/`](source/v1.9.7/README.md). Earlier snapshots stay published exactly as they shipped: [`source/v1.9.6/`](source/v1.9.6/README.md) and [`source/v1.9.5/`](source/v1.9.5/README.md).
+Progress from a 1.9.x data folder is left in place; freeclaude 2.0.0 starts its new lane data alongside it.
 
+## Run from source (preview only)
+
+The UI is plain HTML, CSS and JavaScript. You can open `index.html` directly in a browser to preview it without the desktop host. Preview mode shows a **Preview data** badge, reports every lane as stopped and generates sample chat answers locally.
+
+The real app needs the desktop host and the bundled runtimes; use a release zip or build it yourself.
+
+## Build from source
+
+Building is only needed if you change the app. Build PC requirements: Windows, Python 3.14 with `pyinstaller` and the Python dependencies used by the host, plus Node.js on `PATH` (its `node.exe` is copied into the build; the build fails rather than shipping without it).
+
+```bat
+cd desktop
+build.cmd
 ```
-%LOCALAPPDATA%\freeclaude\
-├─ app\1.9.7\       extracted runtime (replaced on update)
-├─ settings.json    host settings (secrets DPAPI-encrypted)
-├─ gptree\          GPTree accounts and tokens
-├─ apimodels\       APIModels accounts and sk_ keys
-├─ media\           generated images and audio
-├─ host\            per-lane logs
-└─ host.log         host and lane log
+
+Output: `desktop\dist\freeclaude\freeclaude.exe` plus a self-contained `_internal` folder (UI, backend, Playwright driver and bundled headless Chromium, OpenCV, vendored MailFarm, lane bridges) and `node\node.exe`.
+
+Package the release zip and checksum (the version is read from `APP_VERSION` in `desktop\host.py`; current version **2.0.0**):
+
+```powershell
+cd desktop
+powershell -ExecutionPolicy Bypass -File package-release.ps1
 ```
 
-## FAQ
+That writes `dist\freeclaude-2.0.0-win64.zip` and `dist\SHA256SUMS.txt`. The packager refuses builds missing `node.exe`, the Playwright Chromium or the lane bridges, and refuses builds containing saved accounts, `dynv6_account.json`, `fe_session.json` or logs.
 
-**Is freeclaude really free?** Yes. The client costs nothing; you only create free accounts on the lanes you want to use.
+## Repository layout
 
-**Does it need Python, Node or a proxy?** No. Everything is bundled and Direct works out of the box. A proxy is optional and only helps when a lane rate-limits your IP.
+| Path | Purpose |
+| --- | --- |
+| `docs/assets/` | Screenshots used in this README |
+| `source/v2.0.0/` | Clean source snapshot for 2.0.0 |
+| `source/v1.9.5/` - `source/v1.9.7/` | Earlier source snapshots, kept unchanged |
+| `THIRD-PARTY-NOTICES.md` | Bundled and referenced third-party components |
+| `LICENSE` | GNU General Public License v3.0 |
 
-**Why does SmartScreen warn me?** The exe is not code-signed. Verify the SHA-256 from the release page before running it.
+Inside the snapshot:
 
-**Can I move my data?** Your data is already separate from the app in `%LOCALAPPDATA%\freeclaude`. Replacing the exe or updating the app leaves it untouched.
+| Path | Purpose |
+| --- | --- |
+| `index.html`, `app.js`, `launcher.js`, `mock.js`, `create.js`, `slash.js` and CSS | App shell, chat UI, Create studio, control center and preview mode |
+| `desktop/host.py` | Local host API, routes, optional proxy, Bright Data config, startup bootstrap |
+| `desktop/setup_flow.py` | Guided 5-step Setup flow |
+| `desktop/viktor_lane.py`, `desktop/viktor/` | Viktor signup lane and its bridge |
+| `desktop/onemin_lane.py`, `desktop/onemin_auto.py`, `desktop/onemin_media.py`, `desktop/onemin/` | 1min.ai accounts, auto-create, Create studio and bridge |
+| `desktop/mailfarm/`, `desktop/mailfarm_bundle.py` | Bundled MailFarm local API and relay |
+| `desktop/crawlbase_lane.py` | Optional Crawlbase Smart AI Proxy token automation |
+| `desktop/backend/` | Local chat server and tools |
+| `desktop/browser_agent/` | Side-browser service |
+| `desktop/build.cmd`, `desktop/bundle_browsers.py`, `desktop/package-release.ps1` | Build and release packaging |
 
-**Is APIModels free?** It is a paid API with a small trial balance. The $0.20 starter credit is normally granted once per person and IP, so sign up from **Direct** on a fresh address. Once a key runs out of credit it is marked dead and the lane moves to the next saved key.
+## Notes and troubleshooting
 
-**Is Capriole still included?** No. Capriole was removed from the product in 1.9.5, and the retired third-party signup and chat lane was removed in 1.9.6.
+- **MailFarm pauses for a VoidCaptcha key.** Create a key at <https://voidcaptcha.com/signup>, paste it on the MailFarm page (or let Setup ask for it), save it and run Setup again.
+- **Forward Email may greylist the first message** from a new domain for a few minutes; signup waits and retries automatically.
+- **Viktor refused signup or 1min.ai rate-limited this PC?** Turn on your own VPN in Windows and keep the Proxy tab on Direct. Crawlbase Smart AI Proxy can be refused by some sites and is never used for Viktor.
+- **Where are the logs?** `%LOCALAPPDATA%\freeclaude\host.log`, the per-service logs under `%LOCALAPPDATA%\freeclaude\host\`, or the **Help** page in the control center.
+- **How do I start over?** Close freeclaude, delete `%LOCALAPPDATA%\freeclaude`, and run it again.
 
-**Is freeclaude open source?** Yes. The 1.9.7 source snapshot is in [`source/v1.9.7/`](source/v1.9.7/README.md), with 1.9.6 and 1.9.5 kept under `source/` as shipped, and the project's own code is licensed under GPLv3. See [License](#license).
+## Third-party components and credits
 
-## Credits
+freeclaude bundles or references components under their own licenses: Python, PyInstaller, Node.js, Playwright with headless Chromium, OpenCV, NumPy, Pillow, requests, pydub, SpeechRecognition, cryptography, pywin32, PyYAML, psutil and protobuf/gRPC. See [`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md) for versions, locations and licenses.
 
-freeclaude's own code is GPLv3. It is built with and/or bundles these third-party components, which remain under their own licenses:
-
-- **Python 3.14** runtime (PSF License 2.0), packaged with **PyInstaller** (GPL-2.0 with the PyInstaller bootloader exception)
-- **Node.js 22** runtime (MIT) and **undici** 6.29.2 (MIT)
-- **open-claude-code** (`@ruvnet/open-claude-code` 2.1.4, MIT) - the terminal TUI, patched by the freeclaude adapter
-- **Claude Code CLI** (`@anthropic-ai/claude-code` 2.1.88 (c) Anthropic PBC, proprietary, used under Anthropic's terms) - included in the packaged terminal runtime only; **not** covered by freeclaude's GPLv3 license
-- **.NET 10 runtime** (MIT) inside the self-extracting launcher
-
-Full details, including the Anthropic brand/icon assets and the excluded vendored bundles, are in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+freeclaude is an independent, unofficial project. It is not affiliated with, endorsed by or sponsored by Anthropic, OpenAI, Google, Viktor, 1min.ai, Crawlbase, Bright Data, dynv6, Forward Email, inboxes.com, VoidCaptcha, Node.js, Microsoft or any other provider. Product names belong to their owners.
 
 ## License
 
-freeclaude's original source code is licensed under the **GNU General Public License v3.0 (GPLv3)**. You may redistribute it and/or modify it under those terms - see [LICENSE](LICENSE) for the full text.
-
-Third-party components bundled with the Windows release or referenced by the UI keep their own licenses and are **not** relicensed under the GPLv3: see [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md). In particular, the bundled Claude Code CLI is proprietary Anthropic software and the Claude name/logo assets belong to Anthropic PBC.
-
-## Disclaimer
-
-freeclaude is an independent, unofficial client. It is not affiliated with, endorsed by, or supported by Anthropic, OpenAI, Google, xAI, Infinall, GPTree, APIModels, SimplyProxies or any other model or service provider. Model and product names belong to their owners and are used only to describe compatibility. You are responsible for following the terms of the services you connect to. Use at your own risk.
+freeclaude's own source code is licensed under the **GNU General Public License v3.0**. See [`LICENSE`](LICENSE). Third-party components remain under their own licenses.
