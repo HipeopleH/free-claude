@@ -1,0 +1,16 @@
+# Runtime data, credentials and build outputs (never commit these)
+desktop/dist/
+desktop/build/
+desktop/release/*.exe
+desktop/onemin/seed/
+desktop/node/
+node/
+__pycache__/
+*.pyc
+*.pyo
+*.log
+*.jsonl
+settings.json
+dynv6_account.json
+fe_session.json
+domains.json
