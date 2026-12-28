@@ -16,11 +16,11 @@
 
 ---
 
-## freeclaude 2.0.0-fix
+## freeclaude 2.0.1-beta
 
 This is the **2.0** release line and almost everything changed since 1.9.x. The GPTree, APIModels, Infinall and old Capriole chat lanes are gone. **Viktor** is now the only chat lane, **1min.ai** powers the Create tab only, and **MailFarm** runs inside the app to create its own mail setup from scratch.
 
-**2.0.0-fix** repairs MailFarm domain provisioning: retries now resume the existing pending/errored `.dynv6.net` domain and its inbox instead of minting a new random domain every time, waits up to 300 seconds for slow dynv6 DNS, reports resolver state (SERVFAIL/NXDOMAIN), and adds a Retry button on the MailFarm page.
+**2.0.1-beta** fixes MailFarm address minting for 1min.ai and Viktor signups and stops a slow dynv6 key check from briefly reporting a saved VoidCaptcha key as missing. It also includes the **2.0.0-fix** work: retries resume the existing pending/errored `.dynv6.net` domain and inbox instead of minting a new random domain, wait up to 300 seconds for slow dynv6 DNS with resolver diagnostics, and offer Retry on the MailFarm page.
 
 Everything needed at run time ships inside the download: the Node.js runtime, the Playwright driver with headless Chromium, MailFarm's local API and all lane bridges. You do not install Node.js, Playwright, Selenium or MailFarm.
 
@@ -30,34 +30,34 @@ Grab the latest release from **[github.com/HipeopleH/free-claude/releases/latest
 
 | File | Size | What it is |
 | --- | --- | --- |
-| [`freeclaude-2.0.0-fix-win64.zip`](https://github.com/HipeopleH/free-claude/releases/download/v2.0.0-fix/freeclaude-2.0.0-fix-win64.zip) | 336.0 MB | The desktop app: Chat, Create, Setup and the control center. |
-| [`SHA256SUMS.txt`](https://github.com/HipeopleH/free-claude/releases/download/v2.0.0-fix/SHA256SUMS.txt) | 98 bytes | Checksum for the archive. |
+| [`freeclaude-2.0.1-beta-win64.zip`](https://github.com/HipeopleH/free-claude/releases/download/v2.0.1-beta/freeclaude-2.0.1-beta-win64.zip) | 336.0 MB | The desktop app: Chat, Create, Setup and the control center. |
+| [`SHA256SUMS.txt`](https://github.com/HipeopleH/free-claude/releases/download/v2.0.1-beta/SHA256SUMS.txt) | 99 bytes | Checksum for the archive. |
 
 SHA-256:
 
 ```text
-321E4AB0F7E7AB77143841B9DC63B4C4007D638F071E8CE710764729C4AEF584  freeclaude-2.0.0-fix-win64.zip
+852D3796E81AB6102D57D8844DDC069FAF055578B6A72BAB2CF63DDBAFC12009  freeclaude-2.0.1-beta-win64.zip
 ```
 
 Verify after downloading (PowerShell):
 
 ```powershell
-Get-FileHash .\freeclaude-2.0.0-fix-win64.zip -Algorithm SHA256
+Get-FileHash .\freeclaude-2.0.1-beta-win64.zip -Algorithm SHA256
 ```
 
-The full changelog is in [`RELEASE_NOTES.txt`](source/v2.0.0-fix/desktop/release/RELEASE_NOTES.txt) (also shipped as `RELEASE_NOTES.txt` beside `freeclaude.exe`). The matching source snapshot is [`source/v2.0.0-fix`](source/v2.0.0-fix). The previous [`v2.0.0`](https://github.com/HipeopleH/free-claude/releases/tag/v2.0.0) release and [`source/v2.0.0`](source/v2.0.0) snapshot stay online.
+The full changelog is in [`RELEASE_NOTES.txt`](source/v2.0.1-beta/desktop/release/RELEASE_NOTES.txt) (also shipped as `RELEASE_NOTES.txt` beside `freeclaude.exe`). The matching source snapshot is [`source/v2.0.1-beta`](source/v2.0.1-beta). The previous `v2.0.0-fix` and `v2.0.0` releases and snapshots stay online.
 
 ## Requirements
 
 - **Windows 10 or 11, 64-bit.**
 - **Microsoft Edge** installed (Viktor runs a native Edge window off-screen for signup).
 - An internet connection. A **VoidCaptcha** API key from <https://voidcaptcha.com/signup> is needed during Setup so MailFarm can register its own dynv6 account.
-- No installer. Unzip `freeclaude-2.0.0-fix-win64.zip` anywhere writable and run `freeclaude\freeclaude.exe`.
+- No installer. Unzip `freeclaude-2.0.1-beta-win64.zip` anywhere writable and run `freeclaude\freeclaude.exe`.
 - The build is unsigned, so Windows SmartScreen may show *"Windows protected your PC"*: choose **More info -> Run anyway**.
 
 ## Quick start
 
-1. Download and unzip `freeclaude-2.0.0-fix-win64.zip`.
+1. Download and unzip `freeclaude-2.0.1-beta-win64.zip`.
 2. Run `freeclaude\freeclaude.exe`. The chat window opens; the control center lives inside it (the **Setup** button in the sidebar).
 3. Open **Setup** and press **Set everything up**. Setup runs five steps in order and only does what is still missing:
    1. **Check the proxy route** - optional. Direct is the recommended default; a missing or failing Crawlbase/Custom route falls back to Direct with a warning. Viktor never uses a proxy.
@@ -81,7 +81,7 @@ You can close the control center while Setup is running; the host keeps working 
 
 The optional **Bright Data** page (1min.ai browser only): [`docs/assets/app-brightdata.jpg`](docs/assets/app-brightdata.jpg).
 
-## What's new in 2.0.0-fix
+## What's new in 2.0.1-beta
 
 - **Viktor is the only chat lane.** GPTree, APIModels, Infinall and the old Capriole lane were removed. Chat, tools, MCP servers, the side browser, the preset picker and saved Viktor logins all work through Viktor. 1min.ai is used only by the Create tab.
 - **Viktor signs up and runs without a proxy.** Signup uses bundled MailFarm addresses plus native Microsoft Edge running off-screen, and both signup and chat connect directly from this PC. The Proxy tab never touches Viktor.
@@ -92,10 +92,11 @@ The optional **Bright Data** page (1min.ai browser only): [`docs/assets/app-brig
 - **Auto-create on low funds.** A fresh Viktor login is created automatically when every saved login runs out of funds (one at a time, with a cooldown). A fresh 1min.ai account is created when a picked Create model costs more than the best saved account can cover. Both can be toggled on their pages.
 - **Account housekeeping.** Delete individual 1min.ai or Viktor accounts, or remove dead ones in one click. Saved logins are validated in the background instead of being re-provisioned while healthy.
 - **Bundled runtimes, enforced.** The release contains Node.js, the Playwright driver with headless Chromium and all lane bridges. The build fails if `node.exe` cannot be bundled, and the packager refuses builds that miss bundled runtimes or contain saved accounts or credentials.
+- **MailFarm address-minting fix (2.0.1-beta).** Address creation accepts the 2.0 MailFarm API's successful reply again, requires a live domain, and a slow or failed live dynv6 key check falls back to the cached local key state instead of hiding a saved VoidCaptcha key.
 - **MailFarm retry fix (2.0.0-fix).** A pending or errored MailFarm domain is resumed on retry instead of creating a new random domain, DNS waits up to 300 seconds with resolver diagnostics, and the MailFarm page offers Retry for domains still waiting on dynv6 DNS.
 - **Sanitized status report.** The Help page generates a status report with tokens, passwords, keys and raw emails removed.
 
-The complete list, including setup and network notes, is in the [release notes](source/v2.0.0-fix/desktop/release/RELEASE_NOTES.txt).
+The complete list, including setup and network notes, is in the [release notes](source/v2.0.1-beta/desktop/release/RELEASE_NOTES.txt).
 
 ## What is inside
 
@@ -134,7 +135,7 @@ Runtime data lives outside the app folder in **`%LOCALAPPDATA%\freeclaude`**. Se
 
 Passwords and API secrets are protected with Windows DPAPI and are never returned to the page. Chat history is kept in the app window's own local storage. Deleting `%LOCALAPPDATA%\freeclaude` resets the app completely. Runtime data is never stored in the repository or the release zip.
 
-Progress from a 1.9.x data folder is left in place; freeclaude 2.0.0-fix starts its new lane data alongside it.
+Progress from a 1.9.x data folder is left in place; freeclaude 2.0.1-beta starts its new lane data alongside it.
 
 ## Run from source (preview only)
 
@@ -153,21 +154,22 @@ build.cmd
 
 Output: `desktop\dist\freeclaude\freeclaude.exe` plus a self-contained `_internal` folder (UI, backend, Playwright driver and bundled headless Chromium, OpenCV, vendored MailFarm, lane bridges) and `node\node.exe`.
 
-Package the release zip and checksum (the version is read from `APP_VERSION` in `desktop\host.py`; current version **2.0.0-fix**):
+Package the release zip and checksum (the version is read from `APP_VERSION` in `desktop\host.py`; current version **2.0.1-beta**):
 
 ```powershell
 cd desktop
 powershell -ExecutionPolicy Bypass -File package-release.ps1
 ```
 
-That writes `dist\freeclaude-2.0.0-fix-win64.zip` and `dist\SHA256SUMS.txt`. The packager refuses builds missing `node.exe`, the Playwright Chromium or the lane bridges, and refuses builds containing saved accounts, `dynv6_account.json`, `fe_session.json` or logs.
+That writes `dist\freeclaude-2.0.1-beta-win64.zip` and `dist\SHA256SUMS.txt`. The packager refuses builds missing `node.exe`, the Playwright Chromium or the lane bridges, and refuses builds containing saved accounts, `dynv6_account.json`, `fe_session.json` or logs.
 
 ## Repository layout
 
 | Path | Purpose |
 | --- | --- |
 | `docs/assets/` | Screenshots used in this README |
-| `source/v2.0.0-fix/` | Clean source snapshot for 2.0.0-fix |
+| `source/v2.0.1-beta/` | Clean source snapshot for 2.0.1-beta |
+| `source/v2.0.0-fix/` | Clean source snapshot for 2.0.0-fix, kept unchanged |
 | `source/v2.0.0/` | Clean source snapshot for 2.0.0, kept unchanged |
 | `source/v1.9.5/` - `source/v1.9.7/` | Earlier source snapshots, kept unchanged |
 | `THIRD-PARTY-NOTICES.md` | Bundled and referenced third-party components |

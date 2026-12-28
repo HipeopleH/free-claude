@@ -1,14 +1,14 @@
 # Third-party notices
 
-freeclaude 2.0.0-fix - third-party components and credits.
+freeclaude 2.0.1-beta - third-party components and credits.
 
-freeclaude's own source code is licensed under the **GNU General Public License v3.0** (see [`LICENSE`](LICENSE)). The components listed below are either bundled with the Windows release (`freeclaude-2.0.0-fix-win64.zip`), vendored into the source tree, or referenced by the UI. They remain under their own licenses and are **not** relicensed by freeclaude's GPLv3 license.
+freeclaude's own source code is licensed under the **GNU General Public License v3.0** (see [`LICENSE`](LICENSE)). The components listed below are either bundled with the Windows release (`freeclaude-2.0.1-beta-win64.zip`), vendored into the source tree, or referenced by the UI. They remain under their own licenses and are **not** relicensed by freeclaude's GPLv3 license.
 
 This file is provided for attribution and license-compliance transparency. It is not legal advice; check each upstream project for the exact, binding license text.
 
 ## Bundled in the Windows release
 
-`freeclaude-2.0.0-fix-win64.zip` ships one self-contained app folder.
+`freeclaude-2.0.1-beta-win64.zip` ships one self-contained app folder.
 
 | Component | Version | Where in the release | License | Notes |
 | --- | --- | --- | --- | --- |
