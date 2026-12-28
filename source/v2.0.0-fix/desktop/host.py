@@ -2985,12 +2985,8 @@ class Host:
                         say("MailFarm: " + str(job.get("message") or job.get("progress") or "working on MailFarm..."))
                         time.sleep(2.0)
                         continue
-                    if str(job.get("status") or "") == "failed":
-                        raise RuntimeError(
-                            "MailFarm could not prepare a live domain: "
-                            + str(job.get("error") or job.get("message") or "unknown error")
-                            + " (the domain is kept in MailFarm; retrying reuses it)"
-                        )
+                    # A previous failed job is fine here: retry its pending zone
+                    # instead of raising before the retry has been posted.
                     # Another job may have just left a pending zone; reuse it.
                     waiting = resumable_domains(view)
                     if waiting and body.get("domain") != waiting[0]:

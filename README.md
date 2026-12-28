@@ -36,7 +36,7 @@ Grab the latest release from **[github.com/HipeopleH/free-claude/releases/latest
 SHA-256:
 
 ```text
-F740C5BD52DBDDA95EB37539A62AE130B0813963599F081D9D50465854A9B925  freeclaude-2.0.0-fix-win64.zip
+321E4AB0F7E7AB77143841B9DC63B4C4007D638F071E8CE710764729C4AEF584  freeclaude-2.0.0-fix-win64.zip
 ```
 
 Verify after downloading (PowerShell):
