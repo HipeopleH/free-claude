@@ -31,7 +31,7 @@ Grab the latest release from **[github.com/HipeopleH/free-claude/releases/latest
 | File | Size | What it is |
 | --- | --- | --- |
 | [`freeclaude-2.0.2-win64.zip`](https://github.com/HipeopleH/free-claude/releases/download/v2.0.2/freeclaude-2.0.2-win64.zip) | 336.0 MB | The desktop app: Chat, Create, Setup and the control center. |
-| [`SHA256SUMS.txt`](https://github.com/HipeopleH/free-claude/releases/download/v2.0.2/SHA256SUMS.txt) | 99 bytes | Checksum for the archive. |
+| [`SHA256SUMS.txt`](https://github.com/HipeopleH/free-claude/releases/download/v2.0.2/SHA256SUMS.txt) | 94 bytes | Checksum for the archive. |
 
 SHA-256:
 
