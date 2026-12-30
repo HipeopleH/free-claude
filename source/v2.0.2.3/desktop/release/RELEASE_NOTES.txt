@@ -1,0 +1,234 @@
+freeclaude 2.0.2.3
+=====================
+
+A local Windows desktop control center and chat client. Viktor is the chat
+lane and 1min.ai powers the Create tab (images, video and voice). Everything
+needed at run time ships inside the release zip: Node.js, the Playwright driver
+with its headless Chromium, and MailFarm's local API. No separate Node.js,
+Playwright, Selenium or MailFarm install is required.
+
+This is the 2.0.2.3 release. It makes bundled MailFarm ddnss-only and rotates
+to a fresh random ddnss domain when Viktor rejects an address as disposable.
+Everything from 2.0.2.2 (ddnss delivery and automatic ddnss account setup),
+2.0.2.1 (Viktor email-form recovery), 2.0.2, 2.0.1-beta, 2.0.0-fix and 2.0.0
+is included.
+
+Fixes in 2.0.2.3
+-------------------
+- **Viktor rotates domains on disposable-email rejection.** MailFarm addresses
+  now start on a randomly chosen ddnss root (including ddnss.eu, ddnss.de,
+  ddnss.org, ddnss.at and the other hosted ddnss suffixes) with a fresh random
+  label. If Viktor answers signup_refused, the current domain is excluded and
+  the run mints another random ddnss domain and tries again, up to
+  VIKTOR_DISPOSABLE_RETRIES extra domains (default 4). Minting a domain that
+  fails or collides also rotates instead of aborting the run.
+- **Bundled MailFarm is ddnss-only.** synced with the latest MailFarm core and
+  API, with DNSHE disabled in this build: settings saved with cc.cd, ccwu.cc,
+  bbroot.com or dynv6.net fall back to ddnss.eu, and only ddnss roots are
+  accepted or selectable. Existing *.dynv6.net registry zones remain readable.
+- **Random ddnss domains through the local API.** POST /api/v1/domains accepts
+  {"root": "random", "provider": "ddnss"} (plus roots, excludeRoots and
+  excludeDomains), picks a random supported root and 10-character label, and
+  rejects unavailable roots instead of silently falling back. GET
+  /api/v1/ddnss now also reports the ddnss suffixes.
+- **Setup and 1min.ai use fresh random ddnss domains.** Setup, the 1min.ai
+  signup flow and Viktor no longer reuse old live dynv6 domains; legacy
+  pending zones are ignored for new ddnss signups.
+- **MailFarm core refresh.** Bundled MailFarm now uses per-address inboxes and
+  alias records for new addresses, matching the standalone 1.2.0 core.
+
+freeclaude 2.0.2.2
+=====================
+
+A local Windows desktop control center and chat client. Viktor is the chat
+lane and 1min.ai powers the Create tab (images, video and voice). Everything
+needed at run time ships inside the release zip: Node.js, the Playwright driver
+with its headless Chromium, and MailFarm's local API. No separate Node.js,
+Playwright, Selenium or MailFarm install is required.
+
+This is the 2.0.2.2 release. It fixes signup verification codes never arriving
+for MailFarm addresses: dynv6's authoritative DNS stopped serving TXT records
+for new zones, so Forward Email rejected or dropped every message. MailFarm now
+provisions new domains on ddnss.eu instead. Everything from 2.0.2.1 (Viktor
+email-form recovery), 2.0.2, 2.0.1-beta, 2.0.0-fix and 2.0.0 is included.
+
+Fixes in 2.0.2.2
+-------------------
+- **Verification codes arrive again (Viktor and 1min.ai).** New MailFarm
+  domains are created as *.ddnss.eu hosts with Forward Email MX +
+  forward-email= TXT records. ddnss.eu passes both Viktor's and 1min.ai's
+  disposable-address checks and delivers their codes to inboxes.com. dynv6
+  remains supported for existing *.dynv6.net domains in the registry.
+- **Automatic ddnss account setup.** On a clean install MailFarm registers a
+  ddnss account by itself: it opens a temp-mail.io inbox, submits the ddnss
+  registration form in a headless browser, follows the e-mail confirmation
+  link, creates its domain account and saves the session in
+  ddnss_account.json. No VoidCaptcha key is needed for this flow; the
+  VoidCaptcha field stays optional for legacy dynv6 refreshes.
+- **Saved dynv6 base_suffix migrated.** Older settings.json files that saved
+  base_suffix=dynv6.net now fall back to ddnss.eu so new domains do not land
+  on the broken TXT path.
+- **inboxes.com HTTP 429 handled.** Mailbox create/read/delete calls honor
+  Retry-After with bounded retries instead of failing a signup run during a
+  rate-limit burst.
+- **MailFarm API and UI updated.** /api/v1/ddnss aliases are available beside
+  the historical /api/v1/dynv6 routes; the MailFarm and Setup pages describe
+  the ddnss account and *.ddnss.eu domains.
+
+freeclaude 2.0.2.1
+=====================
+
+A local Windows desktop control center and chat client. Viktor is the chat
+lane and 1min.ai powers the Create tab (images, video and voice). Everything
+needed at run time ships inside the release zip: Node.js, the Playwright driver
+with its headless Chromium, and MailFarm's local API. No separate Node.js,
+Playwright, Selenium or MailFarm install is required.
+
+This is the 2.0.2.1 release. It fixes Viktor signup failing with "Work email
+field missing on the signup page": the lane now dismisses consent overlays in
+more languages, retries "Continue with email" with actionability checks when
+a click is swallowed, waits longer for the email input, and finds email
+fields across languages and child frames. Everything from 2.0.2 (the Show
+thinking box, stronger freeclaude prompt, non-English signup fixes and
+resilient MailFarm), 2.0.1-beta, 2.0.0-fix and 2.0.0 is included.
+
+Fixes in 2.0.2.1
+-------------------
+- **Viktor email form recovery.** After clicking "Continue with email", the
+  signup lane waits longer for the email input and finds it by type,
+  autocomplete, inputmode or localized placeholder/aria-label, including
+  inside child frames. If a late consent layer or UI animation swallows the
+  click, it dismisses the overlay and retries the click with Playwright's
+  actionability checks, then falls back to a DOM click.
+- **More robust consent dismissal.** Consent buttons are recognized in more
+  languages, Escape is pressed, and additional CMP containers/iframes are
+  removed before retrying the signup step.
+
+Fixes in 2.0.2
+-------------------
+- **Thinking has its own box.** Viktor thinking rows now stream in the
+  reasoning channel and render in a separate collapsible "Show thinking" box
+  instead of being mixed into the visible answer.
+- **Stronger freeclaude prompt.** The prompt keeps the assistant identity as
+  freeclaude (never Viktor), forbids invented names such as Ava or Joseph,
+  keeps private planning out of the final answer, and explains MCP/local tool
+  and attachment text handling more clearly.
+- **Viktor signup works on non-English Windows.** Edge now launches with
+  English language flags and the signup picker also accepts localised button
+  labels, so a Polish (or other non-English) Windows install no longer fails
+  with "Signup picker never offered 'Continue with email'". Signup opens
+  app.viktor.com/signup directly instead of relying on the viktor.com CTA.
+- **Address minting no longer depends on dynv6 being reachable.** MailFarm
+  addresses are delivered by the live domain's catch-all inbox, so creating
+  an address makes no dynv6 API call and cannot fail with "network error
+  reaching dynv6.com" once the domain is live.
+- **Slow dynv6 key checks keep the saved key.** The live key check has a
+  shorter timeout, a network timeout is reported as unknown rather than
+  invalid, and Setup/1min.ai reuse a saved non-pending dynv6 key while dynv6
+  is unreachable instead of starting a full account login.
+
+Fixes in 2.0.1-beta
+-------------------
+- **MailFarm address minting works again.** The local API now marks a
+  successful POST /api/v1/addresses reply with ok: true, and freeclaude's
+  MailFarm client accepts any 2xx reply unless it explicitly says ok: false.
+  Address creation also requires the domain to be live and reports a clear
+  error while a domain is still waiting for DNS.
+- **Saved VoidCaptcha key no longer flashes as missing.** When the live
+  dynv6 key check is slow or fails, the client falls back to the cached local
+  key state instead of marking dynv6/VoidCaptcha unavailable, and retries the
+  live check shortly.
+
+Fixes in 2.0.0-fix
+------------------
+- **MailFarm retries reuse the same domain and address.** Setup, the 1min.ai
+  lane, the Viktor lane and the MailFarm page used to generate a brand-new
+  random dynv6 label on every retry, orphaning the previous zone and inbox.
+  A pending or errored domain is now resumed instead: its dynv6 zone, inbox
+  and remote address are kept.
+- **Slow dynv6 DNS is handled properly.** DNS waiting now lasts up to 300
+  seconds instead of 120, and retries re-publish the same MX/TXT records
+  idempotently before checking public DNS again. Progress and timeout errors
+  report resolver state (SERVFAIL, NXDOMAIN or records not visible yet) so a
+  propagating zone is not mistaken for a broken one.
+- **MailFarm page retry/verify.** Pending and errored domains stay visible
+  with their last error and a Retry button. The local API adds
+  POST /api/v1/domains/verify for pending, errored and live domains, and
+  POST /api/v1/domains with an existing pending/errored name resumes it
+  instead of returning 409.
+
+This is the first 2.0 release. Almost everything changed since the public
+1.9.x releases. If you are upgrading from 1.9.x, read the whole list below.
+
+Highlights since 1.9.x
+----------------------
+- **Viktor replaces the old chat lanes.** GPTree, APIModels, Infinall and the
+  old Capriole lane are gone. Viktor is the only chat lane, and 1min.ai is
+  used only by the Create tab. Chat, tools, MCP servers, the side browser, the
+  preset picker and the OpenAI-compatible endpoint all work through Viktor.
+- **Viktor signs up and runs without a proxy.** Its signup uses bundled
+  MailFarm addresses and native Microsoft Edge running off-screen (no visible
+  window, taskbar button or tray popup), and both signup and chat connect
+  directly from this PC. The Proxy tab never touches Viktor, so a broken
+  Crawlbase or custom proxy cannot block Viktor signup.
+- **1min.ai Create studio is live.** Generate images, video and audio from
+  1min.ai models, with credit quotes, job history and a local media library.
+  The bundled 1min.ai lane creates accounts end to end using MailFarm.
+- **Bundled MailFarm does the mailbox work.** It runs inside freeclaude on
+  127.0.0.1:8765. On a clean install it registers its own dynv6 account, mints
+  its API key with the VoidCaptcha key you save, and provisions live
+  *.dynv6.net domains with readable inboxes. No dynv6, Forward Email or
+  MailFarm credentials are required from you, and no operator credentials ship
+  with the app.
+- **Fresh-install Setup is unblocked.** Setup is a guided 5-step run:
+  1. check the optional proxy route,
+  2. set up MailFarm (pauses once for a VoidCaptcha API key),
+  3. create a 1min.ai account,
+  4. create a Viktor account,
+  5. check saved accounts and start services.
+  Direct is a valid proxy route. A missing or failing Crawlbase/Custom route
+  is switched back to Direct automatically with a warning while the saved
+  settings stay in place.
+- **Proxy page is optional, not required.** Direct, the free Proxy list,
+  Crawlbase and Custom remain available for the 1min.ai signup browser;
+  Viktor never uses any of them. Direct plus your own VPN in Windows is the
+  recommended setup. Bright Data stays an optional 1min.ai-only browser, and
+  now uses only the zone username and password you enter yourself.
+- **Auto-create on low funds.** When every saved Viktor login runs out of
+  funds, a fresh Viktor account is created automatically (one signup at a
+  time, with a cooldown). When a picked 1min.ai Create model costs more than
+  the best saved account can cover, a fresh 1min.ai account is created and
+  promoted to the front of the key pool. Both can be toggled on their pages.
+- **Account housekeeping.** Delete individual 1min.ai or Viktor accounts, or
+  remove dead ones in one click. Saved logins are validated in the background
+  on startup rather than re-provisioned while healthy.
+- **Everything is bundled.** The release folder contains node.exe, the
+  Playwright driver and headless Chromium, bundled MailFarm, the chat backend
+  and lane bridges. The build fails if node.exe cannot be bundled, and the
+  packager refuses a build missing bundled runtimes or containing saved
+  accounts or dynv6/Forward Email credentials.
+- **Cleaner updates and troubleshooting.** The Help page generates a
+  sanitized status report (no tokens, passwords, keys or raw emails), and
+  startup errors are logged under %LOCALAPPDATA%\freeclaude\host.log.
+
+Setup notes
+-----------
+- Unzip freeclaude-2.0.2-win64.zip and run freeclaude\freeclaude.exe (or use
+  Start freeclaude.cmd from a source checkout). There is no installer.
+  Windows 10 or 11, 64-bit, with Microsoft Edge installed.
+- data, accounts, logs and settings live in %LOCALAPPDATA%\freeclaude unless
+  FREECLAUDE_DATA is set. Your existing 1.9.x data folder is left in place;
+  freeclaude 2.0.2 uses the same parent folder and creates its own lane data.
+- Setup pauses at MailFarm until you paste a VoidCaptcha API key from
+  https://voidcaptcha.com/signup. Nothing else is required from the operator.
+- 1min.ai account records live in onemin\onemin-accounts.json and Viktor
+  logins in viktor\viktor-accounts.json inside the data directory. Secrets are
+  protected with Windows DPAPI and are never returned to the page.
+- Forward Email may greylist the first message from a new domain for a few
+  minutes; signup waits and retries automatically.
+- If Viktor signup is refused or 1min.ai rate-limits this PC, turn on your own
+  VPN in Windows and keep the Proxy tab on Direct. Crawlbase Smart AI Proxy can
+  refuse some sites with 403 Account blocked and is never used for Viktor.
+- The app is an independent, unofficial client and is not affiliated with
+  Anthropic, OpenAI, Viktor, 1min.ai, Crawlbase, Bright Data, dynv6, Forward
+  Email or inboxes.com.
