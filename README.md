@@ -16,11 +16,13 @@
 
 ---
 
-## freeclaude 2.0.2.6
+## freeclaude 2.0.2.7
 
 This is the **2.0** release line and almost everything changed since 1.9.x. The GPTree, APIModels, Infinall and old Capriole chat lanes are gone. **Viktor** is now the only chat lane, **1min.ai** powers the Create tab only, and **MailFarm** runs inside the app to create its own mail setup from scratch.
 
-**2.0.2.6** fixes Viktor signup codes going missing: after minting a fresh ddnss domain, freeclaude now uses that domain's existing catch-all address (e.g. `label@label.myddns.de`) instead of `/api/v1/addresses` minting a second address, a dedicated inboxes.com mailbox, and an extra `forward-email=local:dest` alias. In 2.0.2.5 the second inbox could land on a provider Forward Email didn't deliver to (`replyloop.com`), so the code sat in the domain's primary inbox unseen while the standalone MailFarm showed the same domain receiving mail. It includes everything from **2.0.2.5**, **2.0.2.4**, **2.0.2.3**, **2.0.2.2**, **2.0.2.1**, **2.0.2**, **2.0.1-beta**, **2.0.0-fix** and **2.0.0**.
+**2.0.2.7** fixes two blockers found while verifying the Viktor signup fix: MailFarm now rotates to a fresh ddnss account automatically when the free 5-host limit is reached (standalone `MailFarm.exe` rebuilt and bundled copy updated), and the accidentally dropped `_live_domains()` helper is restored so address reuse works again. Fresh random domains now prefer `myddnss.de` by default (override with `VIKTOR_DDNSS_ROOTS`). It includes everything from **2.0.2.6** (Viktor signup uses the domain's primary catch-all address so codes arrive), **2.0.2.5**, **2.0.2.4**, **2.0.2.3**, **2.0.2.2**, **2.0.2.1**, **2.0.2**, **2.0.1-beta**, **2.0.0-fix** and **2.0.0**.
+
+**2.0.2.6** fixed Viktor signup codes going missing: after minting a fresh ddnss domain, freeclaude now uses that domain's existing catch-all address (e.g. `label@label.myddns.de`) instead of `/api/v1/addresses` minting a second address, a dedicated inboxes.com mailbox, and an extra `forward-email=local:dest` alias. In 2.0.2.5 the second inbox could land on a provider Forward Email didn't deliver to (`replyloop.com`), so the code sat in the domain's primary inbox unseen while the standalone MailFarm showed the same domain receiving mail.
 
 **2.0.2.5** made every MailFarm build ddnss-only — DNSHE roots (`cc.cd`, `ccwu.cc`, `bbroot.com`) are disabled in both the bundled MailFarm and the standalone MailFarm app, saved DNSHE/dynv6 suffixes migrate to `ddnss.eu`, and the root picker only lists ddnss suffixes. It also speeds up Viktor signup: the carousel Continue button is spammed as soon as it is clickable, the post-code wait drops from 12s to 1.5s (`VIKTOR_OTP_ENTRY_DELAY_MS` still overrides), typing/click delays are much shorter, and MailFarm domain/inbox polling is 3-5x faster. It includes everything from **2.0.2.4**, **2.0.2.3**, **2.0.2.2**, **2.0.2.1**, **2.0.2**, **2.0.1-beta**, **2.0.0-fix** and **2.0.0**.
 
@@ -38,34 +40,34 @@ Grab the latest release from **[github.com/HipeopleH/free-claude/releases/latest
 
 | File | Size | What it is |
 | --- | --- | --- |
-| [`freeclaude-2.0.2.6-win64.zip`](https://github.com/HipeopleH/free-claude/releases/download/v2.0.2.6/freeclaude-2.0.2.6-win64.zip) | 388.1 MB | The desktop app: Chat, Create, Setup and the control center. |
-| [`SHA256SUMS.txt`](https://github.com/HipeopleH/free-claude/releases/download/v2.0.2.6/SHA256SUMS.txt) | 96 bytes | Checksum for the archive. |
+| [`freeclaude-2.0.2.7-win64.zip`](https://github.com/HipeopleH/free-claude/releases/download/v2.0.2.7/freeclaude-2.0.2.7-win64.zip) | 388.1 MB | The desktop app: Chat, Create, Setup and the control center. |
+| [`SHA256SUMS.txt`](https://github.com/HipeopleH/free-claude/releases/download/v2.0.2.7/SHA256SUMS.txt) | 96 bytes | Checksum for the archive. |
 
 SHA-256:
 
 ```text
-B673E7E2E5D2D42F535E43F13CD78389E05D54E14982E4D437EE2CAF79C0A69B  freeclaude-2.0.2.6-win64.zip
+EF47ADE30236EEA8AE7C19B7FD7207E48F88D084BF0130E8454FA451AB3024F3  freeclaude-2.0.2.7-win64.zip
 ```
 
 Verify after downloading (PowerShell):
 
 ```powershell
-Get-FileHash .\freeclaude-2.0.2.6-win64.zip -Algorithm SHA256
+Get-FileHash .\freeclaude-2.0.2.7-win64.zip -Algorithm SHA256
 ```
 
-The full changelog is in [`RELEASE_NOTES.txt`](source/v2.0.2.6/desktop/release/RELEASE_NOTES.txt) (also shipped as `RELEASE_NOTES.txt` beside `freeclaude.exe`). The matching source snapshot is [`source/v2.0.2.6`](source/v2.0.2.6). The previous `v2.0.2.5`, `v2.0.2.4`, `v2.0.2.3`, `v2.0.2.2`, `v2.0.2.1`, `v2.0.2`, `v2.0.2-beta`, `v2.0.1-beta`, `v2.0.0-fix` and `v2.0.0` releases and snapshots stay online.
+The full changelog is in [`RELEASE_NOTES.txt`](source/v2.0.2.7/desktop/release/RELEASE_NOTES.txt) (also shipped as `RELEASE_NOTES.txt` beside `freeclaude.exe`). The matching source snapshot is [`source/v2.0.2.7`](source/v2.0.2.7). The previous `v2.0.2.6`, `v2.0.2.5`, `v2.0.2.4`, `v2.0.2.3`, `v2.0.2.2`, `v2.0.2.1`, `v2.0.2`, `v2.0.2-beta`, `v2.0.1-beta`, `v2.0.0-fix` and `v2.0.0` releases and snapshots stay online.
 
 ## Requirements
 
 - **Windows 10 or 11, 64-bit.**
 - **Microsoft Edge** installed (Viktor runs a native Edge window off-screen for signup).
 - An internet connection. No API key or captcha key is required; MailFarm registers its own ddnss account automatically.
-- No installer. Unzip `freeclaude-2.0.2.6-win64.zip` anywhere writable and run `freeclaude\freeclaude.exe`.
+- No installer. Unzip `freeclaude-2.0.2.7-win64.zip` anywhere writable and run `freeclaude\freeclaude.exe`.
 - The build is unsigned, so Windows SmartScreen may show *"Windows protected your PC"*: choose **More info -> Run anyway**.
 
 ## Quick start
 
-1. Download and unzip `freeclaude-2.0.2.6-win64.zip`.
+1. Download and unzip `freeclaude-2.0.2.7-win64.zip`.
 2. Run `freeclaude\freeclaude.exe`. The chat window opens; the control center lives inside it (the **Setup** button in the sidebar).
 3. Open **Setup** and press **Set everything up**. Setup runs five steps in order and only does what is still missing:
    1. **Check the proxy route** - optional. Direct is the recommended default; a missing or failing Crawlbase/Custom route falls back to Direct with a warning. Viktor never uses a proxy.
@@ -89,8 +91,11 @@ You can close the control center while Setup is running; the host keeps working 
 
 The optional **Bright Data** page (1min.ai browser only): [`docs/assets/app-brightdata.jpg`](docs/assets/app-brightdata.jpg).
 
-## What's new in 2.0.2.6
+## What's new in 2.0.2.7
 
+- **ddnss host-limit recovery (2.0.2.7).** A free ddnss account only holds five hosts. When a new domain hit `HTTP 422 host_limit_reached`, every retry failed before Viktor even opened the browser. MailFarm now registers a fresh ddnss account automatically and creates the domain there; the standalone `MailFarm.exe` was rebuilt with the same fix.
+- **Live-domain lookup restored (2.0.2.7).** `_live_domains()` was accidentally removed in 2.0.2.3 while callers still used it, breaking address reuse with `'Viktor' object has no attribute '_live_domains'`. Newest live readable domains are selected again.
+- **Fresh domains prefer `myddnss.de` (2.0.2.7).** Override with `VIKTOR_DDNSS_ROOTS` if you want another root. Viktor verify refusals now log the HTTP status/retry hint, and `VIKTOR_OTP_TYPE_DELAY_MS` can tune OTP typing speed. **Note:** Viktor may still return `signup_refused` for a risky exit IP (for example after several signups or on a flagged VPN exit); switching VPN servers or retrying later resolves that while the code itself arrives in MailFarm.
 - **Viktor signup codes arrive again (2.0.2.6).** freeclaude now signs Viktor up with the newly minted domain's existing catch-all address (the same `label@label.myddns.de` address the standalone MailFarm shows) instead of adding a second address, a dedicated inboxes.com mailbox, and a per-address `forward-email=` alias. That second inbox could land on a provider Forward Email didn't deliver to, so the code never reached MailFarm even though the domain's primary inbox was fine.
 - **DNSHE is gone from every MailFarm build (2.0.2.5).** The standalone MailFarm app and the bundled core both refuse DNSHE roots (`cc.cd`, `ccwu.cc`, `bbroot.com`). New domains always use a ddnss suffix, random auto-minting picks a random ddnss root, saved DNSHE/dynv6 base suffixes migrate to `ddnss.eu`, and the DNSHE account UI is removed. This stops `*.cc.cd` domains from being created when freeclaude attaches to a standalone MailFarm on port 8765.
 - **Viktor signup is faster (2.0.2.5).** The intro carousel Continue button is clicked as soon as it is clickable with no dead pauses, the post-code wait defaults to 1.5s instead of 12s (`VIKTOR_OTP_ENTRY_DELAY_MS` / `otpDelayMs` can override it), typing and click delays are shortened, MailFarm domain/inbox polling runs 3-5x faster, and the signup no longer waits 2.5s after landing before reading cookies.
@@ -118,7 +123,7 @@ The optional **Bright Data** page (1min.ai browser only): [`docs/assets/app-brig
 - **MailFarm retry fix (2.0.0-fix).** A pending or errored MailFarm domain is resumed on retry instead of creating a new random domain, DNS waits up to 300 seconds with resolver diagnostics, and the MailFarm page offers Retry for domains still waiting on dynv6 DNS.
 - **Sanitized status report.** The Help page generates a status report with tokens, passwords, keys and raw emails removed.
 
-The complete list, including setup and network notes, is in the [release notes](source/v2.0.2.6/desktop/release/RELEASE_NOTES.txt).
+The complete list, including setup and network notes, is in the [release notes](source/v2.0.2.7/desktop/release/RELEASE_NOTES.txt).
 
 ## What is inside
 
@@ -157,7 +162,7 @@ Runtime data lives outside the app folder in **`%LOCALAPPDATA%\freeclaude`**. Se
 
 Passwords and API secrets are protected with Windows DPAPI and are never returned to the page. Chat history is kept in the app window's own local storage. Deleting `%LOCALAPPDATA%\freeclaude` resets the app completely. Runtime data is never stored in the repository or the release zip.
 
-Progress from a 1.9.x data folder is left in place; freeclaude 2.0.2.6 starts its new lane data alongside it.
+Progress from a 1.9.x data folder is left in place; freeclaude 2.0.2.7 starts its new lane data alongside it.
 
 ## Run from source (preview only)
 
@@ -176,20 +181,21 @@ build.cmd
 
 Output: `desktop\dist\freeclaude\freeclaude.exe` plus a self-contained `_internal` folder (UI, backend, Playwright driver and bundled headless Chromium, OpenCV, vendored MailFarm, lane bridges) and `node\node.exe`.
 
-Package the release zip and checksum (the version is read from `APP_VERSION` in `desktop\host.py`; current version **2.0.2.6**):
+Package the release zip and checksum (the version is read from `APP_VERSION` in `desktop\host.py`; current version **2.0.2.7**):
 
 ```powershell
 cd desktop
 powershell -ExecutionPolicy Bypass -File package-release.ps1
 ```
 
-That writes `dist\freeclaude-2.0.2.6-win64.zip` and `dist\SHA256SUMS.txt`. The packager refuses builds missing `node.exe`, the Playwright Chromium or the lane bridges, and refuses builds containing saved accounts, `ddnss_account.json`, `dynv6_account.json`, `fe_session.json` or logs.
+That writes `dist\freeclaude-2.0.2.7-win64.zip` and `dist\SHA256SUMS.txt`. The packager refuses builds missing `node.exe`, the Playwright Chromium or the lane bridges, and refuses builds containing saved accounts, `ddnss_account.json`, `dynv6_account.json`, `fe_session.json` or logs.
 
 ## Repository layout
 
 | Path | Purpose |
 | --- | --- |
 | `docs/assets/` | Screenshots used in this README |
+| `source/v2.0.2.7/` | Clean source snapshot for 2.0.2.7 |
 | `source/v2.0.2.6/` | Clean source snapshot for 2.0.2.6 |
 | `source/v2.0.2.5/` | Clean source snapshot for 2.0.2.5 |
 | `source/v2.0.2.4/` | Clean source snapshot for 2.0.2.4 |
