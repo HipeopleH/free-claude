@@ -1,14 +1,14 @@
 # Third-party notices
 
-freeclaude 2.0.2.1 - third-party components and credits.
+freeclaude 2.0.2.2 - third-party components and credits.
 
-freeclaude's own source code is licensed under the **GNU General Public License v3.0** (see [`LICENSE`](LICENSE)). The components listed below are either bundled with the Windows release (`freeclaude-2.0.2.1-win64.zip`), vendored into the source tree, or referenced by the UI. They remain under their own licenses and are **not** relicensed by freeclaude's GPLv3 license.
+freeclaude's own source code is licensed under the **GNU General Public License v3.0** (see [`LICENSE`](LICENSE)). The components listed below are either bundled with the Windows release (`freeclaude-2.0.2.2-win64.zip`), vendored into the source tree, or referenced by the UI. They remain under their own licenses and are **not** relicensed by freeclaude's GPLv3 license.
 
 This file is provided for attribution and license-compliance transparency. It is not legal advice; check each upstream project for the exact, binding license text.
 
 ## Bundled in the Windows release
 
-`freeclaude-2.0.2.1-win64.zip` ships one self-contained app folder.
+`freeclaude-2.0.2.2-win64.zip` ships one self-contained app folder.
 
 | Component | Version | Where in the release | License | Notes |
 | --- | --- | --- | --- | --- |
@@ -18,7 +18,7 @@ This file is provided for attribution and license-compliance transparency. It is
 | **Playwright** (Python package and Node driver) | 1.62.0 | `_internal\playwright`, `_internal\playwright-1.62.0.dist-info` | Apache-2.0 | <https://playwright.dev/> |
 | **Chromium Headless Shell** (Google Chrome for Testing) | 151.0.7922.34, Playwright build 1234 | `_internal\playwright\driver\package\.local-browsers\chromium_headless_shell-1234\chrome-headless-shell-win64\` | BSD-3-Clause plus third-party licenses | Full text in `LICENSE.headless_shell` beside the executable. <https://www.chromium.org/> |
 | **Patchright** | 1.64.4 | `_internal\patchright` | Apache-2.0 | Undetected Playwright driver used by the reCAPTCHA helper. <https://github.com/Kaliiiiiiiiii-Vinyzu/patchright-python> |
-| **playwright-recaptcha** | 0.5.1 | bundled Python modules under `_internal` | MIT | Used by the MailFarm dynv6 signup helper. |
+| **playwright-recaptcha** | 0.5.1 | bundled Python modules under `_internal` | MIT | Used by the MailFarm legacy dynv6 signup helper. |
 | **OpenCV** (`opencv-python-headless`, `opencv-python`) | 5.0.0.93 | `_internal\cv2` | Apache-2.0 | Used by the slider puzzle solver. <https://opencv.org/> |
 | **NumPy** | 2.5.4 | `_internal\numpy`, `_internal\numpy.libs` | BSD-3-Clause and bundled component licenses | <https://numpy.org/> |
 | **Pillow** | 13.0.0 | `_internal\PIL` | MIT-CMU | <https://python-pillow.org/> |

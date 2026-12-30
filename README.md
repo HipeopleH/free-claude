@@ -16,11 +16,11 @@
 
 ---
 
-## freeclaude 2.0.2.1
+## freeclaude 2.0.2.2
 
 This is the **2.0** release line and almost everything changed since 1.9.x. The GPTree, APIModels, Infinall and old Capriole chat lanes are gone. **Viktor** is now the only chat lane, **1min.ai** powers the Create tab only, and **MailFarm** runs inside the app to create its own mail setup from scratch.
 
-**2.0.2.1** makes Viktor signup recover when the email form loads late or a consent layer swallows the "Continue with email" click: it dismisses overlays in more languages, retries the click with full actionability checks, waits longer for the email input, and finds the field even when it is inside a child frame. It includes everything from **2.0.2** (the collapsible "Show thinking" box, stronger freeclaude prompt, non-English signup fixes and resilient MailFarm), **2.0.1-beta**, **2.0.0-fix** and **2.0.0**.
+**2.0.2.2** fixes signup verification codes never arriving for MailFarm addresses. dynv6's authoritative DNS stopped serving TXT records for new zones, so Forward Email dropped every message. MailFarm now provisions new domains on **ddnss.eu** (accepted by both Viktor and 1min.ai) and automatically creates its own ddnss account through a headless browser with no VoidCaptcha key required. It includes everything from **2.0.2.1** (Viktor email-form recovery), **2.0.2**, **2.0.1-beta**, **2.0.0-fix** and **2.0.0**.
 
 Everything needed at run time ships inside the download: the Node.js runtime, the Playwright driver with headless Chromium, MailFarm's local API and all lane bridges. You do not install Node.js, Playwright, Selenium or MailFarm.
 
@@ -30,38 +30,38 @@ Grab the latest release from **[github.com/HipeopleH/free-claude/releases/latest
 
 | File | Size | What it is |
 | --- | --- | --- |
-| [`freeclaude-2.0.2.1-win64.zip`](https://github.com/HipeopleH/free-claude/releases/download/v2.0.2.1/freeclaude-2.0.2.1-win64.zip) | 336.0 MB | The desktop app: Chat, Create, Setup and the control center. |
-| [`SHA256SUMS.txt`](https://github.com/HipeopleH/free-claude/releases/download/v2.0.2.1/SHA256SUMS.txt) | 96 bytes | Checksum for the archive. |
+| [`freeclaude-2.0.2.2-win64.zip`](https://github.com/HipeopleH/free-claude/releases/download/v2.0.2.2/freeclaude-2.0.2.2-win64.zip) | 336.0 MB | The desktop app: Chat, Create, Setup and the control center. |
+| [`SHA256SUMS.txt`](https://github.com/HipeopleH/free-claude/releases/download/v2.0.2.2/SHA256SUMS.txt) | 96 bytes | Checksum for the archive. |
 
 SHA-256:
 
 ```text
-5329CB59E061C2C9819A11A554080738E66C3A5640404B8767FFB3DB822B3D20  freeclaude-2.0.2.1-win64.zip
+B206170A8D9FD02F65D372651211B9AF36F46ED89237F16765C16C9C2925EE7A  freeclaude-2.0.2.2-win64.zip
 ```
 
 Verify after downloading (PowerShell):
 
 ```powershell
-Get-FileHash .\freeclaude-2.0.2.1-win64.zip -Algorithm SHA256
+Get-FileHash .\freeclaude-2.0.2.2-win64.zip -Algorithm SHA256
 ```
 
-The full changelog is in [`RELEASE_NOTES.txt`](source/v2.0.2.1/desktop/release/RELEASE_NOTES.txt) (also shipped as `RELEASE_NOTES.txt` beside `freeclaude.exe`). The matching source snapshot is [`source/v2.0.2.1`](source/v2.0.2.1). The previous `v2.0.2`, `v2.0.2-beta`, `v2.0.1-beta`, `v2.0.0-fix` and `v2.0.0` releases and snapshots stay online.
+The full changelog is in [`RELEASE_NOTES.txt`](source/v2.0.2.2/desktop/release/RELEASE_NOTES.txt) (also shipped as `RELEASE_NOTES.txt` beside `freeclaude.exe`). The matching source snapshot is [`source/v2.0.2.2`](source/v2.0.2.2). The previous `v2.0.2.1`, `v2.0.2`, `v2.0.2-beta`, `v2.0.1-beta`, `v2.0.0-fix` and `v2.0.0` releases and snapshots stay online.
 
 ## Requirements
 
 - **Windows 10 or 11, 64-bit.**
 - **Microsoft Edge** installed (Viktor runs a native Edge window off-screen for signup).
-- An internet connection. A **VoidCaptcha** API key from <https://voidcaptcha.com/signup> is needed during Setup so MailFarm can register its own dynv6 account.
-- No installer. Unzip `freeclaude-2.0.2.1-win64.zip` anywhere writable and run `freeclaude\freeclaude.exe`.
+- An internet connection. No API key or captcha key is required; MailFarm registers its own ddnss account automatically.
+- No installer. Unzip `freeclaude-2.0.2.2-win64.zip` anywhere writable and run `freeclaude\freeclaude.exe`.
 - The build is unsigned, so Windows SmartScreen may show *"Windows protected your PC"*: choose **More info -> Run anyway**.
 
 ## Quick start
 
-1. Download and unzip `freeclaude-2.0.2.1-win64.zip`.
+1. Download and unzip `freeclaude-2.0.2.2-win64.zip`.
 2. Run `freeclaude\freeclaude.exe`. The chat window opens; the control center lives inside it (the **Setup** button in the sidebar).
 3. Open **Setup** and press **Set everything up**. Setup runs five steps in order and only does what is still missing:
    1. **Check the proxy route** - optional. Direct is the recommended default; a missing or failing Crawlbase/Custom route falls back to Direct with a warning. Viktor never uses a proxy.
-   2. **Set up MailFarm** - pauses once until you paste a VoidCaptcha API key. Bundled MailFarm then creates its own dynv6 account and API key and provisions a live `*.dynv6.net` domain backed by a throwaway inboxes.com inbox.
+   2. **Set up MailFarm** - automatic. Bundled MailFarm creates its own ddnss account (headless-browser signup on a temp-mail.io inbox), provisions a live `*.ddnss.eu` domain backed by a throwaway inboxes.com inbox, and needs no VoidCaptcha key.
    3. **Create a 1min.ai account** - mints a fresh MailFarm address, signs up and verifies the account, and saves its API key for the Create tab.
    4. **Create a Viktor account** - uses MailFarm and native Edge running off-screen (no visible window, taskbar button or tray popup). Always direct.
    5. **Check saved accounts + start services** - validates 1min.ai keys, refreshes them only when broken, then starts or restarts the 1min.ai and Viktor services.
@@ -81,8 +81,11 @@ You can close the control center while Setup is running; the host keeps working 
 
 The optional **Bright Data** page (1min.ai browser only): [`docs/assets/app-brightdata.jpg`](docs/assets/app-brightdata.jpg).
 
-## What's new in 2.0.2.1
+## What's new in 2.0.2.2
 
+- **Verification codes arrive again (2.0.2.2).** dynv6's authoritative DNS stopped serving TXT records for new zones, so Forward Email dropped every message. MailFarm now creates new domains as `*.ddnss.eu` hosts with Forward Email MX + `forward-email=` TXT records: a suffix accepted by both Viktor and 1min.ai. Legacy `*.dynv6.net` registry entries keep working, and saved `base_suffix=dynv6.net` settings fall back to `ddnss.eu`.
+- **Automatic ddnss account setup (2.0.2.2).** On a clean install MailFarm registers its own ddnss account on a temp-mail.io inbox, confirms the e-mail in a headless browser and saves the session. No VoidCaptcha key is needed for this flow (the field remains optional for legacy dynv6 refreshes).
+- **inboxes.com HTTP 429 handled (2.0.2.2).** Mailbox create/read/delete calls honor `Retry-After` with bounded retries instead of failing a signup during a rate-limit burst.
 - **Viktor email form recovery (2.0.2.1).** Signup now retries "Continue with email" with full actionability checks when a late consent layer or UI animation swallows the click, dismisses consent overlays in more languages, waits longer for the email input, and detects email fields across languages and child frames instead of failing with "Work email field missing on the signup page."
 - **Show thinking box (2.0.2).** Model reasoning is streamed separately from the answer and appears in its own collapsible "Show thinking" box instead of being mixed into the reply.
 - **Stronger freeclaude prompt (2.0.2).** The assistant stays freeclaude rather than role-playing as Viktor, never invents names for the user, keeps private planning out of the visible answer, and handles MCP/local tool and attachment text instructions more clearly.
@@ -90,7 +93,7 @@ The optional **Bright Data** page (1min.ai browser only): [`docs/assets/app-brig
 - **Viktor is the only chat lane.** GPTree, APIModels, Infinall and the old Capriole lane were removed. Chat, tools, MCP servers, the side browser, the preset picker and saved Viktor logins all work through Viktor. 1min.ai is used only by the Create tab.
 - **Viktor signs up and runs without a proxy.** Signup uses bundled MailFarm addresses plus native Microsoft Edge running off-screen, and both signup and chat connect directly from this PC. The Proxy tab never touches Viktor.
 - **1min.ai Create studio.** Generate images, video and audio, with credit quotes, job history and a local media library. The 1min.ai lane creates accounts end to end through MailFarm.
-- **Bundled MailFarm.** Runs inside freeclaude on `127.0.0.1:8765`. On a clean install it registers its own dynv6 account, mints its API key from your VoidCaptcha key and provisions live `*.dynv6.net` domains with readable inboxes. No dynv6, Forward Email or MailFarm credentials are required from you, and no operator credentials ship with the app.
+- **Bundled MailFarm.** Runs inside freeclaude on `127.0.0.1:8765`. On a clean install it registers its own ddnss account automatically and provisions live `*.ddnss.eu` domains with readable inboxes (legacy `*.dynv6.net` entries stay supported). No ddnss, dynv6, Forward Email or MailFarm credentials are required from you, and no operator credentials ship with the app.
 - **Fresh-install Setup is unblocked.** A guided 5-step run where Direct is a valid route and a failing Crawlbase/Custom route switches back to Direct automatically.
 - **Optional Proxy and Bright Data.** The Proxy page (Direct, free Proxy list, Crawlbase, Custom) is optional and is used only for 1min.ai signups; Viktor never uses it. Bright Data is an optional 1min.ai-only browser and now uses only the zone username and password you enter yourself.
 - **Auto-create on low funds.** A fresh Viktor login is created automatically when every saved login runs out of funds (one at a time, with a cooldown). A fresh 1min.ai account is created when a picked Create model costs more than the best saved account can cover. Both can be toggled on their pages.
@@ -100,13 +103,13 @@ The optional **Bright Data** page (1min.ai browser only): [`docs/assets/app-brig
 - **MailFarm retry fix (2.0.0-fix).** A pending or errored MailFarm domain is resumed on retry instead of creating a new random domain, DNS waits up to 300 seconds with resolver diagnostics, and the MailFarm page offers Retry for domains still waiting on dynv6 DNS.
 - **Sanitized status report.** The Help page generates a status report with tokens, passwords, keys and raw emails removed.
 
-The complete list, including setup and network notes, is in the [release notes](source/v2.0.2.1/desktop/release/RELEASE_NOTES.txt).
+The complete list, including setup and network notes, is in the [release notes](source/v2.0.2.2/desktop/release/RELEASE_NOTES.txt).
 
 ## What is inside
 
 - **Chat** - streaming chat on Viktor through your saved Viktor accounts, with presets, attachments, conversation history, `/` commands and tool calls.
 - **Create** - images, video and audio through 1min.ai, with live credit quotes, balances and a local gallery.
-- **MailFarm** - the bundled catch-all mail relay behind `*.dynv6.net`: dynv6 account/API key management, domain provisioning, a readable inbox and live logs.
+- **MailFarm** - the bundled catch-all mail relay behind `*.ddnss.eu` (legacy `*.dynv6.net` supported): ddnss account management, domain provisioning, a readable inbox and live logs.
 - **Viktor** - end-to-end Viktor signup, saved-login validation, account deletion and low-funds auto-create.
 - **1min.ai** - end-to-end 1min.ai signup, key validation and refresh, account deletion and cost-based auto-create.
 - **Proxy** - optional shared route (Direct, free Proxy list, Crawlbase, Custom) and a repair action; never applied to Viktor.
@@ -132,14 +135,14 @@ Runtime data lives outside the app folder in **`%LOCALAPPDATA%\freeclaude`**. Se
 | `settings.json` | App settings, optional proxy/Bright Data settings, encrypted secrets |
 | `onemin\onemin-accounts.json` | Saved 1min.ai accounts and API keys |
 | `viktor\viktor-accounts.json` | Saved Viktor logins |
-| `mailfarm\` | MailFarm state: `dynv6_account.json`, `fe_session.json`, `domains.json`, `settings.json` |
+| `mailfarm\` | MailFarm state: `ddnss_account.json`, `dynv6_account.json`, `fe_session.json`, `domains.json`, `settings.json` |
 | `host\` | Service logs and runtime state |
 | `chat\` | Chat uploads, attachment cache and chat-window profile |
 | `crawlbase\` | Crawlbase token automation state |
 
 Passwords and API secrets are protected with Windows DPAPI and are never returned to the page. Chat history is kept in the app window's own local storage. Deleting `%LOCALAPPDATA%\freeclaude` resets the app completely. Runtime data is never stored in the repository or the release zip.
 
-Progress from a 1.9.x data folder is left in place; freeclaude 2.0.2.1 starts its new lane data alongside it.
+Progress from a 1.9.x data folder is left in place; freeclaude 2.0.2.2 starts its new lane data alongside it.
 
 ## Run from source (preview only)
 
@@ -158,20 +161,21 @@ build.cmd
 
 Output: `desktop\dist\freeclaude\freeclaude.exe` plus a self-contained `_internal` folder (UI, backend, Playwright driver and bundled headless Chromium, OpenCV, vendored MailFarm, lane bridges) and `node\node.exe`.
 
-Package the release zip and checksum (the version is read from `APP_VERSION` in `desktop\host.py`; current version **2.0.2.1**):
+Package the release zip and checksum (the version is read from `APP_VERSION` in `desktop\host.py`; current version **2.0.2.2**):
 
 ```powershell
 cd desktop
 powershell -ExecutionPolicy Bypass -File package-release.ps1
 ```
 
-That writes `dist\freeclaude-2.0.2.1-win64.zip` and `dist\SHA256SUMS.txt`. The packager refuses builds missing `node.exe`, the Playwright Chromium or the lane bridges, and refuses builds containing saved accounts, `dynv6_account.json`, `fe_session.json` or logs.
+That writes `dist\freeclaude-2.0.2.2-win64.zip` and `dist\SHA256SUMS.txt`. The packager refuses builds missing `node.exe`, the Playwright Chromium or the lane bridges, and refuses builds containing saved accounts, `ddnss_account.json`, `dynv6_account.json`, `fe_session.json` or logs.
 
 ## Repository layout
 
 | Path | Purpose |
 | --- | --- |
 | `docs/assets/` | Screenshots used in this README |
+| `source/v2.0.2.2/` | Clean source snapshot for 2.0.2.2 |
 | `source/v2.0.2.1/` | Clean source snapshot for 2.0.2.1 |
 | `source/v2.0.2/` | Clean source snapshot for 2.0.2, kept unchanged |
 | `source/v2.0.2-beta/` | Clean source snapshot for 2.0.2-beta, kept unchanged |
@@ -200,7 +204,7 @@ Inside the snapshot:
 ## Notes and troubleshooting
 
 - **MailFarm pauses for a VoidCaptcha key.** Create a key at <https://voidcaptcha.com/signup>, paste it on the MailFarm page (or let Setup ask for it), save it and run Setup again.
-- **MailFarm domain stuck on DNS?** Fresh `*.dynv6.net` zones can take several minutes to appear at public resolvers. Wait for the current job to finish, then press **Retry** on the MailFarm page (or run Setup again): it reuses the same domain, inbox and address instead of creating a new one.
+- **MailFarm domain stuck on DNS?** Fresh `*.ddnss.eu` hosts usually resolve within seconds, and legacy `*.dynv6.net` zones can take several minutes. Wait for the current job to finish, then press **Retry** on the MailFarm page (or run Setup again): it reuses the same domain, inbox and address instead of creating a new one.
 - **Forward Email may greylist the first message** from a new domain for a few minutes; signup waits and retries automatically.
 - **Viktor refused signup or 1min.ai rate-limited this PC?** Turn on your own VPN in Windows and keep the Proxy tab on Direct. Crawlbase Smart AI Proxy can be refused by some sites and is never used for Viktor.
 - **Where are the logs?** `%LOCALAPPDATA%\freeclaude\host.log`, the per-service logs under `%LOCALAPPDATA%\freeclaude\host\`, or the **Help** page in the control center.

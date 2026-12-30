@@ -1,0 +1,1479 @@
+{
+ "IMAGE_VARIATOR": {
+  "magic-art": {
+   "promptObject": {
+    "mode": "fast",
+    "n": 4,
+    "isNiji6": false,
+    "aspect_width": 1,
+    "aspect_height": 1,
+    "maintainModeration": true
+   },
+   "top": {}
+  }
+ },
+ "IMAGE_EDITOR": {
+  "gpt-image-2": {
+   "promptObject": {},
+   "top": {
+    "conversationId": null
+   }
+  }
+ },
+ "AUDIO_GENERATION": {
+  "stable-audio-3": {
+   "promptObject": {
+    "prompt": "lofi hip hop beat with warm vinyl crackle and a mellow piano melody",
+    "duration": 60,
+    "output_format": "mp3",
+    "steps": 8,
+    "cfg_scale": 1
+   },
+   "top": {
+    "conversationId": "AUDIO_GENERATION"
+   }
+  }
+ },
+ "MUSIC_GENERATOR": {
+  "lyria-3.5": {
+   "promptObject": {
+    "prompt": "An upbeat indie pop song about a summer road trip, with a catchy chorus"
+   },
+   "top": {
+    "conversationId": "MUSIC_GENERATOR"
+   }
+  },
+  "lyria-002": {
+   "promptObject": {
+    "prompt": "upbeat electronic dance music",
+    "negative_prompt": ""
+   },
+   "top": {
+    "conversationId": "MUSIC_GENERATOR"
+   }
+  },
+  "meta/musicgen:671ac645ce5e552cc63a54a2bbff63fcf798043055d2dac5fc9e36a837eedcfb": {
+   "promptObject": {
+    "model_version": "stereo-melody-large",
+    "prompt": "upbeat electronic music with synthesizer leads and driving bass",
+    "duration": 10,
+    "output_format": "mp3",
+    "normalization_strategy": "loudness",
+    "temperature": 1,
+    "top_k": 250,
+    "top_p": 0,
+    "classifier_free_guidance": 3,
+    "multi_band_diffusion": false,
+    "continuation": false
+   },
+   "top": {
+    "conversationId": "MUSIC_GENERATOR"
+   }
+  },
+  "suno-piapi": {
+   "promptObject": {
+    "task_type": "generate_music",
+    "gpt_description_prompt": "upbeat pop song about summer adventures",
+    "prompt": "",
+    "make_instrumental": false,
+    "title": "",
+    "tags": "pop, upbeat, summer",
+    "negative_tags": "sad, slow"
+   },
+   "top": {
+    "conversationId": "MUSIC_GENERATOR"
+   }
+  },
+  "suno-ttapi": {
+   "promptObject": {
+    "mv": "chirp-v4",
+    "custom": false,
+    "gpt_description_prompt": "upbeat indie rock song about chasing dreams",
+    "prompt": "",
+    "instrumental": false,
+    "title": "",
+    "tags": "indie rock, upbeat, dreams"
+   },
+   "top": {
+    "conversationId": "MUSIC_GENERATOR"
+   }
+  },
+  "music-u": {
+   "promptObject": {
+    "lyrics_type": "generate",
+    "task_type": "generate_music",
+    "gpt_description_prompt": "upbeat electronic dance music with energetic beats",
+    "prompt": "",
+    "make_instrumental": false,
+    "title": "",
+    "tags": "electronic, dance, upbeat",
+    "negative_tags": "slow, acoustic",
+    "seed": -1
+   },
+   "top": {
+    "conversationId": "MUSIC_GENERATOR"
+   }
+  },
+  "elevenlabs-music-v1": {
+   "promptObject": {
+    "mode": "prompt",
+    "output_format": "mp3_44100_128",
+    "prompt": "Upbeat synthwave with a driving bassline and bright arpeggios",
+    "music_length_ms": 30000,
+    "force_instrumental": false,
+    "seed": 42,
+    "sign_with_c2pa": false
+   },
+   "top": {
+    "conversationId": "MUSIC_GENERATOR"
+   }
+  },
+  "lyria-3-pro-preview": {
+   "promptObject": {
+    "prompt": "An upbeat indie pop song about a summer road trip, with a catchy chorus"
+   },
+   "top": {
+    "conversationId": "MUSIC_GENERATOR"
+   }
+  },
+  "lyria-3-clip-preview": {
+   "promptObject": {
+    "prompt": "An upbeat indie pop song about a summer road trip, with a catchy chorus"
+   },
+   "top": {
+    "conversationId": "MUSIC_GENERATOR"
+   }
+  }
+ },
+ "TEXT_TO_SOUND": {
+  "elevenlabs-text-to-sound": {
+   "promptObject": {
+    "text": "A dog barking in the distance, followed by gentle rain falling on leaves",
+    "duration_seconds": 5,
+    "prompt_influence": 0.3,
+    "output_format": "mp3_44100_128",
+    "loop": false
+   },
+   "top": {
+    "conversationId": "TEXT_TO_SOUND"
+   }
+  }
+ },
+ "TEXT_TO_SPEECH": {
+  "elevenlabs-tts": {
+   "promptObject": {
+    "text": "Hello, this is a sample text to speech conversion using ElevenLabs.",
+    "voice_id": "Xb7hH8MSUJpSbSDYk0k2",
+    "model_id": "eleven_multilingual_v2",
+    "voice_settings": {
+     "stability": 0.5,
+     "similarity_boost": 0.5,
+     "style": 0,
+     "use_speaker_boost": true
+    },
+    "output_format": "mp3_44100_128",
+    "optimize_streaming_latency": 0,
+    "language_code": "en"
+   },
+   "top": {
+    "conversationId": "TEXT_TO_SPEECH"
+   }
+  },
+  "gemini-3.8-flash-tts": {
+   "promptObject": {
+    "text": "Hello there!",
+    "voice": "Kore",
+    "style": "cheerful and friendly"
+   },
+   "top": {
+    "conversationId": "TEXT_TO_SPEECH"
+   }
+  },
+  "google-tts": {
+   "promptObject": {
+    "text": "Hello, this is a sample text to speech conversion using Google Cloud.",
+    "languageCode": "en-US",
+    "name": "en-US-Standard-A",
+    "ssmlGender": "FEMALE",
+    "speakingRate": 1,
+    "pitch": 0,
+    "volumeGainDb": 0,
+    "audioEncoding": "MP3"
+   },
+   "top": {
+    "conversationId": "TEXT_TO_SPEECH"
+   }
+  },
+  "heygen/heygen-voice-1": {
+   "promptObject": {
+    "text": "Hello from HeyGen",
+    "voice": "nadine"
+   },
+   "top": {
+    "conversationId": "TEXT_TO_SPEECH"
+   }
+  },
+  "heygen/heygen-voice-1-turbo": {
+   "promptObject": {
+    "text": "Hello from HeyGen",
+    "voice": "nadine"
+   },
+   "top": {
+    "conversationId": "TEXT_TO_SPEECH"
+   }
+  },
+  "tts-1": {
+   "promptObject": {
+    "text": "Hello, this is a sample text to speech conversion using OpenAI.",
+    "voice": "alloy",
+    "response_format": "mp3",
+    "speed": 1
+   },
+   "top": {
+    "conversationId": "TEXT_TO_SPEECH"
+   }
+  },
+  "qwen3-tts-flash": {
+   "promptObject": {
+    "text": "Welcome to Qwen3 TTS Flash, offering natural and expressive multilingual speech synthesis.",
+    "voice": "Cherry",
+    "language_type": "Auto"
+   },
+   "top": {
+    "conversationId": "TEXT_TO_SPEECH"
+   }
+  },
+  "bytedance-seed/seed-audio-1-0": {
+   "promptObject": {
+    "text": "Hello from Seed Audio"
+   },
+   "top": {
+    "conversationId": "TEXT_TO_SPEECH"
+   }
+  },
+  "tts-1-hd": {
+   "promptObject": {
+    "text": "Hello, this is a sample text to speech conversion using OpenAI.",
+    "voice": "alloy",
+    "response_format": "mp3",
+    "speed": 1
+   },
+   "top": {
+    "conversationId": "TEXT_TO_SPEECH"
+   }
+  }
+ },
+ "IMAGE_GENERATOR": {
+  "dzine": {
+   "promptObject": {
+    "prompt": "A serene mountain landscape at sunset with vibrant autumn colors",
+    "style_code": "Style-7feccf2b-f2ad-43a6-89cb-354fb5d928d2",
+    "style_base_model": "S",
+    "size": "1024x1024",
+    "n": 1,
+    "style_intensity": 0.8,
+    "quality": "HIGH",
+    "output_format": "webp"
+   },
+   "top": {}
+  },
+  "black-forest-labs/flux-1.1-pro-ultra": {
+   "promptObject": {
+    "prompt": "Ultra-realistic portrait of a person with intricate detail and perfect lighting",
+    "aspect_ratio": "2:3",
+    "safety_tolerance": 2,
+    "raw_mode": true
+   },
+   "top": {}
+  },
+  "black-forest-labs/flux-2-dev": {
+   "promptObject": {
+    "prompt": "A cozy coffee shop interior in the morning, warm light, steam rising from a cup",
+    "aspect_ratio": "4:5",
+    "num_inference_steps": 28,
+    "guidance": 3.5,
+    "megapixels": "1",
+    "output_format": "webp",
+    "output_quality": 85
+   },
+   "top": {}
+  },
+  "black-forest-labs/flux-2-flex": {
+   "promptObject": {
+    "prompt": "A vibrant event poster with bold typography: SUMMER FEST 2026, colorful gradient background",
+    "aspect_ratio": "9:16",
+    "steps": 30,
+    "guidance": 4,
+    "output_format": "png",
+    "output_quality": 90,
+    "safety_tolerance": 2
+   },
+   "top": {}
+  },
+  "black-forest-labs/flux-2-klein-4b": {
+   "promptObject": {
+    "prompt": "A serene mountain lake at dawn, misty atmosphere, photorealistic",
+    "aspect_ratio": "16:9",
+    "num_inference_steps": 4,
+    "go_fast": true,
+    "megapixels": "1",
+    "output_format": "webp",
+    "output_quality": 80
+   },
+   "top": {}
+  },
+  "black-forest-labs/flux-2-klein-9b": {
+   "promptObject": {
+    "prompt": "A sleek electric sports car on an empty highway at night, cinematic lighting",
+    "aspect_ratio": "16:9",
+    "num_inference_steps": 4,
+    "go_fast": true,
+    "megapixels": "1",
+    "output_format": "webp",
+    "output_quality": 80
+   },
+   "top": {}
+  },
+  "black-forest-labs/flux-2-max": {
+   "promptObject": {
+    "prompt": "A cinematic portrait of a woman in a rainy street at night, bokeh lights, film grain, ultra detailed",
+    "aspect_ratio": "2:3",
+    "steps": 50,
+    "guidance": 3.5,
+    "output_format": "png",
+    "output_quality": 95,
+    "safety_tolerance": 2
+   },
+   "top": {}
+  },
+  "black-forest-labs/flux-2-pro": {
+   "promptObject": {
+    "prompt": "A professional product photo of a minimalist watch on a marble surface, studio lighting",
+    "aspect_ratio": "1:1",
+    "steps": 25,
+    "guidance": 3,
+    "output_format": "png",
+    "output_quality": 90,
+    "safety_tolerance": 2
+   },
+   "top": {}
+  },
+  "black-forest-labs/flux-dev": {
+   "promptObject": {
+    "prompt": "A futuristic cityscape at sunset with flying cars and neon lights",
+    "aspect_ratio": "16:9",
+    "num_inference_steps": 28,
+    "guidance": 3.5,
+    "megapixels": "1",
+    "output_quality": 85
+   },
+   "top": {}
+  },
+  "black-forest-labs/flux-dev-lora": {
+   "promptObject": {
+    "prompt": "Cyberpunk street scene with neon lights, futuristic architecture",
+    "aspect_ratio": "1:1",
+    "num_inference_steps": 28,
+    "guidance": 3.5,
+    "lora_weights": "fofr/flux-80s-cyberpunk",
+    "lora_scale": 1,
+    "megapixels": "1"
+   },
+   "top": {}
+  },
+  "black-forest-labs/flux-krea-dev": {
+   "promptObject": {
+    "prompt": "Professional architectural photography, modern building design",
+    "aspect_ratio": "1:1",
+    "num_inference_steps": 28,
+    "guidance": 3.5,
+    "megapixels": "1",
+    "output_quality": 80
+   },
+   "top": {}
+  },
+  "black-forest-labs/flux-1.1-pro": {
+   "promptObject": {
+    "prompt": "A majestic mountain landscape at golden hour with dramatic clouds",
+    "aspect_ratio": "16:9",
+    "output_quality": 90,
+    "safety_tolerance": 2,
+    "prompt_upsampling": true
+   },
+   "top": {}
+  },
+  "black-forest-labs/flux-pro": {
+   "promptObject": {
+    "prompt": "Professional portrait photography, studio lighting, high detail",
+    "width": 1024,
+    "height": 1024,
+    "steps": 30,
+    "prompt_upsampling": true,
+    "output_quality": 90
+   },
+   "top": {}
+  },
+  "black-forest-labs/flux-schnell": {
+   "promptObject": {
+    "prompt": "Modern minimalist logo design, clean lines, professional",
+    "aspect_ratio": "1:1",
+    "num_inference_steps": 4,
+    "go_fast": true,
+    "megapixels": "1",
+    "output_quality": 80
+   },
+   "top": {}
+  },
+  "black-forest-labs/flux-schnell-lora": {
+   "promptObject": {
+    "prompt": "Futuristic cityscape at night, neon lights, cyberpunk style",
+    "aspect_ratio": "1:1",
+    "num_inference_steps": 4,
+    "go_fast": true,
+    "lora_weights": "fofr/flux-black-light",
+    "lora_scale": 0.8,
+    "megapixels": "1"
+   },
+   "top": {}
+  },
+  "gemini-2.5-flash-image": {
+   "promptObject": {
+    "prompt": "A serene Japanese garden with cherry blossoms, koi pond, and traditional architecture"
+   },
+   "top": {}
+  },
+  "gemini-3.1-flash-image-preview": {
+   "promptObject": {
+    "prompt": "A futuristic cityscape at sunset with flying vehicles and neon lights reflecting on glass buildings",
+    "imageSize": "2K",
+    "aspectRatio": "16:9",
+    "temperature": 1.0,
+    "topP": 0.95
+   },
+   "top": {}
+  },
+  "gemini-3-pro-image-preview": {
+   "promptObject": {
+    "prompt": "A futuristic cityscape at sunset with flying vehicles and neon lights reflecting on glass buildings",
+    "imageSize": "2K",
+    "temperature": 1.0,
+    "topP": 0.95
+   },
+   "top": {}
+  },
+  "gemini-nano-banana-3": {
+   "promptObject": {
+    "prompt": "A futuristic cityscape at sunset with flying vehicles and neon lights reflecting on glass buildings",
+    "imageSize": "2K",
+    "aspectRatio": "16:9"
+   },
+   "top": {}
+  },
+  "gpt-image-1": {
+   "promptObject": {
+    "prompt": "A serene Japanese garden with cherry blossoms and a traditional tea house",
+    "n": 1,
+    "size": "1536x1024",
+    "quality": "high",
+    "style": "natural",
+    "output_format": "png",
+    "background": "opaque"
+   },
+   "top": {}
+  },
+  "gpt-image-1-mini": {
+   "promptObject": {
+    "prompt": "A cozy coffee shop interior with warm lighting and plants",
+    "n": 2,
+    "size": "1024x1024",
+    "quality": "medium",
+    "output_format": "png",
+    "background": "opaque"
+   },
+   "top": {}
+  },
+  "gpt-image-2.5-flare": {
+   "promptObject": {
+    "prompt": "A serene Japanese garden with cherry blossoms and a traditional tea house",
+    "size": "1536x1024",
+    "quality": "high",
+    "n": 1,
+    "background": "auto",
+    "output_format": "png"
+   },
+   "top": {}
+  },
+  "gpt-image-2.5-sunburst": {
+   "promptObject": {
+    "prompt": "A serene Japanese garden with cherry blossoms and a traditional tea house",
+    "size": "1536x1024",
+    "quality": "high",
+    "n": 1,
+    "background": "auto",
+    "output_format": "png"
+   },
+   "top": {}
+  },
+  "gpt-image-2": {
+   "promptObject": {
+    "prompt": "A serene Japanese garden with cherry blossoms and a traditional tea house",
+    "size": "1536x1024",
+    "quality": "high",
+    "n": 1,
+    "background": "auto",
+    "output_format": "png"
+   },
+   "top": {}
+  },
+  "grok-2-image-1212": {
+   "promptObject": {
+    "prompt": "A futuristic cityscape at night with neon lights reflecting on wet streets, cyberpunk style",
+    "n": 1,
+    "size": "1024x1024"
+   },
+   "top": {}
+  },
+  "ideogram-4": {
+   "promptObject": {
+    "prompt": "A poster for a summer design conference with the title \"SUNSET 2026\"",
+    "rendering_speed": "DEFAULT",
+    "resolution": "1024x1024"
+   },
+   "top": {}
+  },
+  "ideogram-3": {
+   "promptObject": {
+    "prompt": "A bioluminescent jellyfish in an underwater city",
+    "num_images": 1,
+    "rendering_speed": "DEFAULT",
+    "aspect_ratio": "1x1",
+    "magic_prompt": "AUTO",
+    "style_type": "AUTO",
+    "style_preset": "JAPANDI_FUSION"
+   },
+   "top": {}
+  },
+  "2067ae52-33fd-4a82-bb92-c2c55e7d2786": {
+   "promptObject": {
+    "prompt": "professional digital artwork, balanced composition, high quality, versatile style, clean aesthetic",
+    "negativePrompt": "low quality, amateur, inconsistent, poor composition",
+    "size": "1024x1024",
+    "n": 1,
+    "leonardo_alchemy": true,
+    "leonardo_guidance_scale": 7,
+    "leonardo_num_inference_steps": 25,
+    "leonardo_prompt_magic": true,
+    "leonardo_prompt_magic_version": "v3"
+   },
+   "top": {}
+  },
+  "e71a1c2f-4f80-4800-934f-2c68979d8cc8": {
+   "promptObject": {
+    "prompt": "anime girl with blue hair, school uniform, cherry blossoms background, detailed anime art style",
+    "negativePrompt": "realistic, photographic, 3d render, western cartoon",
+    "size": "1024x1024",
+    "n": 1,
+    "leonardo_alchemy": true,
+    "leonardo_guidance_scale": 8,
+    "leonardo_num_inference_steps": 20,
+    "leonardo_prompt_magic": true,
+    "leonardo_prompt_magic_version": "v3"
+   },
+   "top": {}
+  },
+  "b24e16ff-06e3-43eb-8d33-4416c2d75876": {
+   "promptObject": {
+    "prompt": "Professional business portrait in modern office, corporate lighting, high resolution",
+    "negativePrompt": "blurry, distorted, low quality, cartoon, amateur",
+    "size": "1024x1024",
+    "n": 1,
+    "leonardo_alchemy": true,
+    "leonardo_guidance_scale": 8,
+    "leonardo_num_inference_steps": 20,
+    "leonardo_prompt_magic": true,
+    "leonardo_prompt_magic_version": "v3"
+   },
+   "top": {}
+  },
+  "6b645e3a-d64f-4341-a6d8-7a3690fbf042": {
+   "promptObject": {
+    "prompt": "Professional portrait of a business person in modern office, photorealistic, high quality",
+    "size": "1024x1024",
+    "n": 1,
+    "leonardo_alchemy": true,
+    "leonardo_guidance_scale": 7,
+    "leonardo_num_inference_steps": 15,
+    "leonardo_prompt_magic": true,
+    "leonardo_prompt_magic_version": "v3",
+    "leonardo_elements": [
+     {
+      "akUUID": "840f7698-2db2-4356-aa92-9444cea38223",
+      "weight": 0.1
+     }
+    ]
+   },
+   "top": {}
+  },
+  "magic-art": {
+   "promptObject": {
+    "prompt": "Generate a simple image",
+    "mode": "fast",
+    "n": 4,
+    "isNiji6": false,
+    "aspect_width": 3,
+    "aspect_height": 2,
+    "stylize": 150,
+    "chaos": 20,
+    "maintainModeration": true
+   },
+   "top": {}
+  },
+  "magic-art_6_1": {
+   "promptObject": {
+    "prompt": "Generate a simple image",
+    "mode": "fast",
+    "n": 4,
+    "isNiji6": false,
+    "aspect_width": 4,
+    "aspect_height": 5,
+    "stylize": 125,
+    "chaos": 15,
+    "maintainModeration": true
+   },
+   "top": {}
+  },
+  "magic-art_7_0": {
+   "promptObject": {
+    "prompt": "Futuristic cityscape at sunset, flying cars, neon lights, cyberpunk aesthetic, 8K resolution",
+    "mode": "fast",
+    "n": 4,
+    "isNiji6": false,
+    "aspect_width": 7,
+    "aspect_height": 4,
+    "stylize": 200,
+    "chaos": 25,
+    "omni_reference_weight": 1.5,
+    "maintainModeration": true
+   },
+   "top": {}
+  },
+  "meta/muse-image": {
+   "promptObject": {
+    "prompt": "A vintage travel poster of Kyoto in autumn with the title KYOTO in bold art deco lettering"
+   },
+   "top": {}
+  },
+  "qwen-image-2.1-pro": {
+   "promptObject": {
+    "prompt": "A serene mountain landscape at golden hour with dramatic clouds and natural lighting",
+    "width": 1024,
+    "height": 1024,
+    "n": 1,
+    "prompt_extend": true
+   },
+   "top": {}
+  },
+  "qwen-image-2.1-turbo": {
+   "promptObject": {
+    "prompt": "A serene mountain landscape at golden hour with dramatic clouds and natural lighting",
+    "width": 1024,
+    "height": 1024,
+    "n": 1,
+    "prompt_extend": true
+   },
+   "top": {}
+  },
+  "qwen-image-3.0": {
+   "promptObject": {
+    "prompt": "A serene mountain landscape at golden hour with dramatic clouds and natural lighting",
+    "width": 1664,
+    "height": 928,
+    "n": 1,
+    "prompt_extend": true,
+    "negative_prompt": "low resolution, blurry, distorted, oversaturated"
+   },
+   "top": {}
+  },
+  "qwen-image-3.0-pro": {
+   "promptObject": {
+    "prompt": "A serene mountain landscape at golden hour with dramatic clouds and natural lighting",
+    "width": 1664,
+    "height": 928,
+    "n": 1,
+    "prompt_extend": true,
+    "negative_prompt": "low resolution, blurry, distorted, oversaturated"
+   },
+   "top": {}
+  },
+  "recraft": {
+   "promptObject": {
+    "prompt": "A futuristic mountain landscape in vector style",
+    "task_type": "recraftv3",
+    "style": "vector_illustration",
+    "substyle": "bold_stroke",
+    "size": "1024x1024",
+    "n": 1
+   },
+   "top": {}
+  },
+  "sd3.5-large": {
+   "promptObject": {
+    "prompt": "A serene mountain landscape with crystal clear lake reflection",
+    "negativePrompt": "blurry, low quality, distorted",
+    "aspect_ratio": "16:9",
+    "seed": 42,
+    "style_preset": "photographic",
+    "output_format": "png"
+   },
+   "top": {}
+  },
+  "stable-image": {
+   "promptObject": {
+    "prompt": "A serene mountain landscape with crystal clear lake reflection",
+    "negativePrompt": "blurry, low quality, distorted",
+    "stable_image_core_aspect_ratio": "16:9",
+    "stable_image_core_seed": 42,
+    "stable_image_core_style_preset": "photographic",
+    "stable_image_core_output_format": "png"
+   },
+   "top": {}
+  },
+  "stable-image-ultra": {
+   "promptObject": {
+    "prompt": "An ethereal fantasy castle floating among clouds at golden hour, ultra detailed architecture",
+    "negativePrompt": "blurry, low quality, distorted, pixelated",
+    "stable_image_ultra_aspect_ratio": "16:9",
+    "stable_image_ultra_seed": 42,
+    "stable_image_ultra_style_preset": "fantasy-art",
+    "stable_image_ultra_output_format": "png"
+   },
+   "top": {}
+  },
+  "stable-diffusion-xl-1024-v1-0": {
+   "promptObject": {
+    "prompt": "A majestic mountain landscape at sunset with vibrant colors",
+    "samples": 2,
+    "size": "1344x768",
+    "cfg_scale": 8,
+    "steps": 30,
+    "seed": 42,
+    "clip_guidance_preset": "SIMPLE",
+    "sampler": "K_DPMPP_2M",
+    "style_preset": "photographic"
+   },
+   "top": {}
+  },
+  "sd3.5-medium": {
+   "promptObject": {
+    "prompt": "A serene mountain landscape with crystal clear lake reflection",
+    "negativePrompt": "blurry, low quality, distorted",
+    "aspect_ratio": "16:9",
+    "seed": 42,
+    "style_preset": "photographic",
+    "output_format": "png"
+   },
+   "top": {}
+  },
+  "sd3.5-large-turbo": {
+   "promptObject": {
+    "prompt": "A serene mountain landscape with crystal clear lake reflection",
+    "negativePrompt": "blurry, low quality, distorted",
+    "aspect_ratio": "16:9",
+    "seed": 42,
+    "style_preset": "photographic",
+    "output_format": "png"
+   },
+   "top": {}
+  },
+  "sd3.5-flash": {
+   "promptObject": {
+    "prompt": "A serene mountain landscape with crystal clear lake reflection",
+    "negativePrompt": "blurry, low quality, distorted",
+    "aspect_ratio": "16:9",
+    "seed": 42,
+    "style_preset": "photographic",
+    "output_format": "png"
+   },
+   "top": {}
+  },
+  "aa77f04e-3eec-4034-9c07-d0f619684628": {
+   "promptObject": {
+    "prompt": "cinematic scene, dramatic lighting, hero standing on cliff overlooking vast landscape, golden hour, film noir style, high contrast",
+    "negativePrompt": "amateur, low quality, poor lighting, flat, simple",
+    "size": "1024x768",
+    "n": 1,
+    "leonardo_alchemy": true,
+    "leonardo_guidance_scale": 10,
+    "leonardo_num_inference_steps": 35,
+    "leonardo_prompt_magic": true,
+    "leonardo_prompt_magic_version": "v3",
+    "leonardo_hight_constrast": true
+   },
+   "top": {}
+  },
+  "5c232a9e-9061-4777-980a-ddc8e65647c6": {
+   "promptObject": {
+    "prompt": "ultra-detailed macro photography, crystal clear details, sharp focus, professional lighting, high resolution",
+    "negativePrompt": "blurry, soft focus, low resolution, poor detail, unclear",
+    "size": "1024x1024",
+    "n": 1,
+    "leonardo_alchemy": true,
+    "leonardo_guidance_scale": 12,
+    "leonardo_num_inference_steps": 40,
+    "leonardo_prompt_magic": true,
+    "leonardo_prompt_magic_version": "v3",
+    "leonardo_hight_resolution": true
+   },
+   "top": {}
+  },
+  "1e60896f-3c26-4296-8ecc-53e2afecc132": {
+   "promptObject": {
+    "prompt": "digital art masterpiece, fantasy landscape with floating islands, ethereal lighting, detailed environment",
+    "negativePrompt": "low quality, blurry, amateur, simple, plain",
+    "size": "1024x1024",
+    "n": 1,
+    "leonardo_alchemy": true,
+    "leonardo_guidance_scale": 9,
+    "leonardo_num_inference_steps": 30,
+    "leonardo_prompt_magic": true,
+    "leonardo_prompt_magic_version": "v3",
+    "leonardo_hight_resolution": true
+   },
+   "top": {}
+  },
+  "grok-imagine-image": {
+   "promptObject": {
+    "prompt": "A futuristic cityscape at night with neon lights reflecting on wet streets, cyberpunk style",
+    "n": 1,
+    "size": "1024x1024"
+   },
+   "top": {}
+  }
+ },
+ "IMAGE_TO_VIDEO": {
+  "hailuo": {
+   "promptObject": {
+    "imageUrl": "images/2025_12_08_08_29_30_730_cat.png",
+    "taskType": "i2v-02",
+    "prompt": "gentle waves moving",
+    "duration": 6,
+    "resolution": 768,
+    "expand_prompt": false
+   },
+   "top": {
+    "conversationId": "IMAGE_TO_VIDEO"
+   }
+  },
+  "happywan": {
+   "promptObject": {
+    "mode": "first_frame",
+    "imageUrl": "images/first-frame.png",
+    "prompt": "The camera slowly pans across the room as the cat wakes up.",
+    "resolution": "720P",
+    "ratio": "16:9",
+    "duration": 5,
+    "audio": true,
+    "watermark": false
+   },
+   "top": {
+    "async": true
+   }
+  },
+  "happywan-prime": {
+   "promptObject": {
+    "mode": "first_last",
+    "imageUrl": "images/first-frame.png",
+    "prompt": "The camera slowly pans across the room as the cat wakes up.",
+    "resolution": "720P",
+    "ratio": "16:9",
+    "duration": 5,
+    "audio": true,
+    "watermark": false,
+    "imageTailUrl": "images/last-frame.png"
+   },
+   "top": {
+    "async": true
+   }
+  },
+  "heygen/heygen-video-1": {
+   "promptObject": {
+    "imageUrl": "images/first.png",
+    "prompt": "The cat rides the wave toward the camera",
+    "resolution": "768p",
+    "duration": 5
+   },
+   "top": {
+    "conversationId": "IMAGE_TO_VIDEO"
+   }
+  },
+  "Qubico/hunyuan": {
+   "promptObject": {
+    "imageUrl": "images/2025_10_22_07_10_43_846_elon-musk.jpg",
+    "prompt": "A person walking through a peaceful garden with gentle movement",
+    "taskType": "img2video-concat",
+    "aspectRatio": "16:9"
+   },
+   "top": {
+    "conversationId": "IMAGE_TO_VIDEO"
+   }
+  },
+  "kling/kling-4.5-preview": {
+   "promptObject": {
+    "prompt": "The lighthouse keeper turns to the camera and smiles",
+    "resolution": "480p",
+    "duration": 5,
+    "imageUrl": "images/first_frame.png"
+   },
+   "top": {
+    "conversationId": "IMAGE_TO_VIDEO"
+   }
+  },
+  "kling": {
+   "promptObject": {
+    "imageUrl": "images/2025_10_22_07_10_43_846_elon-musk.jpg",
+    "prompt": "gentle waves rolling on a peaceful beach with soft sunlight",
+    "duration": 5,
+    "aspect_ratio": "16:9",
+    "mode": "pro",
+    "version": "2.0",
+    "cfg_scale": 0.5,
+    "negative_prompt": "people, buildings"
+   },
+   "top": {
+    "conversationId": "IMAGE_TO_VIDEO"
+   }
+  },
+  "leonardo-motion": {
+   "promptObject": {
+    "imageUrl": "images/2025_10_22_07_10_43_846_elon-musk.jpg",
+    "motion_strength": 7
+   },
+   "top": {
+    "conversationId": "IMAGE_TO_VIDEO"
+   }
+  },
+  "luma": {
+   "promptObject": {
+    "imageUrl": "images/2025_10_22_07_10_43_846_elon-musk.jpg",
+    "prompt": "gentle waves moving across a serene lake with soft sunlight",
+    "modelName": "ray-v2",
+    "duration": "5s",
+    "aspectRatio": "16:9",
+    "resolution": "720p",
+    "loop": false
+   },
+   "top": {}
+  },
+  "pika": {
+   "promptObject": {
+    "task_type": "pika-v2.2",
+    "imageUrl": "images/2025_12_22_09_25_47_856_example.jpg",
+    "prompt": "gentle waves moving",
+    "resolution": "720p",
+    "duration": 5,
+    "negative_prompt": "blurry, low quality"
+   },
+   "top": {
+    "conversationId": "IMAGE_TO_VIDEO"
+   }
+  },
+  "bytedance/seedance-2.5": {
+   "promptObject": {
+    "prompt": "The cat rides the wave toward the camera",
+    "resolution": "720p",
+    "duration": 5,
+    "generateAudio": true,
+    "imageUrl": "images/2026_08_13_first_frame.png"
+   },
+   "top": {
+    "conversationId": "IMAGE_TO_VIDEO"
+   }
+  },
+  "bytedance/seedance-2.0": {
+   "promptObject": {
+    "prompt": "The character walks from the doorway to the window",
+    "resolution": "1080p",
+    "duration": 10,
+    "ratio": "16:9",
+    "generateAudio": true,
+    "seed": 12345,
+    "imageUrl": "images/doorway.png",
+    "imageTailUrl": "images/window.png"
+   },
+   "top": {
+    "conversationId": "IMAGE_TO_VIDEO"
+   }
+  },
+  "stable-video-diffusion": {
+   "promptObject": {
+    "imageUrl": "images/2025_10_22_07_10_43_846_elon-musk.jpg",
+    "seed": 42,
+    "cfg_scale": 2.5,
+    "motion_bucket_id": 127
+   },
+   "top": {
+    "conversationId": "IMAGE_TO_VIDEO"
+   }
+  },
+  "google/veo-3.1-fast": {
+   "promptObject": {
+    "prompt": "The fox turns its head and runs out of frame",
+    "imageUrl": "images/first-frame.png",
+    "imageTailUrl": "images/last-frame.png",
+    "duration": 6,
+    "resolution": "720p",
+    "generate_audio": false
+   },
+   "top": {
+    "conversationId": "IMAGE_TO_VIDEO"
+   }
+  },
+  "google/veo-3.1": {
+   "promptObject": {
+    "prompt": "The fox turns its head and runs out of frame",
+    "imageUrl": "images/first-frame.png",
+    "imageTailUrl": "images/last-frame.png",
+    "duration": 6,
+    "resolution": "720p",
+    "generate_audio": false
+   },
+   "top": {
+    "conversationId": "IMAGE_TO_VIDEO"
+   }
+  },
+  "google/veo-3.1-lite": {
+   "promptObject": {
+    "prompt": "The fox turns its head and runs out of frame",
+    "imageUrl": "images/first-frame.png",
+    "imageTailUrl": "images/last-frame.png",
+    "duration": 6,
+    "resolution": "720p",
+    "generate_audio": false
+   },
+   "top": {
+    "conversationId": "IMAGE_TO_VIDEO"
+   }
+  },
+  "veo3-video": {
+   "promptObject": {
+    "imageUrl": "images/2025_10_22_08_29_30_730_cat.png",
+    "task_type": "veo3-video",
+    "generate_audio": true,
+    "aspect_ratio": "16:9",
+    "veo3_duration": "8s",
+    "resolution": "1080p",
+    "prompt": "hello"
+   },
+   "top": {
+    "conversationId": "IMAGE_TO_VIDEO"
+   }
+  },
+  "wan2.7-i2v": {
+   "promptObject": {
+    "mode": "first_frame",
+    "imageUrl": "images/2026_07_21_test-wan-first-frame.png",
+    "prompt": "The perspective slowly rotates and zooms out, revealing the softly lit living room and the sleeping cat.",
+    "resolution": "720P",
+    "duration": 5,
+    "prompt_extend": true,
+    "negativePrompt": "abrupt cut, mismatched lighting"
+   },
+   "top": {
+    "conversationId": "IMAGE_TO_VIDEO"
+   }
+  },
+  "wan3.0-video": {
+   "promptObject": {
+    "mode": "first_frame",
+    "imageUrl": "images/first-frame.png",
+    "prompt": "The camera slowly pans across the room as the cat wakes up.",
+    "resolution": "720P",
+    "ratio": "16:9",
+    "duration": 5,
+    "audio": true,
+    "prompt_extend": true,
+    "watermark": false
+   },
+   "top": {
+    "async": true
+   }
+  },
+  "wan3.0-video-prime": {
+   "promptObject": {
+    "mode": "first_last",
+    "imageUrl": "images/first-frame.png",
+    "prompt": "The camera slowly pans across the room as the cat wakes up.",
+    "resolution": "720P",
+    "ratio": "16:9",
+    "duration": 5,
+    "audio": true,
+    "prompt_extend": true,
+    "watermark": false,
+    "imageTailUrl": "images/last-frame.png"
+   },
+   "top": {
+    "async": true
+   }
+  },
+  "Qubico/wanx": {
+   "promptObject": {
+    "taskType": "img2video-14b",
+    "imageUrl": "images/2025_10_22_07_10_43_846_elon-musk.jpg",
+    "prompt": "Gentle wind blowing through tall grass in a meadow at sunset",
+    "aspectRatio": "16:9",
+    "negativePrompt": "blurry, low quality, static"
+   },
+   "top": {
+    "conversationId": "IMAGE_TO_VIDEO"
+   }
+  }
+ },
+ "TEXT_TO_VIDEO": {
+  "lucataco/animate-diff:beecf59c4aee8d81bf04f0381033dfa10dc16e845b4ae00d281e2fa377e48a9f": {
+   "promptObject": {
+    "prompt": "mystical forest with glowing fireflies and ancient trees",
+    "path": "toonyou_beta3.safetensors",
+    "n_prompt": "blurry, low quality, distorted",
+    "guidance_scale": 7.5,
+    "motion_module": "mm_sd_v15_v2",
+    "seed": 0,
+    "steps": 25
+   },
+   "top": {
+    "conversationId": "TEXT_TO_VIDEO"
+   }
+  },
+  "hailuo": {
+   "promptObject": {
+    "prompt": "a peaceful garden scene with cherry blossoms falling",
+    "taskType": "t2v-02",
+    "duration": 6,
+    "resolution": 768,
+    "expand_prompt": false
+   },
+   "top": {
+    "conversationId": "TEXT_TO_VIDEO"
+   }
+  },
+  "happywan": {
+   "promptObject": {
+    "prompt": "A river flowing gently through a deep canyon at midday.",
+    "resolution": "720P",
+    "ratio": "16:9",
+    "duration": 5,
+    "audio": true,
+    "watermark": false
+   },
+   "top": {
+    "async": true
+   }
+  },
+  "heygen/heygen-video-1": {
+   "promptObject": {
+    "prompt": "A cat surfing on a neon wave, cinematic lighting",
+    "resolution": "768p",
+    "duration": 5,
+    "ratio": "16:9",
+    "imageUrls": [
+     "images/character.png"
+    ]
+   },
+   "top": {
+    "conversationId": "TEXT_TO_VIDEO"
+   }
+  },
+  "Qubico/hunyuan": {
+   "promptObject": {
+    "prompt": "a peaceful zen garden with falling cherry blossoms",
+    "aspectRatio": "16:9",
+    "taskType": "txt2video"
+   },
+   "top": {
+    "conversationId": "TEXT_TO_VIDEO"
+   }
+  },
+  "kling/kling-4.5-preview": {
+   "promptObject": {
+    "prompt": "A lighthouse keeper climbs the stairs at dusk and lights the lamp",
+    "resolution": "480p",
+    "duration": 5,
+    "ratio": "16:9"
+   },
+   "top": {
+    "conversationId": "TEXT_TO_VIDEO"
+   }
+  },
+  "kling": {
+   "promptObject": {
+    "prompt": "a futuristic city with flying cars at sunset",
+    "duration": 5,
+    "negative_prompt": "",
+    "aspect_ratio": "16:9",
+    "mode": "std",
+    "version": "1.0"
+   },
+   "top": {
+    "conversationId": "TEXT_TO_VIDEO"
+   }
+  },
+  "luma": {
+   "promptObject": {
+    "prompt": "a majestic lion walking through golden savanna at sunset",
+    "modelName": "ray-v2",
+    "duration": "5s",
+    "aspectRatio": "16:9",
+    "resolution": "720p",
+    "loop": false
+   },
+   "top": {}
+  },
+  "pika": {
+   "promptObject": {
+    "task_type": "pika-v2.2",
+    "prompt": "gentle waves moving on a peaceful beach at sunset",
+    "negative_prompt": "blurry, low quality, people",
+    "aspect_ratio": "16:9",
+    "resolution": "720p",
+    "duration": 5
+   },
+   "top": {
+    "conversationId": "TEXT_TO_VIDEO"
+   }
+  },
+  "bytedance/seedance-2.5": {
+   "promptObject": {
+    "prompt": "A cat surfing on a neon wave, cinematic lighting",
+    "resolution": "720p",
+    "duration": 5,
+    "generateAudio": true
+   },
+   "top": {
+    "conversationId": "TEXT_TO_VIDEO"
+   }
+  },
+  "bytedance/seedance-2.0": {
+   "promptObject": {
+    "prompt": "The character from the reference images walks through the same street",
+    "resolution": "1080p",
+    "duration": 10,
+    "ratio": "16:9",
+    "generateAudio": true,
+    "seed": 12345,
+    "imageUrls": [
+     "images/character.png",
+     "images/street.png"
+    ],
+    "videoUrls": [
+     "videos/walk_cycle.mp4"
+    ],
+    "audioUrls": [
+     "audios/voice.mp3"
+    ]
+   },
+   "top": {
+    "conversationId": "TEXT_TO_VIDEO"
+   }
+  },
+  "sora-2": {
+   "promptObject": {
+    "prompt": "Wide shot of a child flying a red kite in a grassy park, golden hour sunlight, camera slowly pans upward",
+    "seconds": 8,
+    "size": "1280x720"
+   },
+   "top": {
+    "conversationId": "TEXT_TO_VIDEO"
+   }
+  },
+  "sora-2-pro": {
+   "promptObject": {
+    "prompt": "Camera slowly zooms in on the landscape as birds fly across the sky",
+    "seconds": 12,
+    "size": "1792x1024",
+    "reference_image_name": "landscape.jpg",
+    "reference_image_type": "image/jpeg"
+   },
+   "top": {
+    "conversationId": "TEXT_TO_VIDEO"
+   }
+  },
+  "cjwbw/damo-text-to-video:1e205ea73084bd17a0a3b43396e49ba0d6bc2e754e9283b2df49fad2dcf95755": {
+   "promptObject": {
+    "prompt": "serene waterfall cascading through a misty forest",
+    "num_frames": 50,
+    "fps": 8,
+    "num_inference_steps": 50
+   },
+   "top": {
+    "conversationId": "TEXT_TO_VIDEO"
+   }
+  },
+  "google/veo-3.1-fast": {
+   "promptObject": {
+    "prompt": "A red fox running through fresh snow at sunrise",
+    "negative_prompt": "blurry, text, watermark",
+    "duration": 8,
+    "resolution": "1080p",
+    "aspect_ratio": "16:9",
+    "generate_audio": true
+   },
+   "top": {
+    "conversationId": "TEXT_TO_VIDEO"
+   }
+  },
+  "google/veo-3.1-lite": {
+   "promptObject": {
+    "prompt": "A red fox running through fresh snow at sunrise",
+    "negative_prompt": "blurry, text, watermark",
+    "duration": 8,
+    "resolution": "1080p",
+    "aspect_ratio": "16:9",
+    "generate_audio": true
+   },
+   "top": {
+    "conversationId": "TEXT_TO_VIDEO"
+   }
+  },
+  "google/veo-3.1": {
+   "promptObject": {
+    "prompt": "A red fox running through fresh snow at sunrise",
+    "negative_prompt": "blurry, text, watermark",
+    "duration": 8,
+    "resolution": "1080p",
+    "aspect_ratio": "16:9",
+    "generate_audio": true
+   },
+   "top": {
+    "conversationId": "TEXT_TO_VIDEO"
+   }
+  },
+  "veo3": {
+   "promptObject": {
+    "prompt": "a majestic eagle soaring through mountain peaks at golden hour",
+    "negativePrompt": "buildings, cars, people",
+    "task_type": "veo3-video",
+    "generate_audio": true,
+    "aspect_ratio": "16:9",
+    "veo3_duration": "8s",
+    "resolution": "1080p"
+   },
+   "top": {
+    "conversationId": "TEXT_TO_VIDEO"
+   }
+  },
+  "veo3-video": {
+   "promptObject": {
+    "prompt": "a majestic eagle soaring through mountain peaks at golden hour",
+    "negativePrompt": "buildings, cars, people",
+    "task_type": "veo3-video",
+    "generate_audio": true,
+    "aspect_ratio": "16:9",
+    "veo3_duration": "8s",
+    "resolution": "1080p"
+   },
+   "top": {
+    "conversationId": "TEXT_TO_VIDEO"
+   }
+  },
+  "wan2.7-t2v": {
+   "promptObject": {
+    "prompt": "A river flowing gently through a deep canyon at midday",
+    "resolution": "1080P",
+    "ratio": "16:9",
+    "duration": 5,
+    "prompt_extend": true,
+    "negativePrompt": "blurry, low quality"
+   },
+   "top": {
+    "conversationId": "TEXT_TO_VIDEO"
+   }
+  },
+  "wan3.0-video": {
+   "promptObject": {
+    "prompt": "A river flowing gently through a deep canyon at midday.",
+    "resolution": "720P",
+    "ratio": "16:9",
+    "duration": 5,
+    "audio": true,
+    "prompt_extend": true,
+    "watermark": false
+   },
+   "top": {
+    "async": true
+   }
+  },
+  "Qubico/wanx": {
+   "promptObject": {
+    "prompt": "cyberpunk cityscape with neon lights and flying vehicles",
+    "taskType": "txt2video-14b",
+    "negativePrompt": "blurry, low quality, distorted",
+    "aspectRatio": "16:9"
+   },
+   "top": {
+    "conversationId": "TEXT_TO_VIDEO"
+   }
+  },
+  "wan3.0-video-prime": {
+   "promptObject": {
+    "prompt": "A river flowing gently through a deep canyon at midday.",
+    "resolution": "720P",
+    "ratio": "16:9",
+    "duration": 5,
+    "audio": true,
+    "prompt_extend": true,
+    "watermark": false
+   },
+   "top": {
+    "async": true
+   }
+  },
+  "happywan-prime": {
+   "promptObject": {
+    "prompt": "A river flowing gently through a deep canyon at midday.",
+    "resolution": "720P",
+    "ratio": "16:9",
+    "duration": 5,
+    "audio": true,
+    "watermark": false
+   },
+   "top": {
+    "async": true
+   }
+  },
+  "bytedance/seedance-2.5-flash": {
+   "promptObject": {
+    "prompt": "A cat surfing on a neon wave, cinematic lighting",
+    "resolution": "720p",
+    "ratio": "16:9",
+    "duration": 5,
+    "generateAudio": true
+   },
+   "top": {
+    "conversationId": "TEXT_TO_VIDEO"
+   }
+  },
+  "bytedance/seedance-2.0-mini": {
+   "promptObject": {
+    "prompt": "A cat surfing on a neon wave, cinematic lighting",
+    "resolution": "720p",
+    "ratio": "16:9",
+    "duration": 5,
+    "generateAudio": true
+   },
+   "top": {
+    "conversationId": "TEXT_TO_VIDEO"
+   }
+  },
+  "bytedance/seedance-2.0-fast": {
+   "promptObject": {
+    "prompt": "A cat surfing on a neon wave, cinematic lighting",
+    "resolution": "720p",
+    "ratio": "16:9",
+    "duration": 5,
+    "generateAudio": true
+   },
+   "top": {
+    "conversationId": "TEXT_TO_VIDEO"
+   }
+  }
+ }
+}
